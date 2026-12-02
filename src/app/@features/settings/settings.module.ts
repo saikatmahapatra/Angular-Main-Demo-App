@@ -6,9 +6,9 @@ import { SettingsLayoutComponent } from './settings-layout.component';
 import { SiteSettingsComponent } from './components/site-settings/site-settings.component';
 import { SiteMetaComponent } from './components/site-meta/site-meta.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { SrbacComponent } from './components/srbac/srbac.component';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 
 
 @NgModule({

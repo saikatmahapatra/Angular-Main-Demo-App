@@ -7,9 +7,9 @@ import { ApplyLeaveComponent } from './components/apply-leave/apply-leave.compon
 import { ManageLeaveComponent } from './components/manage-leave/manage-leave.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { LeaveDetailsActionsComponent } from './components/leave-details-actions/leave-details-actions.component';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { LeaveBalanceCalculationComponent } from './components/leave-balance-calculation/leave-balance-calculation.component';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 
 
 @NgModule({

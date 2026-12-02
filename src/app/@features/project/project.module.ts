@@ -6,10 +6,10 @@ import { ProjectRoutingModule } from './project-routing.module';
 import { AddEditProjectComponent } from './components/add-edit-project/add-edit-project.component';
 import { AddEditTaskComponent } from './components/add-edit-task/add-edit-task.component';
 import { ProjectLayoutComponent } from './project-layout.component';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { ManageProjectComponent } from './components/manage-project/manage-project.component';
 import { ManageTaskComponent } from './components/manage-task/manage-task.component';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 
 
 @NgModule({

@@ -5,10 +5,10 @@ import { TimesheetRoutingModule } from './timesheet-routing.module';
 import { TimesheetLayoutComponent } from './timesheet-layout.component';
 import { TimesheetFormComponent } from './components/timesheet-form/timesheet-form.component';
 import { ViewTimesheetComponent } from './components/view-timesheet/view-timesheet.component';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { EditTimesheetComponent } from './components/edit-timesheet/edit-timesheet.component';
 import { TimesheetReportComponent } from './components/timesheet-report/timesheet-report.component';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 @NgModule({
   declarations: [
     TimesheetLayoutComponent,

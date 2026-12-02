@@ -7,8 +7,8 @@ import { AddEditAssetsComponent } from './components/add-edit-assets/add-edit-as
 import { ManageAssetsComponent } from './components/manage-assets/manage-assets.component';
 import { AssignAssetsComponent } from './components/assign-assets/assign-assets.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedModule } from '../../@shared/shared.module';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { SharedModule } from '@shared/shared.module';
+import { APP_UI_KIT } from '@uikit/index';
 
 
 @NgModule({

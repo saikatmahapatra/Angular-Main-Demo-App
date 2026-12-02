@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AlertMessageService } from '@core/services/alert-message.service';
-import { CommonService } from '../../@core/services/common.service';
+import { CommonService } from '@core/services/common.service';
 
 @Component({
     selector: 'app-dashboard-layout',

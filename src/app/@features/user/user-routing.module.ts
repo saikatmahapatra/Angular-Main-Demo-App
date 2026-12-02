@@ -17,7 +17,7 @@ import { AddEditPayrollInfoComponent } from './components/add-edit-payroll-info/
 import { EditApproversComponent } from './components/edit-approvers/edit-approvers.component';
 import { PeopleILeadComponent } from './components/people-i-lead/people-i-lead.component';
 import { ViewEmployeesComponent } from './components/view-employees/view-employees.component';
-import { AdminGuard } from '../../@core/guards/admin.guard';
+import { AdminGuard } from '@core/guards/admin.guard';
 import { ViewMyProfileComponent } from './components/view-my-profile/view-my-profile.component';
 import { EditUserComponent } from './components/edit-user/edit-user.component';
 

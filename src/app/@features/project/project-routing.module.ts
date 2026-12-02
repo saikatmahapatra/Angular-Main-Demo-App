@@ -6,7 +6,7 @@ import { AddEditTaskComponent } from './components/add-edit-task/add-edit-task.c
 import { ManageProjectComponent } from './components/manage-project/manage-project.component';
 import { ManageTaskComponent } from './components/manage-task/manage-task.component';
 import { ProjectLayoutComponent } from './project-layout.component';
-import { AdminGuard } from '../../@core/guards/admin.guard';
+import { AdminGuard } from '@core/guards/admin.guard';
 
 const routes: Routes = [
   {

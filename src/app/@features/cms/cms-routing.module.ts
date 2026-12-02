@@ -6,7 +6,7 @@ import { ManageCmsComponent } from './components/manage-cms/manage-cms.component
 import { AddContentComponent } from './components/add-content/add-content.component';
 import { ViewHolidaysComponent } from './components/view-holidays/view-holidays.component';
 import { ManageHolidaysComponent } from './components/manage-holidays/manage-holidays.component';
-import { AdminGuard } from '../../@core/guards/admin.guard';
+import { AdminGuard } from '@core/guards/admin.guard';
 const routes: Routes = [
   {
     path: '', component: CmsLayoutComponent, children: [

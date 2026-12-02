@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { CommonService } from '../../@core/services/common.service';
+import { CommonService } from '@core/services/common.service';
 
 @Component({
     selector: 'app-settings-layout',

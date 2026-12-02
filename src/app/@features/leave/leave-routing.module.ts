@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { ApplyLeaveComponent } from './components/apply-leave/apply-leave.component';
 import { LeaveLayoutComponent } from './leave-layout.component';
 import { ManageLeaveComponent } from './components/manage-leave/manage-leave.component';
-import { AdminGuard } from '../../@core/guards/admin.guard';
+import { AdminGuard } from '@core/guards/admin.guard';
 import { LeaveDetailsActionsComponent } from './components/leave-details-actions/leave-details-actions.component';
 import { LeaveBalanceCalculationComponent } from './components/leave-balance-calculation/leave-balance-calculation.component';
 

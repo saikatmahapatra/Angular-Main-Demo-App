@@ -2,11 +2,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { UserRoutingModule } from './user-routing.module';
 import { UserLayoutComponent } from './user-layout.component';
 import { ManageUsersComponent } from './components/manage-users/manage-users.component';
-import { AuthInterceptor } from '../../@core/interceptors/auth.interceptor';
+import { AuthInterceptor } from '@core/interceptors/auth.interceptor';
 import { AddUserComponent } from './components/add-user/add-user.component';
 import { ViewProfileComponent } from './components/view-profile/view-profile.component';
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
@@ -23,7 +23,7 @@ import { PeopleILeadComponent } from './components/people-i-lead/people-i-lead.c
 import { ViewEmployeesComponent } from './components/view-employees/view-employees.component';
 import { ViewMyProfileComponent } from './components/view-my-profile/view-my-profile.component';
 import { EditUserComponent } from './components/edit-user/edit-user.component';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 
 @NgModule({
   imports: [

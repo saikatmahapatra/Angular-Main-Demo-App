@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { SharedModule } from '../../@shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CmsRoutingModule } from './cms-routing.module';
 import { CmsLayoutComponent } from './cms-layout.component';
@@ -11,7 +11,7 @@ import { ViewHolidaysComponent } from './components/view-holidays/view-holidays.
 import { ViewHrPoliciesComponent } from './components/view-hr-policies/view-hr-policies.component';
 import { ManageHolidaysComponent } from './components/manage-holidays/manage-holidays.component';
 import { EditorModule } from '@tinymce/tinymce-angular';
-import { APP_UI_KIT } from 'src/app/@ui-kit';
+import { APP_UI_KIT } from '@uikit/index';
 
 @NgModule({
   imports: [

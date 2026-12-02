@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AssetManagementLayoutComponent } from './asset-management-layout.component';
 import { ManageAssetsComponent } from './components/manage-assets/manage-assets.component';
-import { AdminGuard } from '../../@core/guards/admin.guard';
+import { AdminGuard } from '@core/guards/admin.guard';
 import { AddEditAssetsComponent } from './components/add-edit-assets/add-edit-assets.component';
 import { AssignAssetsComponent } from './components/assign-assets/assign-assets.component';
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MyAppConfig } from 'src/app/app.config';
-import { CommonService } from '../../@core/services/common.service';
+import { CommonService } from '@core/services/common.service';
 
 @Component({
   selector: 'app-auth-layout',

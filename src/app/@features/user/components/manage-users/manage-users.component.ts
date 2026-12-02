@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
-import { CommonService } from '../../../../@core/services/common.service';
-import { ApiService } from '../../../../@core/services/api.service';
+import { CommonService } from '@core/services/common.service';
+import { ApiService } from '@core/services/api.service';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { of, Subscription, timer } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -10,7 +10,7 @@ import { HttpParams } from '@angular/common/http';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
 import { MessageService } from 'primeng/api';
-import { AppDataTableAction, AppDataTableColumn } from 'src/app/@ui-kit';
+import { AppDataTableAction, AppDataTableColumn } from '@uikit/index';
 
 @Component({
   selector: 'app-manage-users',
