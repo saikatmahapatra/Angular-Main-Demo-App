@@ -14,7 +14,7 @@ import { DefaultLayoutComponent } from '@shared/components/layouts/default-layou
 const routes: Routes = [
   {
     path: '',
-    redirectTo: '/dashboard',
+    redirectTo: '/demo',
     pathMatch: 'full'
   },
   {
@@ -27,7 +27,7 @@ const routes: Routes = [
       },
       {
         path: 'uikit',
-        loadComponent: () => import('./@ui-kit/@ui-kit-demo/ui-kit-demo.component').then(m => m.UiKitDemoComponent)
+        loadComponent: () => import('./@ui-kit/@ui-kit-dev-guide/ui-kit-dev-guide.component').then(m => m.UiKitDevGuideComponent)
       }
     ]
   },

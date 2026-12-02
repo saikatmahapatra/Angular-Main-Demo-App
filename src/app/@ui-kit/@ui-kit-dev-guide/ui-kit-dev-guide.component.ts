@@ -12,11 +12,11 @@ import { AlertMessageService } from '@core/services/alert-message.service';
   selector: 'app-ui-kit-demo',
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, SharedModule, APP_UI_KIT],
-  templateUrl: './ui-kit-demo.component.html',
+  templateUrl: './ui-kit-dev-guide.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./ui-kit-demo.component.scss']
+  styleUrls: ['./ui-kit-dev-guide.component.scss']
 })
-export class UiKitDemoComponent {
+export class UiKitDevGuideComponent {
   showModal = false;
 
   constructor(
