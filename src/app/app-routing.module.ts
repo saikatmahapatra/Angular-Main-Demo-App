@@ -27,7 +27,7 @@ const routes: Routes = [
       },
       {
         path: 'uikit',
-        loadComponent: () => import('./@ui-kit/@ui-kit-dev-guide/ui-kit-dev-guide.component').then(m => m.UiKitDevGuideComponent)
+        loadComponent: () => import('./@components/ui-kit-dev-guide/ui-kit-dev-guide.component').then(m => m.UiKitDevGuideComponent)
       }
     ]
   },
