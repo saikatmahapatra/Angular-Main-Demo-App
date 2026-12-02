@@ -3,24 +3,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MessageService } from 'primeng/api';
 
-import { UiKitDevGuideComponent } from './ui-kit-dev-guide.component';
+import { UiKitDemoComponent } from './ui-kit-demo.component';
 
-describe('UiKitDevGuideComponent', () => {
-  let component: UiKitDevGuideComponent;
-  let fixture: ComponentFixture<UiKitDevGuideComponent>;
+describe('UiKitDemoComponent', () => {
+  let component: UiKitDemoComponent;
+  let fixture: ComponentFixture<UiKitDemoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UiKitDevGuideComponent],
+      imports: [UiKitDemoComponent],
       providers: [MessageService]
     })
-      // Keep this suite focused on UiKitDevGuideComponent class state and behavior.
-      .overrideComponent(UiKitDevGuideComponent, {
+      // Keep this suite focused on UiKitDemoComponent class state and behavior.
+      .overrideComponent(UiKitDemoComponent, {
         set: { template: '' }
       })
       .compileComponents();
 
-    fixture = TestBed.createComponent(UiKitDevGuideComponent);
+    fixture = TestBed.createComponent(UiKitDemoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
