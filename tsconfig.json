@@ -32,7 +32,7 @@
       "@env/*": [
         "src/environments/*"
       ],
-      "@uikit/*": [
+      "@ui-kit/*": [
         "src/app/@ui-kit/*"
       ],
       "@assets/*": [

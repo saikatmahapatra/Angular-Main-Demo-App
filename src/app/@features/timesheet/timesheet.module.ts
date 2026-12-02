@@ -8,7 +8,7 @@ import { ViewTimesheetComponent } from './components/view-timesheet/view-timeshe
 import { SharedModule } from '@shared/shared.module';
 import { EditTimesheetComponent } from './components/edit-timesheet/edit-timesheet.component';
 import { TimesheetReportComponent } from './components/timesheet-report/timesheet-report.component';
-import { APP_UI_KIT } from '@uikit/index';
+import { APP_UI_KIT } from '@ui-kit/index';
 @NgModule({
   declarations: [
     TimesheetLayoutComponent,

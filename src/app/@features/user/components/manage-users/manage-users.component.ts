@@ -10,7 +10,7 @@ import { HttpParams } from '@angular/common/http';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
 import { MessageService } from 'primeng/api';
-import { AppDataTableAction, AppDataTableColumn } from '@uikit/index';
+import { AppDataTableAction, AppDataTableColumn } from '@ui-kit/index';
 
 @Component({
   selector: 'app-manage-users',

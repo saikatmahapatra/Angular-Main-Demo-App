@@ -8,7 +8,7 @@ import { SiteMetaComponent } from './components/site-meta/site-meta.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '@shared/shared.module';
 import { SrbacComponent } from './components/srbac/srbac.component';
-import { APP_UI_KIT } from '@uikit/index';
+import { APP_UI_KIT } from '@ui-kit/index';
 
 
 @NgModule({

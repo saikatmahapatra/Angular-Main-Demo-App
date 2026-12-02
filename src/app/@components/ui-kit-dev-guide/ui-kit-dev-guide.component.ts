@@ -3,8 +3,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { SharedModule } from '@shared/shared.module';
-import { APP_UI_KIT } from '@uikit/index';
-import { AppDataTableAction, AppDataTableColumn } from '@uikit/data-table/data-table.component';
+import { APP_UI_KIT } from '@ui-kit/index';
+import { AppDataTableAction, AppDataTableColumn } from '@ui-kit/data-table/data-table.component';
 import { CommonService } from '@core/services/common.service';
 import { AlertMessageService } from '@core/services/alert-message.service';
 

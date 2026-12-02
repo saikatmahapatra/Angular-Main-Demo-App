@@ -10,7 +10,7 @@ import { AnalyticsComponent } from './components/analytics/analytics.component';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateLangModule } from '../../translate-language.module';
 import { DashboardLandingPageComponent } from './components/dashboard-landing-page/dashboard-landing-page.component';
-import { APP_UI_KIT } from '@uikit/index';
+import { APP_UI_KIT } from '@ui-kit/index';
 
 @NgModule({
   declarations: [
