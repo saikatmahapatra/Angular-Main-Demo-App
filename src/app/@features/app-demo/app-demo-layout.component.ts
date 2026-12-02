@@ -4,13 +4,22 @@ import { CommonService } from '../../@core/services/common.service';
 @Component({
   selector: 'app-app-demo-layout',
   standalone: false,
-  templateUrl: './app-demo-layout.component.html',
+  template: `
+    <h1>{{ title }}</h1>
+    <h5>{{ subtitle }}</h5>
+    <div class="mb-4">
+      @for (menu of menuLinks; track menu) {
+        <a [routerLink]="[menu.link]" class="text-primary-600 hover:underline dark:text-primary-500 me-4">{{ menu.text }}</a>
+      }
+    </div>
+    <router-outlet></router-outlet>
+  `,
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './app-demo-layout.component.scss',
+  styles: ``,
 })
 export class AppDemoLayoutComponent {
-  title = 'Angular4';
-  subtitle = 'Fundamental of Angular 2';
+  title = 'Angular Concepts';
+  subtitle = 'Fundamentals of Angular and self learning';
 
   menuLinks = [
     { link: '/demo/test', text: 'Test Component' },
@@ -28,7 +37,7 @@ export class AppDemoLayoutComponent {
     { link: '/demo/ag-grid', text: 'AG Grid Demo' },
     { link: '/demo/translate', text: 'NGX-Translation (i18n)' },
     { link: '/demo/kore-ai', text: 'Kore.ai poc' },
-    { link: '/demo/prime-ng', text: 'PrimeNG Theme' },
+    { link: '/uikit', text: 'Reusable Standalone UI Components (Design System)' },
     { link: '/demo/catalog-detail', text: 'Catalog Detail (Signal-based Store)' }
   ];
 
