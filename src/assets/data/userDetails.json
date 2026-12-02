@@ -57,9 +57,9 @@
         "hr_name": "MyApp Developer",
         "hr_email": "webuidevs@gmail.com",
         "director_name": "Arijit Dey",
-        "director_email": "admin@unitedexploration.co.in",
+        "director_email": "admin@example.com",
         "finance_name": "Debkumar Chatterjee",
-        "finance_email": "accounts@unitedexploration.co.in"
+        "finance_email": "accounts@example.com"
       }
     ],
     "leaveBalance": {
