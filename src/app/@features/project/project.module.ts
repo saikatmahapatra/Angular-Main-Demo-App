@@ -9,7 +9,7 @@ import { ProjectLayoutComponent } from './project-layout.component';
 import { SharedModule } from '@shared/shared.module';
 import { ManageProjectComponent } from './components/manage-project/manage-project.component';
 import { ManageTaskComponent } from './components/manage-task/manage-task.component';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 
 @NgModule({
@@ -26,7 +26,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
     FormsModule,
     ReactiveFormsModule,
     SharedModule,
-    ...APP_UI_KIT
+    UiKitModule
   ]
 })
 export class ProjectModule { }

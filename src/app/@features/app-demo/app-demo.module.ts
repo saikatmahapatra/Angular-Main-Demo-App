@@ -25,7 +25,7 @@ import { TranslationDemoComponent } from './components/translation-demo/translat
 //import { KoreAiComponent } from './kore-ai/kore-ai.component';
 import { TranslateLangModule } from '../../translate-language.module';
 import { AppDemoLayoutComponent } from './app-demo-layout.component';
-import { APP_UI_KIT } from '../../@ui-kit';
+import { UiKitModule } from '../../@ui-kit/ui-kit.module';
 
 @NgModule({
   imports: [
@@ -37,7 +37,7 @@ import { APP_UI_KIT } from '../../@ui-kit';
     AngularDemoRoutingModule,
     AgGridModule,
     TranslateLangModule,
-    ...APP_UI_KIT
+    UiKitModule
   ],
   declarations: [
     AppDemoLayoutComponent,

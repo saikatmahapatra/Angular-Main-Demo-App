@@ -24,7 +24,7 @@ import { TranslateLangModule } from '../translate-language.module';
 import { AppMenuitemComponent } from './components/sidebar/menuitem.component';
 import { ThemeConfigComponent } from './components/theme-config/theme-config.component';
 import { LogoComponent } from './components/logo/logo.component';
-import { APP_UI_KIT } from '../@ui-kit';
+import { UiKitModule } from '../@ui-kit/ui-kit.module';
 import { DefaultLayoutComponent } from './components/layouts/default-layout/default-layout.component';
 
 
@@ -58,8 +58,8 @@ const data = [
     TranslateLangModule,
     CommonModule,
     FormsModule,
-    ReactiveFormsModule, 
-    ...APP_UI_KIT
+    ReactiveFormsModule,
+    UiKitModule
   ],
   declarations: [
     ...data   

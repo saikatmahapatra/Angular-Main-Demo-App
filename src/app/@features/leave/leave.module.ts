@@ -9,7 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { LeaveDetailsActionsComponent } from './components/leave-details-actions/leave-details-actions.component';
 import { SharedModule } from '@shared/shared.module';
 import { LeaveBalanceCalculationComponent } from './components/leave-balance-calculation/leave-balance-calculation.component';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 
 @NgModule({
@@ -24,7 +24,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
     CommonModule,
     LeaveRoutingModule,
     SharedModule,
-    ...APP_UI_KIT,
+    UiKitModule,
     FormsModule,
     ReactiveFormsModule
   ],

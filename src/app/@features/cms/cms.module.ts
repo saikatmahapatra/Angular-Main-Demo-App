@@ -11,7 +11,7 @@ import { ViewHolidaysComponent } from './components/view-holidays/view-holidays.
 import { ViewHrPoliciesComponent } from './components/view-hr-policies/view-hr-policies.component';
 import { ManageHolidaysComponent } from './components/manage-holidays/manage-holidays.component';
 import { EditorModule } from '@tinymce/tinymce-angular';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   imports: [
@@ -21,7 +21,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
     RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    ...APP_UI_KIT,
+    UiKitModule,
     EditorModule
   ],
   declarations: [

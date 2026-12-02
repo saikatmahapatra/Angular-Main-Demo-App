@@ -23,7 +23,7 @@ import { PeopleILeadComponent } from './components/people-i-lead/people-i-lead.c
 import { ViewEmployeesComponent } from './components/view-employees/view-employees.component';
 import { ViewMyProfileComponent } from './components/view-my-profile/view-my-profile.component';
 import { EditUserComponent } from './components/edit-user/edit-user.component';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   imports: [
@@ -33,7 +33,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
     ReactiveFormsModule,
     SharedModule,
     UserRoutingModule,
-    ...APP_UI_KIT
+    UiKitModule
   ],
   declarations: [
     ManageUsersComponent,

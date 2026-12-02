@@ -15,7 +15,7 @@ import { FooterWidgetComponent } from './components/footer-widget/footer-widget.
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from "@shared/shared.module";
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -34,7 +34,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
   imports: [
     CommonModule,
     WebsiteRoutingModule,
-    ...APP_UI_KIT,
+    UiKitModule,
     SharedModule,
     FormsModule,
     ReactiveFormsModule,

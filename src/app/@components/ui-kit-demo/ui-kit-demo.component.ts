@@ -3,7 +3,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { SharedModule } from '@shared/shared.module';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 import { AppDataTableAction, AppDataTableColumn } from '@ui-kit/data-table/data-table.component';
 import { CommonService } from '@core/services/common.service';
 import { AlertMessageService } from '@core/services/alert-message.service';
@@ -11,7 +11,7 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 @Component({
   selector: 'app-ui-kit-demo',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, SharedModule, APP_UI_KIT],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, SharedModule, UiKitModule],
   templateUrl: './ui-kit-demo.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ui-kit-demo.component.scss']

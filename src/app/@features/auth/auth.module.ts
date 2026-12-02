@@ -10,7 +10,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TwoFactorAuthComponent } from './components/login-form/two-factor-auth/two-factor-auth.component';
 import { TranslateLangModule } from '../../translate-language.module';
 import { SignupComponent } from './components/signup/signup.component';
-import { APP_UI_KIT } from '@ui-kit/index';
+import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   declarations: [
@@ -20,7 +20,7 @@ import { APP_UI_KIT } from '@ui-kit/index';
     CommonModule,
     TranslateLangModule,
     AuthRoutingModule,
-    ...APP_UI_KIT,
+    UiKitModule,
     CommonModule,
     SharedModule,
     FormsModule,
