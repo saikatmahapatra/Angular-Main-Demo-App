@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './shopping-cart-main-container.component.scss',
 })
 export class ShoppingCartMainContainerComponent {
-
+  cartItemCount = 0;
 }

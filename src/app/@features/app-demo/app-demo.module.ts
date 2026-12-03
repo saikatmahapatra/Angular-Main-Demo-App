@@ -31,6 +31,7 @@ import { ProductListComponent } from './components/shopping-cart/product-list/pr
 import { MyCartComponent } from './components/shopping-cart/my-cart/my-cart.component';
 import { CheckoutComponent } from './components/shopping-cart/checkout/checkout.component';
 import { OrderStatusComponent } from './components/shopping-cart/order-status/order-status.component';
+import { AppDemoService } from './services/app-demo.service';
 
 @NgModule({
   imports: [
@@ -72,6 +73,9 @@ import { OrderStatusComponent } from './components/shopping-cart/order-status/or
   ],
   exports: [
     SumDigitPipePipe
+  ],
+  providers: [
+    AppDemoService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
