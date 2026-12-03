@@ -4,6 +4,7 @@ export interface Product {
   category: string;
   description?: string;
   unitPrice: number;
+  currency?: string;
   discountPercent?: number;
   totalPrice?: number;
   stockQty: number;

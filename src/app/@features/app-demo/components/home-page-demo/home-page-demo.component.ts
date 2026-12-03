@@ -23,31 +23,34 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
   myClassExpression: any = 'text-danger mx-3 text-underline';
   isDanger = true;
   productQty = 2;
+
   // static data for fruits list
   fruits = [
     { name: "Banana", color: "yellow" },
     { name: "Mango", color: "green" },
     { name: "Apple", color: "Red" }
   ];
-  // static data for products list
+
+  // static data for products list (use for all demo)
   products: Product[] = [
-    { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, stockQty: 50, qty: 1 },
-    { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, stockQty: 30, qty: 1 },
-    { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, stockQty: 20, qty: 1 },
-    { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
+    { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, currency: 'USD', stockQty: 50, qty: 1 },
+    { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, currency: 'USD', stockQty: 37, qty: 1 },
+    { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, currency: 'USD', stockQty: 21, qty: 1 },
+    { id: 5, name: 'Denim Color Jeans', category: 'Clothing', unitPrice: 99, currency: 'USD', stockQty: 8, qty: 1 },
+    { id: 6, name: 'Nike Running Shoes', category: 'Footwear', unitPrice: 120, currency: 'USD', stockQty: 17, qty: 0 }
   ];
+
   // customers
   customers: any[] = [];
+
   birthday = new Date(1988, 3, 15);
   name = 'Saikat Mahapatra';
   productPrice = 1999.3;
   users: any[] = [];
   homeLoan = 7;
 
-
-
   /**
-   * Order By
+   * Order By Pipe
    */
   order: string = 'name'; //default orderby key name of a collection
   reverse: boolean = false;
