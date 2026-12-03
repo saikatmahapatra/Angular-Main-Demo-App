@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, ChangeDetectorRef, ViewEncapsulation,
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { ContentCardComponent } from '../content-card/content-card.component';
 import { ExcelService } from '@core/services/excel.service';
+import { Product } from '../../models/product.model';
 @Component({
     selector: 'app-test',
     templateUrl: './test.component.html',
@@ -9,6 +10,7 @@ import { ExcelService } from '@core/services/excel.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
+
 export class TestComponent implements OnInit, AfterViewInit {
 
   @Input()
@@ -21,12 +23,11 @@ export class TestComponent implements OnInit, AfterViewInit {
 
   dataForExcel: any = [];
 
-  empPerformance = [
-    { ID: 10011, NAME: "A", DEPARTMENT: "Sales", MONTH: "Jan", YEAR: 2020, SALES: 132412, CHANGE: 12, LEADS: 35 },
-    { ID: 10012, NAME: "A", DEPARTMENT: "Sales", MONTH: "Feb", YEAR: 2020, SALES: 232324, CHANGE: 2, LEADS: 443 },
-    { ID: 10013, NAME: "A", DEPARTMENT: "Sales", MONTH: "Mar", YEAR: 2020, SALES: 542234, CHANGE: 45, LEADS: 345 },
-    { ID: 10014, NAME: "A", DEPARTMENT: "Sales", MONTH: "Apr", YEAR: 2020, SALES: 223335, CHANGE: 32, LEADS: 234 },
-    { ID: 10015, NAME: "A", DEPARTMENT: "Sales", MONTH: "May", YEAR: 2020, SALES: 455535, CHANGE: 21, LEADS: 12 },
+  products: Product[] = [
+    { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, stockQty: 50, qty: 1 },
+    { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, stockQty: 30, qty: 1 },
+    { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, stockQty: 20, qty: 1 },
+    { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
   ];
 
 
@@ -64,11 +65,11 @@ export class TestComponent implements OnInit, AfterViewInit {
   }
 
   exportToExcel() {
-    const fileToExport = this.empPerformance.map((item: any) => {
+    const fileToExport = this.products.map((item: any) => {
       return {
-        "ID": item?.ID,
-        "NAME": item?.NAME,
-        "DEPT": item?.DEPARTMENT
+        "ID": item?.id,
+        "NAME": item?.name,
+        "CATEGORY": item?.category
       }
     });
     this.excelService.exportToExcel(fileToExport, 'MyFile-' + new Date().getTime());
