@@ -23,7 +23,6 @@ export class AppDemoContainerComponent {
 
   menuLinks = [
     { link: '/demo/test', text: 'Angular Basics' },
-    { link: '/demo/pipes', text: 'Pipes' },
     { link: '/demo/user-input-binding', text: 'Data Binding' },
     { link: '/demo/form-demo', text: 'Template Driven & Reactive Form' },
     { link: '/demo/angular-services', text: 'Use of Service' },
