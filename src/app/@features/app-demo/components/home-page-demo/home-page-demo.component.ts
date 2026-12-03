@@ -40,7 +40,7 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
     { id: 5, name: 'Nike Running Shoes', category: 'Footwear', unitPrice: 120, currency: 'USD', stockQty: 17, qty: 0 }
   ];
 
-  // customers
+  // customers (to be fetched from assets/data/customers.json)
   customers: any[] = [];
 
   birthday = new Date(1988, 3, 15);
@@ -87,8 +87,8 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
     this.getCustomers();
   }
 
-  getVal() {
-    return 3;
+  getRandomValue() {
+    return new Date().getMilliseconds();
   }
 
   buttonClick(event: any) {

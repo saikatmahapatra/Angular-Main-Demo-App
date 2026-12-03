@@ -10,7 +10,7 @@
 <div class="row mb-4">
   <div class="col-md-12">
     <h5>Interpolation Syntax double curly braces</h5>
-    <p>The sum of 1+1+getVal() is {{1+1+getVal()}}</p>
+    <p>The sum of <strong>1+1+getRandomValue()</strong> is <strong>{{1+1+getRandomValue()}}</strong> where getRandomValue() returns the current milliseconds of the date = {{getRandomValue()}}</p>
     <h5>*ngFor Loop (old syntax)</h5>
     <div *ngFor="let fruit of fruits">
       <div>{{fruit.name}} is {{fruit.color}}</div>
@@ -239,7 +239,7 @@
 
 
 <h4>JSON to Excel Export</h4>
-<button pButton type="button" (click)="exportToExcel()">Export Data Demo</button>
+<button pButton type="button" (click)="exportToExcel()">Export Data Demo (Product Data)</button>
 
 
 <h4>Signal Value: {{ myVal() }}</h4>
