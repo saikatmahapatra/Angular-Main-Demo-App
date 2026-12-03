@@ -22,8 +22,7 @@ export class AppDemoContainerComponent {
   subtitle = 'Self Learning & PoC';
 
   menuLinks = [
-    { link: '/demo/test', text: 'Test Component (Angular Basics)' },
-    { link: '/demo/types-of-angular-directive', text: 'Directive' },
+    { link: '/demo/test', text: 'Angular Basics' },
     { link: '/demo/pipes', text: 'Pipes' },
     { link: '/demo/user-input-binding', text: 'Data Binding' },
     { link: '/demo/form-demo', text: 'Template Driven & Reactive Form' },
