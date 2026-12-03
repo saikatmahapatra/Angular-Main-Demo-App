@@ -10,9 +10,9 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   imports: [
     ProductListComponent,
-    MyCartComponent,
-    CheckoutComponent,
-    OrderStatusComponent,
+    //MyCartComponent,
+    //CheckoutComponent,
+    //OrderStatusComponent,
     RouterModule
   ],
   templateUrl: './shop-demo-main-container.component.html',
