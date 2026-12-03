@@ -22,16 +22,13 @@ export class AppDemoContainerComponent {
   subtitle = 'Self Learning & PoC';
 
   menuLinks = [
-    { link: '/demo/test', text: 'Angular Basics' },
-    { link: '/demo/user-input-binding', text: 'Data Binding' },
+    { link: '/demo', text: 'Angular Basics' },
     { link: '/demo/form-demo', text: 'Template Driven & Reactive Form' },
     { link: '/demo/parent-comp', text: 'Parent-Child Component' },
-    { link: '/demo/employee', text: 'Observable (RxJS Operators)' },
-    { link: '/demo/tranfer-fund', text: 'Routing Basic' },
     { link: '/demo/content-projection', text: 'Content Projection' },
     { link: '/demo/ag-grid', text: 'AG Grid Demo' },
     { link: '/demo/translate', text: 'NGX-Translation (i18n)' },
-    { link: '/demo/kore-ai', text: 'Kore.ai poc' },
+    //{ link: '/demo/kore-ai', text: 'Kore.ai poc' },
     { link: '/uikit', text: 'Reusable Standalone UI Components (Design System)' },
     { link: '/demo/catalog-detail', text: 'Catalog Detail (Signal-based Store)' },
     { link: '/shop', text: 'E-Commerce Shopping Cart' }

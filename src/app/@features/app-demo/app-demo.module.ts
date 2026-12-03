@@ -4,20 +4,20 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
-import { FormDemoComponent } from './components/form-demo/form-demo.component';
+
+import { AppDemoContainerComponent } from './app-demo-container.component';
 import { TestComponent } from './components/test/test.component';
+import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
-import { EmployeeComponent } from './components/observable-in-angular/employee.component';
 import { AddToCartComponent } from './components/add-to-cart/add-to-cart.component';
 import { SumDigitPipePipe } from './pipes/sum-digit-pipe.pipe';
 import { ContentCardComponent } from './components/content-card/content-card.component';
 import { AgGridModule } from 'ag-grid-angular';
 import { AgGridTableExampleComponent } from './components/ag-grid-table-example/ag-grid-table-example.component';
 import { TranslationDemoComponent } from './components/translation-demo/translation-demo.component';
-//import { KoreAiComponent } from './kore-ai/kore-ai.component';
+//import { KoreAiComponent } from './components/kore-ai/kore-ai.component';
 import { TranslateLangModule } from '../../translate-language.module';
-import { AppDemoContainerComponent } from './app-demo-container.component';
 import { UiKitModule } from '../../@ui-kit/ui-kit.module';
 import { AppDemoService } from './services/app-demo.service';
 
@@ -39,7 +39,6 @@ import { AppDemoService } from './services/app-demo.service';
     TestComponent,
     ChildComponent,
     ParentComponent,
-    EmployeeComponent,
     AddToCartComponent,
     SumDigitPipePipe,
     ContentCardComponent,

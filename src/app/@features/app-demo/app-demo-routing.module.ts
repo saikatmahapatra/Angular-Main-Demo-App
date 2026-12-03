@@ -6,7 +6,6 @@ import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
-import { EmployeeComponent } from './components/observable-in-angular/employee.component';
 import { ContentCardComponent } from './components/content-card/content-card.component';
 import { AgGridTableExampleComponent } from './components/ag-grid-table-example/ag-grid-table-example.component';
 import { TranslationDemoComponent } from './components/translation-demo/translation-demo.component';
@@ -17,13 +16,11 @@ const routes: Routes = [{
   path: '',
   component: AppDemoContainerComponent,
   children: [
-    { path: '', redirectTo: 'prime-ng', pathMatch: 'full' },
-    { path: 'test', component: TestComponent },
+    { path: '', redirectTo: 'home', pathMatch: 'full' },
+    { path: 'home', component: TestComponent },
     { path: 'form-demo', component: FormDemoComponent },
-    { path: 'test', component: TestComponent },
     { path: 'child-comp', component: ChildComponent },
     { path: 'parent-comp', component: ParentComponent },
-    { path: 'employee', component: EmployeeComponent },
     { path: 'content-projection', component: ContentCardComponent },
     { path: 'ag-grid', component: AgGridTableExampleComponent },
     { path: 'translate', component: TranslationDemoComponent},
