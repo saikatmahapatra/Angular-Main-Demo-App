@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormBuilder, FormGroup, Validators, UntypedFormArray } from '@angular/forms';
 import { FormValidationService } from '@core/services/form-validation.service';
+
+import { NgForm } from '@angular/forms'; // For Template Driven Form
 @Component({
     selector: 'app-reactive-form',
     templateUrl: './reactive-form.component.html',
@@ -9,6 +11,7 @@ import { FormValidationService } from '@core/services/form-validation.service';
     standalone: false
 })
 export class ReactiveFormComponent implements OnInit {
+  loading = false;
 
   DataGender: Array<any> = [
     { name: 'Male', value: 'M' },
@@ -73,6 +76,11 @@ export class ReactiveFormComponent implements OnInit {
         i++;
       });
     }
+  }
+
+  onSubmitForm(f: NgForm) {
+    this.loading = true;
+    console.log(f);
   }
 
   onSubmit() {

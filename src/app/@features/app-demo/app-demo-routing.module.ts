@@ -6,7 +6,6 @@ import { TemplateDataBindingComponent } from './components/template-data-binding
 import { AngularDirectiveComponent } from './components/angular-directive/angular-directive.component';
 import { PipesComponent } from './pipes/pipes.component';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
-import { TemplateDrivenFormComponent } from './components/template-driven-form/template-driven-form.component';
 import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
 import { AngularServicesComponent } from './components/angular-services/angular-services.component';
 import { TestComponent } from './components/test/test.component';
@@ -30,7 +29,6 @@ const routes: Routes = [{
     { path: 'types-of-angular-directive', component: AngularDirectiveComponent },
     { path: 'pipes', component: PipesComponent },
     { path: 'user-input-binding', component: FormInputBindingComponent },
-    { path: 'template-driven-form', component: TemplateDrivenFormComponent },
     { path: 'reactive-form', component: ReactiveFormComponent },
     { path: 'angular-services', component: AngularServicesComponent },
     { path: 'test', component: TestComponent },
