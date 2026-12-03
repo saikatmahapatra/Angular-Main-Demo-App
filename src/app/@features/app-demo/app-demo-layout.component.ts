@@ -9,7 +9,7 @@ import { CommonService } from '@core/services/common.service';
     <h5>{{ subtitle }}</h5>
     <div class="mb-4">
       @for (menu of menuLinks; track menu) {
-        <a [routerLink]="[menu.link]" class="text-primary-600 hover:underline dark:text-primary-500 me-4">{{ menu.text }}</a>
+        <a [routerLink]="[menu.link]" class="btn btn-outline-primary me-4 mb-2">{{ menu.text }}</a>
       }
     </div>
     <router-outlet></router-outlet>
@@ -18,8 +18,8 @@ import { CommonService } from '@core/services/common.service';
   styles: ``,
 })
 export class AppDemoLayoutComponent {
-  title = 'Angular Concepts';
-  subtitle = 'Fundamentals of Angular and self learning';
+  title = 'Angular';
+  subtitle = 'Self Learning & PoC';
 
   menuLinks = [
     { link: '/demo/test', text: 'Test Component' },
@@ -39,7 +39,7 @@ export class AppDemoLayoutComponent {
     { link: '/demo/kore-ai', text: 'Kore.ai poc' },
     { link: '/uikit', text: 'Reusable Standalone UI Components (Design System)' },
     { link: '/demo/catalog-detail', text: 'Catalog Detail (Signal-based Store)' },
-    { link: '/demo/shopping-cart', text: 'E-Commerce Shopping Cart' }
+    { link: '/shop', text: 'E-Commerce Shopping Cart' }
   ];
 
   constructor(private commonSvc: CommonService) {
