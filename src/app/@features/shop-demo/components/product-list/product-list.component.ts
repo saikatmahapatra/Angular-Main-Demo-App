@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ShopDemoService } from '../../services/shop-demo.service';
 import { CommonModule, JsonPipe } from '@angular/common';
+import { Subscription } from 'rxjs';
 import { Product } from '../../models/product.model';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-product-list',
@@ -9,21 +11,16 @@ import { Product } from '../../models/product.model';
   imports: [CommonModule, JsonPipe],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent implements OnInit {
-  products: Product[] = [];
+  products$ : Observable<Product[]> = new Observable();
+  
   constructor(private readonly shopDemoService: ShopDemoService) {
-
+    this.products$ = new Observable();
   }
 
   ngOnInit() {
-    this.getProducts();
-  }
-
-  getProducts() {
-    this.shopDemoService.getProducts().subscribe((data: Product[]) => {
-      this.products = data;
-      console.log('Products:', this.products);
-    });
+    this.products$ = this.shopDemoService.getProducts();
   }
 }
