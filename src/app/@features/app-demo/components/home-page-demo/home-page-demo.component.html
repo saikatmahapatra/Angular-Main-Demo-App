@@ -18,7 +18,7 @@
 
     <h5>@ for Loop (new syntax)</h5>
     @for (fruit of fruits; track $index) {
-      <div>{{fruit.name}} is {{fruit.color}}</div>
+    <div>{{fruit.name}} is {{fruit.color}}</div>
     }
   </div>
 </div>
@@ -146,19 +146,24 @@
           <th [class.active]="order === 'name'" (click)="setOrder('name')" class="mdl-data-table__cell--non-numeric">
             Name <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i
                 class="fa fa-sort-asc"></i></span></th>
-          <th [class.active]="order === 'age'" (click)="setOrder('age')">Age <span [hidden]="reverse"><i
+          <th [class.active]="order === 'category'" (click)="setOrder('category')">Category <span [hidden]="reverse"><i
                 class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
-          <th [class.active]="order === 'mobile'" (click)="setOrder('mobile')">Phone <span [hidden]="reverse"><i
-                class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'unitPrice'" (click)="setOrder('unitPrice')">Unit Price <span
+              [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i
+                class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'stockQty'" (click)="setOrder('stockQty')">Inventory Stock Qty <span
+              [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i
+                class="fa fa-sort-asc"></i></span></th>
         </tr>
       </thead>
       <tbody>
-        @for (student of students | orderBy: order:reverse; track student) {
+        @for (product of products | orderBy: order:reverse; track product) {
         <tr>
-          <td>{{ student.id }}</td>
-          <td>{{ student.name }}</td>
-          <td>{{ student.age }}</td>
-          <td>{{ student.mobile }}</td>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.unitPrice }}</td>
+          <td>{{ product.stockQty }}</td>
         </tr>
         }
       </tbody>

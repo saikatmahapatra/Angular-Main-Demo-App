@@ -36,8 +36,8 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
     { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, currency: 'USD', stockQty: 50, qty: 1 },
     { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, currency: 'USD', stockQty: 37, qty: 1 },
     { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, currency: 'USD', stockQty: 21, qty: 1 },
-    { id: 5, name: 'Denim Color Jeans', category: 'Clothing', unitPrice: 99, currency: 'USD', stockQty: 8, qty: 1 },
-    { id: 6, name: 'Nike Running Shoes', category: 'Footwear', unitPrice: 120, currency: 'USD', stockQty: 17, qty: 0 }
+    { id: 4, name: 'Denim Color Jeans', category: 'Clothing', unitPrice: 99, currency: 'USD', stockQty: 8, qty: 1 },
+    { id: 5, name: 'Nike Running Shoes', category: 'Footwear', unitPrice: 120, currency: 'USD', stockQty: 17, qty: 0 }
   ];
 
   // customers
@@ -54,14 +54,8 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
    */
   order: string = 'name'; //default orderby key name of a collection
   reverse: boolean = false;
-  //Collection - It can be returned by any service
-  students: any[] = [
-    { id: 1, name: 'Saikat', mobile: '1234567890', age: 30 },
-    { id: 5, name: 'Suman', mobile: '7003700300', age: 12 },
-    { id: 2, name: 'Mike', mobile: '99802545454', age: 21 },
-    { id: 3, name: 'Julie', mobile: '7001202313', age: 29 },
-    { id: 4, name: 'Adam', mobile: '9830098310', age: 35 },
-  ];
+  // Collection - It can be returned by any service
+  // Use products
 
   @Input()
   showShubhead: boolean = false;
@@ -81,7 +75,7 @@ export class HomePageDemoComponent implements OnInit, AfterViewInit {
     private cd: ChangeDetectorRef,
     private excelService: ExcelService
   ) {
-    
+
   }
 
   ngOnInit() {
