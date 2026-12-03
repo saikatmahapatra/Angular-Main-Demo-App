@@ -8,7 +8,7 @@ import { TemplateDataBindingComponent } from './components/template-data-binding
 import { AngularDirectiveComponent } from './components/angular-directive/angular-directive.component';
 import { PipesComponent } from './pipes/pipes.component';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
-import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
+import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { AngularServicesComponent } from './components/angular-services/angular-services.component';
 import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
@@ -44,7 +44,7 @@ import { AppDemoService } from './services/app-demo.service';
     AngularDirectiveComponent,
     PipesComponent,
     FormInputBindingComponent,
-    ReactiveFormComponent,
+    FormDemoComponent,
     AngularServicesComponent,
     TemplateDataBindingComponent,
     TestComponent,

@@ -4,13 +4,13 @@ import { FormValidationService } from '@core/services/form-validation.service';
 
 import { NgForm } from '@angular/forms'; // For Template Driven Form
 @Component({
-    selector: 'app-reactive-form',
-    templateUrl: './reactive-form.component.html',
+    selector: 'app-form-demo',
+    templateUrl: './form-demo.component.html',
     providers: [FormValidationService],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class ReactiveFormComponent implements OnInit {
+export class FormDemoComponent implements OnInit {
   loading = false;
 
   DataGender: Array<any> = [
