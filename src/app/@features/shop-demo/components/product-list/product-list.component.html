@@ -1,3 +1,17 @@
 <h5>Products</h5>
 
-{{ products$ | async | json }}
+<!-- {{ products$ | async | json }} -->
+<div class="row">
+    @if (products$ | async; as products) {
+    @for (product of products; track $index) {
+    <div class="col-md-3">
+        <h5>{{ product.name }}</h5>
+        <p>{{ product.description }}</p>
+        <p>Price: {{ product.pricing.discountedPrice }}</p>
+        <app-button (click)="addToCart(product)">Add to cart</app-button>
+    </div>
+    }
+    } @else {
+    <p>No products available.</p>
+    }
+</div>
