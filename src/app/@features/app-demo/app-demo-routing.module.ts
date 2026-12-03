@@ -12,7 +12,6 @@ import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
 import { EmployeeComponent } from './components/observable-in-angular/employee.component';
-import { TransferFundComponent } from './components/transfer-fund/transfer-fund.component';
 import { ContentCardComponent } from './components/content-card/content-card.component';
 import { AgGridTableExampleComponent } from './components/ag-grid-table-example/ag-grid-table-example.component';
 import { TranslationDemoComponent } from './components/translation-demo/translation-demo.component';
@@ -35,7 +34,6 @@ const routes: Routes = [{
     { path: 'child-comp', component: ChildComponent },
     { path: 'parent-comp', component: ParentComponent },
     { path: 'employee', component: EmployeeComponent },
-    { path: 'tranfer-fund', component: TransferFundComponent },
     { path: 'content-projection', component: ContentCardComponent },
     { path: 'ag-grid', component: AgGridTableExampleComponent },
     { path: 'translate', component: TranslationDemoComponent},

@@ -14,7 +14,6 @@ import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
 import { EmployeeComponent } from './components/observable-in-angular/employee.component';
-import { TransferFundComponent } from './components/transfer-fund/transfer-fund.component';
 import { AddToCartComponent } from './components/form-input-binding/add-to-cart/add-to-cart.component';
 import { SumDigitPipePipe } from './pipes/custom-pipes/sum-digit-pipe.pipe';
 import { ContentCardComponent } from './components/content-card/content-card.component';
@@ -51,7 +50,6 @@ import { AppDemoService } from './services/app-demo.service';
     ChildComponent,
     ParentComponent,
     EmployeeComponent,
-    TransferFundComponent,
     AddToCartComponent,
     SumDigitPipePipe,
     ContentCardComponent,
