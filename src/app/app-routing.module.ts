@@ -28,7 +28,11 @@ const routes: Routes = [
       {
         path: 'uikit',
         loadComponent: () => import('./@components/ui-kit-demo/ui-kit-demo.component').then(m => m.UiKitDemoComponent)
-      }
+      },
+      {
+        path: 'shop',
+        loadComponent: () => import('./@features/shop-demo/components/shop-demo-main-container/shop-demo-main-container.component').then(m => m.ShopDemoMainContainerComponent)
+      },
     ]
   },
   {

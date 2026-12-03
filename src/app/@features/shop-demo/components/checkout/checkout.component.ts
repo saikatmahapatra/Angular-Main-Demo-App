@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-checkout',
-  standalone: false,
+  standalone: true,
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss',
 })
