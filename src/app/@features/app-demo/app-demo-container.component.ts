@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonService } from '@core/services/common.service';
 
 @Component({
-  selector: 'app-app-demo-layout',
+  selector: 'app-app-demo-container',
   standalone: false,
   template: `
     <h1>{{ title }}</h1>
@@ -17,7 +17,7 @@ import { CommonService } from '@core/services/common.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: ``,
 })
-export class AppDemoLayoutComponent {
+export class AppDemoContainerComponent {
   title = 'Angular';
   subtitle = 'Self Learning & PoC';
 

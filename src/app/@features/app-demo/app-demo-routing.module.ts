@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 // import ActivateRoute, ParamMap for query string related things
-import { AppDemoLayoutComponent } from './app-demo-layout.component';
+import { AppDemoContainerComponent } from './app-demo-container.component';
 import { Routes, RouterModule, ActivatedRoute, ParamMap } from '@angular/router';
 import { TemplateDataBindingComponent } from './components/template-data-binding/template-data-binding.component';
 import { AngularDirectiveComponent } from './components/angular-directive/angular-directive.component';
@@ -20,7 +20,7 @@ import { CatalogDetailComponent } from './components/catalog-detail/catalog-deta
 
 const routes: Routes = [{
   path: '',
-  component: AppDemoLayoutComponent,
+  component: AppDemoContainerComponent,
   children: [
     { path: '', redirectTo: 'prime-ng', pathMatch: 'full' },
     { path: 'test', component: TestComponent },

@@ -22,7 +22,7 @@ import { AgGridTableExampleComponent } from './components/ag-grid-table-example/
 import { TranslationDemoComponent } from './components/translation-demo/translation-demo.component';
 //import { KoreAiComponent } from './kore-ai/kore-ai.component';
 import { TranslateLangModule } from '../../translate-language.module';
-import { AppDemoLayoutComponent } from './app-demo-layout.component';
+import { AppDemoContainerComponent } from './app-demo-container.component';
 import { UiKitModule } from '../../@ui-kit/ui-kit.module';
 import { AppDemoService } from './services/app-demo.service';
 
@@ -39,7 +39,7 @@ import { AppDemoService } from './services/app-demo.service';
     UiKitModule
   ],
   declarations: [
-    AppDemoLayoutComponent,
+    AppDemoContainerComponent,
     AngularDirectiveComponent,
     PipesComponent,
     FormInputBindingComponent,
