@@ -18,8 +18,6 @@ import { ContentCardComponent } from './components/content-card/content-card.com
 import { AgGridTableExampleComponent } from './components/ag-grid-table-example/ag-grid-table-example.component';
 import { TranslationDemoComponent } from './components/translation-demo/translation-demo.component';
 import { CatalogDetailComponent } from './components/catalog-detail/catalog-detai.component';
-import { ShoppingCartMainContainerComponent } from './components/shopping-cart/shopping-cart-main-container.component';
-import { MyCartComponent } from './components/shopping-cart/my-cart/my-cart.component';
 //import { KoreAiComponent } from './kore-ai/kore-ai.component';
 
 const routes: Routes = [{
@@ -44,9 +42,7 @@ const routes: Routes = [{
     { path: 'ag-grid', component: AgGridTableExampleComponent },
     { path: 'translate', component: TranslationDemoComponent},
     //{ path: 'kore-ai', component: KoreAiComponent},
-    { path: 'catalog-detail', component: CatalogDetailComponent },
-    { path: 'shopping-cart', component: ShoppingCartMainContainerComponent },
-    { path: 'shopping-cart/my-cart', component: MyCartComponent },
+    { path: 'catalog-detail', component: CatalogDetailComponent }
   ]
 }];
 
