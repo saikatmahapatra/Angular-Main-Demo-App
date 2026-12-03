@@ -27,7 +27,6 @@ export class ProductListComponent implements OnInit {
 
   addToCart(product: Product) {
     if (this.mycart && this.mycart.length > 0) {
-      console.log('Current cart:', this.mycart);
       // find if product already exists in cart
       const existingProduct = this.mycart.find(p => p.id === product.id);
       if (existingProduct) {
@@ -37,11 +36,9 @@ export class ProductListComponent implements OnInit {
         this.mycart.push(product);
       }
     } else {
-      console.log('Cart is empty');
       product.qty = 1;
       this.mycart.push(product);
     }
-
     this.shopDemoService.updateCart(this.mycart);
   }
 }
