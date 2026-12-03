@@ -5,14 +5,14 @@ import { ContentCardComponent } from '../content-card/content-card.component';
 import { ExcelService } from '@core/services/excel.service';
 import { Product } from '../../models/product.model';
 @Component({
-  selector: 'app-test',
-  templateUrl: './test.component.html',
-  styleUrls: ['./test.component.scss'],
+  selector: 'app-home-page-demo',
+  templateUrl: './home-page-demo.component.html',
+  styleUrls: ['./home-page-demo.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 
-export class TestComponent implements OnInit, AfterViewInit {
+export class HomePageDemoComponent implements OnInit, AfterViewInit {
   clickMessage = '';
   keyUpInputData = '';
   btnHidden = true;

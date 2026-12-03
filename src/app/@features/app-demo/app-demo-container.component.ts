@@ -22,7 +22,7 @@ export class AppDemoContainerComponent {
   subtitle = 'Self Learning & PoC';
 
   menuLinks = [
-    { link: '/demo', text: 'Angular Basics' },
+    { link: '/demo/home-page', text: 'Home - Angular Basics Concepts' },
     { link: '/demo/form-demo', text: 'Template Driven & Reactive Form' },
     { link: '/demo/parent-comp', text: 'Parent-Child Component' },
     { link: '/demo/content-projection', text: 'Content Projection' },

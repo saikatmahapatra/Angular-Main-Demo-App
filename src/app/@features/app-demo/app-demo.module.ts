@@ -6,7 +6,7 @@ import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
 
 import { AppDemoContainerComponent } from './app-demo-container.component';
-import { TestComponent } from './components/test/test.component';
+import { HomePageDemoComponent } from './components/home-page-demo/home-page-demo.component';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
@@ -36,7 +36,7 @@ import { AppDemoService } from './services/app-demo.service';
   declarations: [
     AppDemoContainerComponent,
     FormDemoComponent,
-    TestComponent,
+    HomePageDemoComponent,
     ChildComponent,
     ParentComponent,
     AddToCartComponent,

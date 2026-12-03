@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
+import { Routes, RouterModule, ActivatedRoute, ParamMap } from '@angular/router';
 // import ActivateRoute, ParamMap for query string related things
 import { AppDemoContainerComponent } from './app-demo-container.component';
-import { Routes, RouterModule, ActivatedRoute, ParamMap } from '@angular/router';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
-import { TestComponent } from './components/test/test.component';
+import { HomePageDemoComponent } from './components/home-page-demo/home-page-demo.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
 import { ContentCardComponent } from './components/content-card/content-card.component';
@@ -16,8 +16,8 @@ const routes: Routes = [{
   path: '',
   component: AppDemoContainerComponent,
   children: [
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
-    { path: 'home', component: TestComponent },
+    { path: '', redirectTo: 'home-page', pathMatch: 'full' },
+    { path: 'home-page', component: HomePageDemoComponent },
     { path: 'form-demo', component: FormDemoComponent },
     { path: 'child-comp', component: ChildComponent },
     { path: 'parent-comp', component: ParentComponent },
