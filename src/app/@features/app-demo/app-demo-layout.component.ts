@@ -38,7 +38,8 @@ export class AppDemoLayoutComponent {
     { link: '/demo/translate', text: 'NGX-Translation (i18n)' },
     { link: '/demo/kore-ai', text: 'Kore.ai poc' },
     { link: '/uikit', text: 'Reusable Standalone UI Components (Design System)' },
-    { link: '/demo/catalog-detail', text: 'Catalog Detail (Signal-based Store)' }
+    { link: '/demo/catalog-detail', text: 'Catalog Detail (Signal-based Store)' },
+    { link: '/demo/shopping-cart', text: 'E-Commerce Shopping Cart' }
   ];
 
   constructor(private commonSvc: CommonService) {

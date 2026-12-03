@@ -26,7 +26,7 @@ import { TranslationDemoComponent } from './components/translation-demo/translat
 import { TranslateLangModule } from '../../translate-language.module';
 import { AppDemoLayoutComponent } from './app-demo-layout.component';
 import { UiKitModule } from '../../@ui-kit/ui-kit.module';
-import { MainContainerComponent } from './components/shopping-cart/main-container.component';
+import { ShoppingCartMainContainerComponent } from './components/shopping-cart/shopping-cart-main-container.component';
 import { ProductListComponent } from './components/shopping-cart/product-list/product-list.component';
 import { MyCartComponent } from './components/shopping-cart/my-cart/my-cart.component';
 import { CheckoutComponent } from './components/shopping-cart/checkout/checkout.component';
@@ -63,7 +63,7 @@ import { OrderStatusComponent } from './components/shopping-cart/order-status/or
     ContentCardComponent,
     AgGridTableExampleComponent,
     TranslationDemoComponent,
-    MainContainerComponent,
+    ShoppingCartMainContainerComponent,
     ProductListComponent,
     MyCartComponent,
     CheckoutComponent,
