@@ -7,7 +7,6 @@ import { Component, OnInit } from '@angular/core';
   styleUrl: './product-list.component.scss',
 })
 export class ProductListComponent implements OnInit {
-  products: any[] = [];
 
   constructor() {
 
