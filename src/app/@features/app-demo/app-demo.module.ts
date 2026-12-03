@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
-import { AngularDirectiveComponent } from './components/angular-directive/angular-directive.component';
 import { PipesComponent } from './pipes/pipes.component';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
@@ -39,7 +38,6 @@ import { AppDemoService } from './services/app-demo.service';
   ],
   declarations: [
     AppDemoContainerComponent,
-    AngularDirectiveComponent,
     PipesComponent,
     FormInputBindingComponent,
     FormDemoComponent,
