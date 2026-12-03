@@ -1,34 +1,27 @@
 <!--#########################################################-->
-<!-- Template Basics (Data & Event Binding) -->
+<!-- Data & Event Binding -->
 <!--#########################################################-->
-<h1 class="page-title">Template Basics (Data & Event Binding)</h1>
+<h1 class="page-title">Template Basic: Event Binding Syntax () - oneway, Property Binding Syntax [] - oneway, Two-way
+  Binding Syntax [(ngModel)]="userName"</h1>
+<p>Remember that HTML attributes (name, value, id, class) and DOM properties (data-*) are different things, even when
+  they have the same name.</p>
 <p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class present in test.component.scss
 </p>
-<div class="row">
+<div class="row mb-4">
   <div class="col-md-12">
-    <h6>Interpolation Syntax double curly braces</h6>
-    <p>The sum of 1+1+9 is {{1+1+9}}</p>
+    <h5>Interpolation Syntax double curly braces</h5>
     <p>The sum of 1+1+getVal() is {{1+1+getVal()}}</p>
-    <p>Function interpolation</p>
-    <p>function from component works = {{getVal()}}</p>
-    <h6>*ngFor Loop</h6>
+    <h5>*ngFor Loop (old syntax)</h5>
     <div *ngFor="let fruit of fruits">
       <div>{{fruit.name}} is {{fruit.color}}</div>
     </div>
-    <h6>Example Two-way Data Binding : [(ngModel)] & Event Binding (click)</h6>
-    <input type="text" ngModel placeholder="Name" #userName="ngModel">
-    Input = {{userName.value}}
+
+    <h5>@ for Loop (new syntax)</h5>
+    @for (fruit of fruits; track $index) {
+      <div>{{fruit.name}} is {{fruit.color}}</div>
+    }
   </div>
 </div>
-
-
-
-<!--#########################################################-->
-<!-- Data & Event Binding -->
-<!--#########################################################-->
-<h1 class="page-title">Event Binding () - oneway, Property Binding [] - oneway, Twoway Binding [(ngModel)]="name"</h1>
-Remember that HTML attributes (name, value, id, class) and DOM properties (data-*) are different things, even when they
-have the same name.
 
 <div class="row example">
   <div class="col-md-12">
@@ -78,8 +71,6 @@ have the same name.
       <li><b>Attribute Directives:</b> This is used as an attribute of HTML element. These are used to chnage
         appearence, behaviour of an component or another directive. Example - ngStyle</li>
     </ul>
-
-
     <h6>Attribute Directive Example- Refer to highlight.directive.ts</h6>
     <div highlight class="">Mouse over this text. Color will be changed</div>
   </div>
