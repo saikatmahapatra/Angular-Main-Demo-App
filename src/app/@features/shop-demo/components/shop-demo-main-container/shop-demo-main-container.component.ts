@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ShopDemoService } from '../../services/shop-demo.service';
 import { ProductListComponent } from '../product-list/product-list.component';
 import { MyCartComponent } from '../my-cart/my-cart.component';
 import { CheckoutComponent } from '../checkout/checkout.component';
@@ -18,6 +19,14 @@ import { RouterModule } from '@angular/router';
   templateUrl: './shop-demo-main-container.component.html',
   styleUrl: './shop-demo-main-container.component.scss',
 })
-export class ShopDemoMainContainerComponent {
+export class ShopDemoMainContainerComponent implements OnInit {
+  constructor(public shopDemoService: ShopDemoService) {}
   cartItemCount = 0;
+  cartItemQtyCount = 0;
+
+  ngOnInit() {
+    const cart = this.shopDemoService.myCart();
+    this.cartItemCount = cart.length;
+    this.cartItemQtyCount = cart.reduce((acc, item) => acc + item.qty, 0);
+  }
 }

@@ -41,5 +41,7 @@ export class ProductListComponent implements OnInit {
       product.qty = 1;
       this.mycart.push(product);
     }
+
+    this.shopDemoService.updateCart(this.mycart);
   }
 }
