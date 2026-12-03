@@ -4,13 +4,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
-import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
 import { EmployeeComponent } from './components/observable-in-angular/employee.component';
-import { AddToCartComponent } from './components/form-input-binding/add-to-cart/add-to-cart.component';
+import { AddToCartComponent } from './components/add-to-cart/add-to-cart.component';
 import { SumDigitPipePipe } from './pipes/sum-digit-pipe.pipe';
 import { ContentCardComponent } from './components/content-card/content-card.component';
 import { AgGridModule } from 'ag-grid-angular';
@@ -36,7 +35,6 @@ import { AppDemoService } from './services/app-demo.service';
   ],
   declarations: [
     AppDemoContainerComponent,
-    FormInputBindingComponent,
     FormDemoComponent,
     TestComponent,
     ChildComponent,

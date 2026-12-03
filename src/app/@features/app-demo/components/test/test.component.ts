@@ -13,14 +13,22 @@ import { Product } from '../../models/product.model';
 })
 
 export class TestComponent implements OnInit, AfterViewInit {
-
+  clickMessage = '';
+  keyUpInputData = '';
+  btnHidden = true;
+  buttonCss = 'btn-primary';
+  isDisabled = false;
+  userName = 'johnsmith';
+  inputVal: any;
+  myClassExpression: any = 'text-danger mx-3 text-underline';
+  isDanger = true;
+  productQty = 2;
   // static data for fruits list
   fruits = [
     { name: "Banana", color: "yellow" },
     { name: "Mango", color: "green" },
     { name: "Apple", color: "Red" }
   ];
-
   // static data for products list
   products: Product[] = [
     { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, stockQty: 50, qty: 1 },
@@ -28,15 +36,15 @@ export class TestComponent implements OnInit, AfterViewInit {
     { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, stockQty: 20, qty: 1 },
     { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
   ];
-
   // customers
   customers: any[] = [];
-
   birthday = new Date(1988, 3, 15);
   name = 'Saikat Mahapatra';
   productPrice = 1999.3;
   users: any[] = [];
   homeLoan = 7;
+
+
 
   /**
    * Order By
@@ -52,21 +60,15 @@ export class TestComponent implements OnInit, AfterViewInit {
     { id: 4, name: 'Adam', mobile: '9830098310', age: 35 },
   ];
 
-
-
   @Input()
   showShubhead: boolean = false;
   routeData: any;
   msg = '';
-
   myVal = signal(51);
-
-
   dataForExcel: any = [];
 
   @ViewChild(ContentCardComponent)
   private contentCC !: ContentCardComponent;
-
   @ViewChildren(ContentCardComponent)
   private childrenContentCard!: QueryList<ContentCardComponent>;
 
@@ -76,7 +78,7 @@ export class TestComponent implements OnInit, AfterViewInit {
     private cd: ChangeDetectorRef,
     private excelService: ExcelService
   ) {
-
+    
   }
 
   ngOnInit() {
@@ -90,6 +92,32 @@ export class TestComponent implements OnInit, AfterViewInit {
 
   getVal() {
     return 3;
+  }
+
+  buttonClick(event: any) {
+    console.log(event);
+    this.clickMessage = 'You have clicked button value';
+  }
+
+  onInputFocus(event: any) {
+    console.log(event);
+    this.keyUpInputData = 'Focus Event===>' + event.target.value;
+  }
+
+  onInputKeyUp(event: any) {
+    console.log(event);
+    this.keyUpInputData = 'Keyup Event===>' + event.target.value;
+    console.log(this.keyUpInputData);
+  }
+
+  onInputBlur(event: any) {
+    console.log(event);
+    this.keyUpInputData = 'Blur Event===>' + event.target.value;
+  }
+
+  getValue(event: any): string {
+    this.inputVal = (event.target as HTMLInputElement).value;
+    return this.inputVal;
   }
 
   //On clicking table header make it order

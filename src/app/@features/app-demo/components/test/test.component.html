@@ -23,6 +23,45 @@
 
 
 
+<!--#########################################################-->
+<!-- Data & Event Binding -->
+<!--#########################################################-->
+<h1 class="page-title">Event Binding () - oneway, Property Binding [] - oneway, Twoway Binding [(ngModel)]="name"</h1>
+Remember that HTML attributes (name, value, id, class) and DOM properties (data-*) are different things, even when they
+have the same name.
+
+<div class="row example">
+  <div class="col-md-12">
+    <button class="btn {{buttonCss}}" (click)="buttonClick($event)">Click this Button</button> {{clickMessage}}
+    <input class="form-control my-4" type="text" name="username" placeholder="Enter Username"
+      (keyup)="onInputKeyUp($event)" (focus)="onInputFocus($event)" (blur)="onInputBlur($event)"> {{keyUpInputData}}
+    <div class="my-4">
+      <h5>Property and attribute comparison</h5>
+      <label>disabled property <code>[disabled]="isDisabled ? true : false"</code></label>
+      <input class="form-control" type="text" placeholder="first name" name="fname"
+        [disabled]="isDisabled ? true : false">
+      <label>disabled attribute <code>[attr.disabled]="isDisabled ? 'disabled' : 'null' "</code></label>
+      <input class="form-control" type="text" placeholder="last name" name="lname"
+        [attr.disabled]="isDisabled ? 'disabled' : 'null' ">
+      <label>value property binding <code>[value]="userName"</code></label>
+      <input type="text" class="form-control" [value]="userName" placeholder="name">
+    </div>
+    <button class="btn btn-primary">Submit</button>
+    <input type="text" (input)="getValue($event)" class="form-control" placeholder="test">
+    <div>value = {{inputVal}}</div>
+    <h5>CSS/Style binding</h5>
+    <div [class]="myClassExpression">This is a saple text where we are appliying multiple CSS class
+      [class]="myClassExpression"</div>
+    <div [class.text-danger]="isDanger">This is a saple text where we are appliying single CSS class
+      [class.text-danger]="isDanger"</div>
+    <h5 class="mt-3">Two Way binding</h5>
+    <app-add-to-cart [(qty)]="productQty"></app-add-to-cart>
+    <p>De-sugared two-way binding</p>
+    <app-add-to-cart [qty]="productQty" (qtyChange)="productQty=$event"></app-add-to-cart>
+  </div>
+</div>
+
+
 
 <!--#########################################################-->
 <!-- Directives in Angular -->
@@ -56,7 +95,8 @@
 <div class="row example">
   <div class="col-md-12">
     <h6>Built-in pipes |</h6>
-    <p>Angular comes with a stock of pipes such as DatePipe, UpperCasePipe, LowerCasePipe, CurrencyPipe, and PercentPipe. They are all available for use in any template.</p>
+    <p>Angular comes with a stock of pipes such as DatePipe, UpperCasePipe, LowerCasePipe, CurrencyPipe, and
+      PercentPipe. They are all available for use in any template.</p>
     <table class="table">
       <thead>
         <tr>
@@ -102,27 +142,33 @@
     <p>{{'saikat.mahapatra@gmail.com'|mask:'email'}}</p>
     <h6>Sum of digits in mumber</h6>
     <input type="text" placeholder="enter number" ngModel #defaultNum="ngModel">
-    Sum of number in {{defaultNum.value}} is <span class="text-bold text-primary h5">{{defaultNum.value|sumDigit:'arg1':'arg2'}}</span>
+    Sum of number in {{defaultNum.value}} is <span
+      class="text-bold text-primary h5">{{defaultNum.value|sumDigit:'arg1':'arg2'}}</span>
   </div>
   <div class="col-md-12 mt-3">
     <h6>OrderBy Custom Pipe </h6>
     <table class="table">
       <thead>
         <tr>
-          <th [class.active]="order === 'id'" (click)="setOrder('id')">ID <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
-          <th [class.active]="order === 'name'" (click)="setOrder('name')" class="mdl-data-table__cell--non-numeric">Name <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
-          <th [class.active]="order === 'age'" (click)="setOrder('age')">Age <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
-          <th [class.active]="order === 'mobile'" (click)="setOrder('mobile')">Phone <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'id'" (click)="setOrder('id')">ID <span [hidden]="reverse"><i
+                class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'name'" (click)="setOrder('name')" class="mdl-data-table__cell--non-numeric">
+            Name <span [hidden]="reverse"><i class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i
+                class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'age'" (click)="setOrder('age')">Age <span [hidden]="reverse"><i
+                class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
+          <th [class.active]="order === 'mobile'" (click)="setOrder('mobile')">Phone <span [hidden]="reverse"><i
+                class="fa fa-sort-desc"></i></span><span [hidden]="!reverse"><i class="fa fa-sort-asc"></i></span></th>
         </tr>
       </thead>
       <tbody>
         @for (student of students | orderBy: order:reverse; track student) {
-          <tr>
-            <td>{{ student.id }}</td>
-            <td>{{ student.name }}</td>
-            <td>{{ student.age }}</td>
-            <td>{{ student.mobile }}</td>
-          </tr>
+        <tr>
+          <td>{{ student.id }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.age }}</td>
+          <td>{{ student.mobile }}</td>
+        </tr>
         }
       </tbody>
     </table>
@@ -135,28 +181,33 @@
 <!--#########################################################-->
 <h1>Service, Provide, and Dependency Injection</h1>
 <div>
-  <strong>Service:</strong> 
+  <strong>Service:</strong>
   <ul>
-    <li>A TypeScript class with a focused job—like fetching API data, logging, managing shared state, or handling authentication.</li>
+    <li>A TypeScript class with a focused job—like fetching API data, logging, managing shared state, or handling
+      authentication.</li>
     <li>It keeps components lean and UI-focused while letting you share logic and data across multiple components.</li>
-    <li>Usually decorated with @Injectable() so Angular can inject other dependencies into it and wire it into the DI system.</li>
+    <li>Usually decorated with @Injectable() so Angular can inject other dependencies into it and wire it into the DI
+      system.</li>
   </ul>
 </div>
 
 <div>
-  <strong>Provider:</strong> 
+  <strong>Provider:</strong>
   <ul>
-    <li>A configuration recipe that maps a token (like a class name or InjectionToken) to instructions for producing a value or instance.</li>
+    <li>A configuration recipe that maps a token (like a class name or InjectionToken) to instructions for producing a
+      value or instance.</li>
     <li> Injectable providedIn: 'root' creates an app-wide singleton and supports tree-shaking.</li>
     <li>A component's providers array creates a fresh instance scoped to that component and its subtree.</li>
   </ul>
 </div>
 
 <div>
-  <strong>Dependency Injection (DI):</strong> 
+  <strong>Dependency Injection (DI):</strong>
   <ul>
-    <li> A design pattern where a class receives what it needs from the outside instead of building or looking up dependencies itself.</li>
-    <li> Angular's hierarchical injectors look up the requested dependency and supply an instance via constructor parameters or the inject() function.</li>
+    <li> A design pattern where a class receives what it needs from the outside instead of building or looking up
+      dependencies itself.</li>
+    <li> Angular's hierarchical injectors look up the requested dependency and supply an instance via constructor
+      parameters or the inject() function.</li>
     <li> It lowers coupling, makes swapping mocks in tests much easier, and keeps code modular.</li>
   </ul>
 </div>
