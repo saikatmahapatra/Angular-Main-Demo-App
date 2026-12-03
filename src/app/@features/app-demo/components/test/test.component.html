@@ -2,7 +2,8 @@
 <!-- Template Basics (Data & Event Binding) -->
 <!--#########################################################-->
 <h1 class="page-title">Template Basics (Data & Event Binding)</h1>
-<p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class present in test.component.scss</p>
+<p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class present in test.component.scss
+</p>
 <div class="row">
   <div class="col-md-12">
     <h6>Interpolation Syntax double curly braces</h6>
@@ -21,20 +22,51 @@
 </div>
 
 
+
+<!--#########################################################-->
+<!-- Directives in Angular -->
+<!--#########################################################-->
+<h1 class="page-title">Directives in Angular</h1>
+<div class="row">
+  <div class="col-md-12">
+    <p>An Attribute directive changes appearence and behaviour of a DOM element. There are <b>3 types</b> of directive
+      in angular</p>
+    <ul>
+      <li><b>Component Directives:</b> This is common directive</li>
+      <li><b>Structural Directives:</b> change the DOM layout by adding and removing DOM elements. Example ngFor, ngIf
+      </li>
+      <li><b>Attribute Directives:</b> This is used as an attribute of HTML element. These are used to chnage
+        appearence, behaviour of an component or another directive. Example - ngStyle</li>
+    </ul>
+
+
+    <h6>Attribute Directive Example- Refer to highlight.directive.ts</h6>
+    <div highlight class="">Mouse over this text. Color will be changed</div>
+  </div>
+</div>
+
+
+
+
+<!--#########################################################-->
+<!-- Others -->
+<!--#########################################################-->
 <h1>Others</h1>
 <p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class</p>
 <h2>Use of ActiveRoute, ParamMap</h2>
 {{routeData}}
 <h1 class="page-title">Using content card component, &#64;ViewChild</h1>
 <app-content-card [message]="msg">
-    <h4 class="text-primary">Example of Single Slot</h4>
-    This content is coming from test.component.html and its a single slot projection
+  <h4 class="text-primary">Example of Single Slot</h4>
+  This content is coming from test.component.html and its a single slot projection
 
 
-    <h4 class="text-primary">Example of Multi Slot</h4>
-    <div slot3><button class="btn btn-primary">CTA Button</button></div>
-    <div slot2>sub heading1</div>
-    <div slot1><h2>Get 5% off on purchase</h2></div>
+  <h4 class="text-primary">Example of Multi Slot</h4>
+  <div slot3><button class="btn btn-primary">CTA Button</button></div>
+  <div slot2>sub heading1</div>
+  <div slot1>
+    <h2>Get 5% off on purchase</h2>
+  </div>
 </app-content-card>
 
 <div class="my-4">
