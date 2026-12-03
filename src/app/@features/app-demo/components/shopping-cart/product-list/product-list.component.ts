@@ -14,9 +14,13 @@ export class ProductListComponent implements OnInit {
 
   }
 
-  ngOnInit(): void {
-    void this.appDemoService.getProducts().then(products => {
-      this.products = products;
+  ngOnInit() {
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.appDemoService.getProducts().subscribe((data: any) => {
+      this.products = data;
     });
   }
 }

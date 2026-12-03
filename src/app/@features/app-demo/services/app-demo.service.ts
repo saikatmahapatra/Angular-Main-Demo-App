@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { from, Observable } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 
 @Injectable()
 export class AppDemoService {
@@ -10,10 +12,10 @@ export class AppDemoService {
   }
 
   // get list of products from assets/data/products.json
-  getProducts() {
-    return fetch('../../../../assets/data/products.json')
-      .then(response => response.json())
-      .then(data => data.products);
+  getProducts(): Observable<any[]> {
+    return from(fetch('/assets/data/products.json')).pipe(
+      switchMap(response => response.json())
+    );
   }
 
 }
