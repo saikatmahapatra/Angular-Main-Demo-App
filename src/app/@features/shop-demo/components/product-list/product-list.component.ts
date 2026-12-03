@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { ShopDemoService } from '../../services/shop-demo.service';
 import { JsonPipe } from '@angular/common';
+import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [JsonPipe],
+  imports: [],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })
 export class ProductListComponent implements OnInit {
-  products: any[] = [];
+  products: Product[] = [];
   constructor(private readonly shopDemoService: ShopDemoService) {
 
   }
@@ -20,7 +21,7 @@ export class ProductListComponent implements OnInit {
   }
 
   getProducts() {
-    this.shopDemoService.getProducts().subscribe((data: any) => {
+    this.shopDemoService.getProducts().subscribe((data: Product[]) => {
       this.products = data;
       console.log('Products:', this.products);
     });

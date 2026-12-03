@@ -1,3 +1,7 @@
 <h5>Products</h5>
 
-{{products | json}}
+@for (product of products; track $index) {
+    <div>
+        <h6>{{product.name}}</h6>
+    </div>
+}
