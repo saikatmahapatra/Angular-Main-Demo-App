@@ -1,13 +1,13 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'app-add-to-cart',
-    templateUrl: './add-to-cart.component.html',
-    styleUrls: ['./add-to-cart.component.scss'],
+    selector: 'app-button-quantity',
+    templateUrl: './button-quantity.component.html',
+    styleUrls: ['./button-quantity.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class AddToCartComponent implements OnInit {
+export class ButtonQuantityComponent implements OnInit {
 
   @Input()
   qty!: number;

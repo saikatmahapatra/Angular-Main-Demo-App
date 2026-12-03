@@ -10,7 +10,7 @@ import { HomePageDemoComponent } from './components/home-page-demo/home-page-dem
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
-import { AddToCartComponent } from './components/add-to-cart/add-to-cart.component';
+import { ButtonQuantityComponent } from './components/button-quantity/button-quantity.component';
 import { SumDigitPipePipe } from './pipes/sum-digit-pipe.pipe';
 import { ContentCardComponent } from './components/content-card/content-card.component';
 import { AgGridModule } from 'ag-grid-angular';
@@ -39,7 +39,7 @@ import { AppDemoService } from './services/app-demo.service';
     HomePageDemoComponent,
     ChildComponent,
     ParentComponent,
-    AddToCartComponent,
+    ButtonQuantityComponent,
     SumDigitPipePipe,
     ContentCardComponent,
     AgGridTableExampleComponent,

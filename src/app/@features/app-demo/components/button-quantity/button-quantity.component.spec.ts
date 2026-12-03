@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddToCartComponent } from './add-to-cart.component';
+import { ButtonQuantityComponent } from './button-quantity.component';
 
-describe('AddToCartComponent', () => {
-  let component: AddToCartComponent;
-  let fixture: ComponentFixture<AddToCartComponent>;
+describe('ButtonQuantityComponent', () => {
+  let component: ButtonQuantityComponent;
+  let fixture: ComponentFixture<ButtonQuantityComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddToCartComponent ]
+      declarations: [ ButtonQuantityComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AddToCartComponent);
+    fixture = TestBed.createComponent(ButtonQuantityComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
