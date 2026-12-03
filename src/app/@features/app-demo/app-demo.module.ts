@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
-import { TemplateDataBindingComponent } from './components/template-data-binding/template-data-binding.component';
 import { AngularDirectiveComponent } from './components/angular-directive/angular-directive.component';
 import { PipesComponent } from './pipes/pipes.component';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
@@ -45,7 +44,6 @@ import { AppDemoService } from './services/app-demo.service';
     FormInputBindingComponent,
     FormDemoComponent,
     AngularServicesComponent,
-    TemplateDataBindingComponent,
     TestComponent,
     ChildComponent,
     ParentComponent,

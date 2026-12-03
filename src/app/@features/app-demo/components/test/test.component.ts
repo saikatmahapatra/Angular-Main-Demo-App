@@ -4,14 +4,29 @@ import { ContentCardComponent } from '../content-card/content-card.component';
 import { ExcelService } from '@core/services/excel.service';
 import { Product } from '../../models/product.model';
 @Component({
-    selector: 'app-test',
-    templateUrl: './test.component.html',
-    styleUrls: ['./test.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-test',
+  templateUrl: './test.component.html',
+  styleUrls: ['./test.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 
 export class TestComponent implements OnInit, AfterViewInit {
+
+  // static data for fruits list
+  fruits = [
+    { name: "Banana", color: "yellow" },
+    { name: "Mango", color: "green" },
+    { name: "Apple", color: "Red" }
+  ];
+
+  // static data for products list
+  products: Product[] = [
+    { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, stockQty: 50, qty: 1 },
+    { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, stockQty: 30, qty: 1 },
+    { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, stockQty: 20, qty: 1 },
+    { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
+  ];
 
   @Input()
   showShubhead: boolean = false;
@@ -23,14 +38,6 @@ export class TestComponent implements OnInit, AfterViewInit {
 
   dataForExcel: any = [];
 
-  products: Product[] = [
-    { id: 1, name: 'Apple iPhone 15', category: 'Smartphones', unitPrice: 799, stockQty: 50, qty: 1 },
-    { id: 2, name: 'Samsung Galaxy S23', category: 'Smartphones', unitPrice: 699, stockQty: 30, qty: 1 },
-    { id: 3, name: 'Google Pixel 8', category: 'Smartphones', unitPrice: 599, stockQty: 20, qty: 1 },
-    { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
-  ];
-
-
   @ViewChild(ContentCardComponent)
   private contentCC !: ContentCardComponent;
 
@@ -38,10 +45,10 @@ export class TestComponent implements OnInit, AfterViewInit {
   private childrenContentCard!: QueryList<ContentCardComponent>;
 
   constructor(
-    private route: ActivatedRoute, 
-    private cd : ChangeDetectorRef,
+    private route: ActivatedRoute,
+    private cd: ChangeDetectorRef,
     private excelService: ExcelService
-    ) { 
+  ) {
 
   }
 
@@ -50,6 +57,10 @@ export class TestComponent implements OnInit, AfterViewInit {
       console.log('====>ActivatedRoute=====>', data);
     })
     this.msg = 'ngOnInit called from test.component.ts';
+  }
+
+  getVal() {
+    return 3;
   }
 
   ngAfterViewInit() {

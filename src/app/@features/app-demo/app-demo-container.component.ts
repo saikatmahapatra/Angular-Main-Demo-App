@@ -5,7 +5,7 @@ import { CommonService } from '@core/services/common.service';
   selector: 'app-app-demo-container',
   standalone: false,
   template: `
-    <h1>{{ title }}</h1>
+    <!-- <h1>{{ title }}</h1> -->
     <h5>{{ subtitle }}</h5>
     <div class="mb-4">
       @for (menu of menuLinks; track menu) {
@@ -22,8 +22,7 @@ export class AppDemoContainerComponent {
   subtitle = 'Self Learning & PoC';
 
   menuLinks = [
-    { link: '/demo/test', text: 'Test Component' },
-    { link: '/demo/template-basic', text: 'Template Basic (Data, Event Binding etc)' },
+    { link: '/demo/test', text: 'Test Component (Angular Basics)' },
     { link: '/demo/types-of-angular-directive', text: 'Directive' },
     { link: '/demo/pipes', text: 'Pipes' },
     { link: '/demo/user-input-binding', text: 'Data Binding' },

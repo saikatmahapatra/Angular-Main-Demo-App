@@ -1,13 +1,31 @@
-<h1 class="page-title">Angular Concepts</h1>
+<!--#########################################################-->
+<!-- Template Basics (Data & Event Binding) -->
+<!--#########################################################-->
+<h1 class="page-title">Template Basics (Data & Event Binding)</h1>
+<p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class present in test.component.scss</p>
+<div class="row">
+  <div class="col-md-12">
+    <h6>Interpolation Syntax double curly braces</h6>
+    <p>The sum of 1+1+9 is {{1+1+9}}</p>
+    <p>The sum of 1+1+getVal() is {{1+1+getVal()}}</p>
+    <p>Function interpolation</p>
+    <p>function from component works = {{getVal()}}</p>
+    <h6>*ngFor Loop</h6>
+    <div *ngFor="let fruit of fruits">
+      <div>{{fruit.name}} is {{fruit.color}}</div>
+    </div>
+    <h6>Example Two-way Data Binding : [(ngModel)] & Event Binding (click)</h6>
+    <input type="text" ngModel placeholder="Name" #userName="ngModel">
+    Input = {{userName.value}}
+  </div>
+</div>
+
+
+<h1>Others</h1>
 <p class="myparagraph"> this is a text paragraph with <code>.myparagraph</code> css class</p>
 <h2>Use of ActiveRoute, ParamMap</h2>
 {{routeData}}
-
-
 <h1 class="page-title">Using content card component, &#64;ViewChild</h1>
-
-
-
 <app-content-card [message]="msg">
     <h4 class="text-primary">Example of Single Slot</h4>
     This content is coming from test.component.html and its a single slot projection
