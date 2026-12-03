@@ -31,12 +31,12 @@ const routes: Routes = [
       },
       {
         path: 'shop',
-        loadComponent: () => import('./@features/shop-demo/components/shop-demo-container/shop-demo-container.component').then(m => m.ShopDemoContainerComponent)
-      },
-      {
-        path: 'shop/my-cart',
-        loadComponent: () => import('./@features/shop-demo/components/my-cart/my-cart.component').then(m => m.MyCartComponent)
-      },
+        loadComponent: () => import('./@features/shop-demo/components/shop-demo-container/shop-demo-container.component').then(m => m.ShopDemoContainerComponent),
+        children: [
+          {path: '', loadComponent: () => import('./@features/shop-demo/components/product-list/product-list.component').then(m => m.ProductListComponent)},
+          {path: 'my-cart', loadComponent: () => import('./@features/shop-demo/components/my-cart/my-cart.component').then(m => m.MyCartComponent)},
+        ]
+      }
     ]
   },
   {
