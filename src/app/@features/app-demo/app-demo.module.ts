@@ -6,7 +6,6 @@ import { SharedModule } from '@shared/shared.module';
 import { AngularDemoRoutingModule } from './app-demo-routing.module';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
-import { AngularServicesComponent } from './components/angular-services/angular-services.component';
 import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
@@ -39,7 +38,6 @@ import { AppDemoService } from './services/app-demo.service';
     AppDemoContainerComponent,
     FormInputBindingComponent,
     FormDemoComponent,
-    AngularServicesComponent,
     TestComponent,
     ChildComponent,
     ParentComponent,

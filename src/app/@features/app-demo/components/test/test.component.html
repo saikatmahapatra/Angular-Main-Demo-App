@@ -130,6 +130,38 @@
 </div>
 
 
+<!--#########################################################-->
+<!-- Service in Angular -->
+<!--#########################################################-->
+<h1>Service, Provide, and Dependency Injection</h1>
+<div>
+  <strong>Service:</strong> 
+  <ul>
+    <li>A TypeScript class with a focused job—like fetching API data, logging, managing shared state, or handling authentication.</li>
+    <li>It keeps components lean and UI-focused while letting you share logic and data across multiple components.</li>
+    <li>Usually decorated with @Injectable() so Angular can inject other dependencies into it and wire it into the DI system.</li>
+  </ul>
+</div>
+
+<div>
+  <strong>Provider:</strong> 
+  <ul>
+    <li>A configuration recipe that maps a token (like a class name or InjectionToken) to instructions for producing a value or instance.</li>
+    <li> Injectable providedIn: 'root' creates an app-wide singleton and supports tree-shaking.</li>
+    <li>A component's providers array creates a fresh instance scoped to that component and its subtree.</li>
+  </ul>
+</div>
+
+<div>
+  <strong>Dependency Injection (DI):</strong> 
+  <ul>
+    <li> A design pattern where a class receives what it needs from the outside instead of building or looking up dependencies itself.</li>
+    <li> Angular's hierarchical injectors look up the requested dependency and supply an instance via constructor parameters or the inject() function.</li>
+    <li> It lowers coupling, makes swapping mocks in tests much easier, and keeps code modular.</li>
+  </ul>
+</div>
+<h6>Calling AppDemo Service methods</h6>
+{{customers|json}}
 
 
 <!--#########################################################-->

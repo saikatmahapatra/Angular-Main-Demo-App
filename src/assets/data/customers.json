@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "name": "John Doe",
+        "mobile": "1234567890",
+        "age": 30
+    },
+    {
+        "id": 2,
+        "name": "Jane Smith",
+        "mobile": "0987654321",
+        "age": 25
+    },
+    {
+        "id": 3,
+        "name": "Alice Johnson",
+        "mobile": "5678901234",
+        "age": 28
+    }
+]

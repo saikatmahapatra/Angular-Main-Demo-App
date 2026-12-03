@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit, ChangeDetectorRef, ViewEncapsulation, Input, ViewChild, ViewChildren, QueryList, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AppDemoService } from '../../services/app-demo.service';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { ContentCardComponent } from '../content-card/content-card.component';
 import { ExcelService } from '@core/services/excel.service';
@@ -28,9 +29,13 @@ export class TestComponent implements OnInit, AfterViewInit {
     { id: 4, name: 'OnePlus 11', category: 'Smartphones', unitPrice: 699, stockQty: 25, qty: 1 }
   ];
 
+  // customers
+  customers: any[] = [];
+
   birthday = new Date(1988, 3, 15);
   name = 'Saikat Mahapatra';
   productPrice = 1999.3;
+  users: any[] = [];
   homeLoan = 7;
 
   /**
@@ -66,6 +71,7 @@ export class TestComponent implements OnInit, AfterViewInit {
   private childrenContentCard!: QueryList<ContentCardComponent>;
 
   constructor(
+    private appDemoService: AppDemoService,
     private route: ActivatedRoute,
     private cd: ChangeDetectorRef,
     private excelService: ExcelService
@@ -78,6 +84,8 @@ export class TestComponent implements OnInit, AfterViewInit {
       console.log('====>ActivatedRoute=====>', data);
     })
     this.msg = 'ngOnInit called from test.component.ts';
+
+    this.getCustomers();
   }
 
   getVal() {
@@ -103,6 +111,12 @@ export class TestComponent implements OnInit, AfterViewInit {
     // 1. Chnage this message in ngAfterContentInit
     // 2. manually call chnageDetectoreRef
     this.cd.detectChanges();
+  }
+
+  getCustomers() {
+    this.appDemoService.getCustomers().subscribe((data: any) => {
+      this.customers = data;
+    });
   }
 
   exportToExcel() {

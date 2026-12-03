@@ -4,7 +4,6 @@ import { AppDemoContainerComponent } from './app-demo-container.component';
 import { Routes, RouterModule, ActivatedRoute, ParamMap } from '@angular/router';
 import { FormInputBindingComponent } from './components/form-input-binding/form-input-binding.component';
 import { FormDemoComponent } from './components/form-demo/form-demo.component';
-import { AngularServicesComponent } from './components/angular-services/angular-services.component';
 import { TestComponent } from './components/test/test.component';
 import { ChildComponent } from './components/child/child.component';
 import { ParentComponent } from './components/parent/parent.component';
@@ -23,7 +22,6 @@ const routes: Routes = [{
     { path: 'test', component: TestComponent },
     { path: 'user-input-binding', component: FormInputBindingComponent },
     { path: 'form-demo', component: FormDemoComponent },
-    { path: 'angular-services', component: AngularServicesComponent },
     { path: 'test', component: TestComponent },
     { path: 'child-comp', component: ChildComponent },
     { path: 'parent-comp', component: ParentComponent },

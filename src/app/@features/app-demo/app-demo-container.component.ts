@@ -25,7 +25,6 @@ export class AppDemoContainerComponent {
     { link: '/demo/test', text: 'Angular Basics' },
     { link: '/demo/user-input-binding', text: 'Data Binding' },
     { link: '/demo/form-demo', text: 'Template Driven & Reactive Form' },
-    { link: '/demo/angular-services', text: 'Use of Service' },
     { link: '/demo/parent-comp', text: 'Parent-Child Component' },
     { link: '/demo/employee', text: 'Observable (RxJS Operators)' },
     { link: '/demo/tranfer-fund', text: 'Routing Basic' },
