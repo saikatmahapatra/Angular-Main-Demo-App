@@ -9,7 +9,7 @@ import { Product } from '../models/product.model';
 export class ShopDemoService {
     constructor(private readonly http: HttpClient) { }
 
-    getProducts(): Observable<Product[]> {
+    getProducts() {
         return this.http.get<Product[]>('/assets/data/products.json');
     }
 }

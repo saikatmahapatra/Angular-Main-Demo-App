@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ShopDemoService } from '../../services/shop-demo.service';
-import { JsonPipe } from '@angular/common';
+import { CommonModule, JsonPipe } from '@angular/common';
 import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, JsonPipe],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })
