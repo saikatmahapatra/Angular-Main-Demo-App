@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed } from '@angular/core';
 import { ShopDemoService } from '../../services/shop-demo.service';
 import { ProductListComponent } from '../product-list/product-list.component';
 import { MyCartComponent } from '../my-cart/my-cart.component';
@@ -21,12 +21,10 @@ import { RouterModule } from '@angular/router';
   styleUrl: './shop-demo-main-container.component.scss',
 })
 export class ShopDemoMainContainerComponent {
-  cartItemCount = 0;
-  cartItemQtyCount = 0;
+  cartItemCount = computed(() => this.shopDemoService.myCart().length);
+  cartItemQtyCount = computed(() => 
+    this.shopDemoService.myCart().reduce((acc, item) => acc + (item.qty || 0), 0)
+  );
 
-  constructor(public shopDemoService: ShopDemoService) {
-    const cart = this.shopDemoService.myCart();
-    this.cartItemCount = cart.length;
-    this.cartItemQtyCount = cart.reduce((acc, item) => acc + item.qty, 0);
-  }
+  constructor(public shopDemoService: ShopDemoService) {}
 }

@@ -9,7 +9,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, JsonPipe, UiKitModule],
+  imports: [CommonModule, UiKitModule],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,6 +39,7 @@ export class ProductListComponent implements OnInit {
       product.qty = 1;
       this.mycart.push(product);
     }
-    this.shopDemoService.updateCart(this.mycart);
+    // Create a new array reference so the signal detects the change
+    this.shopDemoService.updateCart([...this.mycart]);
   }
 }
