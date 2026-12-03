@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { ShopDemoService } from '../../services/shop-demo.service';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { Subscription } from 'rxjs';
@@ -15,8 +15,8 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent implements OnInit {
-  products$ : Observable<Product[]> = new Observable();
-  
+  products$: Observable<Product[]> = new Observable();
+  mycart: Product[] = [];
   constructor(private readonly shopDemoService: ShopDemoService) {
     this.products$ = new Observable();
   }
@@ -26,6 +26,20 @@ export class ProductListComponent implements OnInit {
   }
 
   addToCart(product: Product) {
-    console.log('Adding to cart:', product);
+    if (this.mycart && this.mycart.length > 0) {
+      console.log('Current cart:', this.mycart);
+      // find if product already exists in cart
+      const existingProduct = this.mycart.find(p => p.id === product.id);
+      if (existingProduct) {
+        existingProduct.qty += 1;
+      } else {
+        product.qty = 1;
+        this.mycart.push(product);
+      }
+    } else {
+      console.log('Cart is empty');
+      product.qty = 1;
+      this.mycart.push(product);
+    }
   }
 }

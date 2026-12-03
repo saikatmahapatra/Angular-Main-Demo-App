@@ -197,6 +197,7 @@ export interface Product {
   specifications?: ProductSpecification[];
   returnPolicy?: ReturnPolicy;
   metadata?: ProductMetadata;
+  qty: number;
 }
 
 export type ProductModel = Product;
