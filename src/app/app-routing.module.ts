@@ -31,7 +31,7 @@ const routes: Routes = [
       },
       {
         path: 'shop',
-        loadComponent: () => import('./@features/shop-demo/components/shop-demo-main-container/shop-demo-main-container.component').then(m => m.ShopDemoMainContainerComponent)
+        loadComponent: () => import('./@features/shop-demo/components/shop-demo-container/shop-demo-container.component').then(m => m.ShopDemoContainerComponent)
       },
       {
         path: 'shop/my-cart',

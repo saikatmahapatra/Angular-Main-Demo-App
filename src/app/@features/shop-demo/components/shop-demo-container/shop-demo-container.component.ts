@@ -17,10 +17,10 @@ import { RouterModule } from '@angular/router';
     RouterModule
   ],
   providers: [ShopDemoService],
-  templateUrl: './shop-demo-main-container.component.html',
-  styleUrl: './shop-demo-main-container.component.scss',
+  templateUrl: './shop-demo-container.component.html',
+  styleUrl: './shop-demo-container.component.scss',
 })
-export class ShopDemoMainContainerComponent {
+export class ShopDemoContainerComponent {
   cartItemCount = computed(() => this.shopDemoService.myCart().length);
   cartItemQtyCount = computed(() => 
     this.shopDemoService.myCart().reduce((acc, item) => acc + (item.qty || 0), 0)
