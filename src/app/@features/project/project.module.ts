@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProjectRoutingModule } from './project-routing.module';
 import { AddEditProjectComponent } from './components/add-edit-project/add-edit-project.component';
 import { AddEditTaskComponent } from './components/add-edit-task/add-edit-task.component';
-import { ProjectLayoutComponent } from './project-layout.component';
+import { ProjectContainerComponent } from './project-container.component';
 import { SharedModule } from '@shared/shared.module';
 import { ManageProjectComponent } from './components/manage-project/manage-project.component';
 import { ManageTaskComponent } from './components/manage-task/manage-task.component';
@@ -16,7 +16,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   declarations: [
     AddEditProjectComponent,
     AddEditTaskComponent,
-    ProjectLayoutComponent,
+    ProjectContainerComponent,
     ManageProjectComponent,
     ManageTaskComponent
   ],
@@ -30,3 +30,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   ]
 })
 export class ProjectModule { }
+

@@ -2,7 +2,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { LeaveRoutingModule } from './leave-routing.module';
-import { LeaveLayoutComponent } from './leave-layout.component';
+import { LeaveContainerComponent } from './leave-container.component';
 import { ApplyLeaveComponent } from './components/apply-leave/apply-leave.component';
 import { ManageLeaveComponent } from './components/manage-leave/manage-leave.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -14,7 +14,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   declarations: [
-    LeaveLayoutComponent,
+    LeaveContainerComponent,
     ApplyLeaveComponent,
     ManageLeaveComponent,
     LeaveDetailsActionsComponent,
@@ -31,3 +31,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class LeaveModule { }
+

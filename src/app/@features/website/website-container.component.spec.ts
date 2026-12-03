@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WebPageLayoutComponent } from './website-layout.component';
+import { WebPageLayoutComponent } from './website-container.component';
 
 describe('WebPageLayoutComponent', () => {
   let component: WebPageLayoutComponent;
@@ -19,3 +19,4 @@ describe('WebPageLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

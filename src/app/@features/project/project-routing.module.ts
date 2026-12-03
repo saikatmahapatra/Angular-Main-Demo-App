@@ -5,12 +5,12 @@ import { AddEditProjectComponent } from './components/add-edit-project/add-edit-
 import { AddEditTaskComponent } from './components/add-edit-task/add-edit-task.component';
 import { ManageProjectComponent } from './components/manage-project/manage-project.component';
 import { ManageTaskComponent } from './components/manage-task/manage-task.component';
-import { ProjectLayoutComponent } from './project-layout.component';
+import { ProjectContainerComponent } from './project-container.component';
 import { AdminGuard } from '@core/guards/admin.guard';
 
 const routes: Routes = [
   {
-    path: '', canActivate: [AdminGuard], component: ProjectLayoutComponent, children: [
+    path: '', canActivate: [AdminGuard], component: ProjectContainerComponent, children: [
       { path: 'manage-project', component: ManageProjectComponent },
       { path: 'add-project', component: AddEditProjectComponent },
       { path: 'edit-project/:id', component: AddEditProjectComponent },
@@ -26,3 +26,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class ProjectRoutingModule { }
+

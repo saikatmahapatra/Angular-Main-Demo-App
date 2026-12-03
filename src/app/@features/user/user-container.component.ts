@@ -2,20 +2,20 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonService } from '@core/services/common.service';
 
 @Component({
-    selector: 'app-cms-layout',
-    templateUrl: './cms-layout.component.html',
-    styleUrls: ['./cms-layout.component.scss'],
+    selector: 'app-user-container',
+    templateUrl: './user-container.component.html',
+    styles: [],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class CmsLayoutComponent implements OnInit {
+export class UserContainerComponent implements OnInit {
 
   constructor(private commonSvc: CommonService) { 
-    this.commonSvc.setTitle('CMS');
+    this.commonSvc.setTitle('Employee');
     
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
   }
 
 }

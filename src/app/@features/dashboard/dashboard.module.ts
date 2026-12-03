@@ -1,7 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
-import { DashboardLayoutComponent } from './dashboard-layout.component';
+import { DashboardContainerComponent } from './dashboard-container.component';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { PostDetailsComponent } from './components/post-details/post-details.component';
@@ -14,7 +14,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   declarations: [
-    DashboardLayoutComponent,
+    DashboardContainerComponent,
     DashboardLandingPageComponent,
     PostDetailsComponent,
     AnalyticsComponent
@@ -36,3 +36,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DashboardModule { }
+

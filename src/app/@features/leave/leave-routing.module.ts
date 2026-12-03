@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ApplyLeaveComponent } from './components/apply-leave/apply-leave.component';
-import { LeaveLayoutComponent } from './leave-layout.component';
+import { LeaveContainerComponent } from './leave-container.component';
 import { ManageLeaveComponent } from './components/manage-leave/manage-leave.component';
 import { AdminGuard } from '@core/guards/admin.guard';
 import { LeaveDetailsActionsComponent } from './components/leave-details-actions/leave-details-actions.component';
 import { LeaveBalanceCalculationComponent } from './components/leave-balance-calculation/leave-balance-calculation.component';
 
 const routes: Routes = [
-  {path: '', component: LeaveLayoutComponent, children: [
+  {path: '', component: LeaveContainerComponent, children: [
     {path: '', component: ApplyLeaveComponent},
     {path: 'apply', component: ApplyLeaveComponent},
     {path: 'manage', canActivate: [AdminGuard], component: ManageLeaveComponent},
@@ -25,3 +25,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class LeaveRoutingModule { }
+

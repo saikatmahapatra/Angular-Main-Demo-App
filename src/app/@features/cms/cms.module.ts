@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CmsRoutingModule } from './cms-routing.module';
-import { CmsLayoutComponent } from './cms-layout.component';
+import { CmsContainerComponent } from './cms-container.component';
 import { ManageCmsComponent } from './components/manage-cms/manage-cms.component';
 import { AddContentComponent } from './components/add-content/add-content.component';
 import { ViewHolidaysComponent } from './components/view-holidays/view-holidays.component';
@@ -25,7 +25,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
     EditorModule
   ],
   declarations: [
-    CmsLayoutComponent,
+    CmsContainerComponent,
     ManageCmsComponent,
     AddContentComponent,
     ViewHolidaysComponent,
@@ -34,3 +34,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   ]
 })
 export class CmsModule { }
+

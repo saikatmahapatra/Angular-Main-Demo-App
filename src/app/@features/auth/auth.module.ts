@@ -1,7 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthRoutingModule } from './auth-routing.module';
-import { AuthLayoutComponent } from './auth-layout.component';
+import { AuthContainerComponent } from './auth-container.component';
 import { LoginFormComponent } from './components/login-form/login-form.component';
 import { ForgotPasswordFormComponent } from './components/forgot-password-form/forgot-password-form.component';
 import { ResetPasswordFormComponent } from './components/reset-password-form/reset-password-form.component';
@@ -14,7 +14,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   declarations: [
-    AuthLayoutComponent, LoginFormComponent, ForgotPasswordFormComponent, ResetPasswordFormComponent, TwoFactorAuthComponent, SignupComponent
+    AuthContainerComponent, LoginFormComponent, ForgotPasswordFormComponent, ResetPasswordFormComponent, TwoFactorAuthComponent, SignupComponent
   ],
   imports: [
     CommonModule,
@@ -29,3 +29,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AuthModule { }
+

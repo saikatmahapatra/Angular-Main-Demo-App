@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LeaveLayoutComponent } from './leave-layout.component';
+import { LeaveContainerComponent } from './leave-container.component';
 
-describe('LeaveLayoutComponent', () => {
-  let component: LeaveLayoutComponent;
-  let fixture: ComponentFixture<LeaveLayoutComponent>;
+describe('LeaveContainerComponent', () => {
+  let component: LeaveContainerComponent;
+  let fixture: ComponentFixture<LeaveContainerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LeaveLayoutComponent ]
+      declarations: [ LeaveContainerComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LeaveLayoutComponent);
+    fixture = TestBed.createComponent(LeaveContainerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -21,3 +21,4 @@ describe('LeaveLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

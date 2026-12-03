@@ -9,7 +9,7 @@ import { HighlightComponent } from './components/highlight/highlight.component';
 import { PricingComponent } from './components/pricing/pricing.component';
 import { PrivacyComponent } from './components/privacy/privacy.component';
 import { PolicyComponent } from './components/policy/policy.component';
-import { WebsiteLayoutComponent } from './website-layout.component';
+import { WebsiteContainerComponent } from './website-container.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { FooterWidgetComponent } from './components/footer-widget/footer-widget.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -28,7 +28,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
     PricingComponent,
     PrivacyComponent,
     PolicyComponent,
-    WebsiteLayoutComponent,
+    WebsiteContainerComponent,
     HeroComponent
   ],
   imports: [

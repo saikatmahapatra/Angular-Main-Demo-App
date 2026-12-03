@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '@shared/shared.module';
 import { UserRoutingModule } from './user-routing.module';
-import { UserLayoutComponent } from './user-layout.component';
+import { UserContainerComponent } from './user-container.component';
 import { ManageUsersComponent } from './components/manage-users/manage-users.component';
 import { AuthInterceptor } from '@core/interceptors/auth.interceptor';
 import { AddUserComponent } from './components/add-user/add-user.component';
@@ -37,7 +37,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   ],
   declarations: [
     ManageUsersComponent,
-    UserLayoutComponent,
+    UserContainerComponent,
     AddUserComponent,
     ViewProfileComponent,
     ViewMyProfileComponent,
@@ -57,3 +57,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   ]
 })
 export class UserModule { }
+

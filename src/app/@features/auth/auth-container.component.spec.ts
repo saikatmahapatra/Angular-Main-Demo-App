@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CmsLayoutComponent } from './cms-layout.component';
+import { AuthContainerComponent } from './auth-container.component';
 
-describe('CmsLayoutComponent', () => {
-  let component: CmsLayoutComponent;
-  let fixture: ComponentFixture<CmsLayoutComponent>;
+describe('AuthContainerComponent', () => {
+  let component: AuthContainerComponent;
+  let fixture: ComponentFixture<AuthContainerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CmsLayoutComponent ]
+      declarations: [ AuthContainerComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CmsLayoutComponent);
+    fixture = TestBed.createComponent(AuthContainerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -23,3 +23,4 @@ describe('CmsLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

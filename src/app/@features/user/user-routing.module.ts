@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { UserLayoutComponent } from './user-layout.component';
+import { UserContainerComponent } from './user-container.component';
 import { ManageUsersComponent } from './components/manage-users/manage-users.component';
 import { AddUserComponent } from './components/add-user/add-user.component';
 import { AddEditBasicInfoComponent } from './components/add-edit-basic-info/add-edit-basic-info.component';
@@ -23,7 +23,7 @@ import { EditUserComponent } from './components/edit-user/edit-user.component';
 
 const routes: Routes = [
   {
-    path: '', component: UserLayoutComponent,
+    path: '', component: UserContainerComponent,
     children: [
       { path: '', component: ViewMyProfileComponent },
       { path: 'my-profile', component: ViewMyProfileComponent },
@@ -60,3 +60,4 @@ const routes: Routes = [
   ],
 })
 export class UserRoutingModule { }
+

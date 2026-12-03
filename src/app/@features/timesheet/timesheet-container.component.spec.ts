@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProjectLayoutComponent } from './project-layout.component';
+import { TimesheetContainerComponent } from './timesheet-container.component';
 
-describe('ProjectLayoutComponent', () => {
-  let component: ProjectLayoutComponent;
-  let fixture: ComponentFixture<ProjectLayoutComponent>;
+describe('TimesheetContainerComponent', () => {
+  let component: TimesheetContainerComponent;
+  let fixture: ComponentFixture<TimesheetContainerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProjectLayoutComponent ]
+      declarations: [ TimesheetContainerComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ProjectLayoutComponent);
+    fixture = TestBed.createComponent(TimesheetContainerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -23,3 +23,4 @@ describe('ProjectLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

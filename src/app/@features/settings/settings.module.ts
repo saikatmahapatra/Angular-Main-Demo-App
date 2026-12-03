@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { SettingsRoutingModule } from './settings-routing.module';
-import { SettingsLayoutComponent } from './settings-layout.component';
+import { SettingsContainerComponent } from './settings-container.component';
 import { SiteSettingsComponent } from './components/site-settings/site-settings.component';
 import { SiteMetaComponent } from './components/site-meta/site-meta.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -13,7 +13,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 
 @NgModule({
   declarations: [
-    SettingsLayoutComponent,
+    SettingsContainerComponent,
     SiteSettingsComponent,
     SiteMetaComponent,
     SrbacComponent
@@ -28,3 +28,4 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   ]
 })
 export class SettingsModule { }
+

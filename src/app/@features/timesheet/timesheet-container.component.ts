@@ -2,16 +2,16 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonService } from '@core/services/common.service';
 
 @Component({
-    selector: 'app-leave-layout',
-    templateUrl: './leave-layout.component.html',
-    styleUrls: ['./leave-layout.component.scss'],
+    selector: 'app-timesheet-container',
+    templateUrl: './timesheet-container.component.html',
+    styleUrls: ['./timesheet-container.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class LeaveLayoutComponent implements OnInit {
+export class TimesheetContainerComponent implements OnInit {
 
   constructor(private commonSvc: CommonService) { 
-    this.commonSvc.setTitle('Leave');
+    this.commonSvc.setTitle('Timesheet');
   }
 
   ngOnInit(): void {

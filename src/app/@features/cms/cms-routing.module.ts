@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { CmsLayoutComponent } from './cms-layout.component';
+import { CmsContainerComponent } from './cms-container.component';
 import { ManageCmsComponent } from './components/manage-cms/manage-cms.component';
 import { AddContentComponent } from './components/add-content/add-content.component';
 import { ViewHolidaysComponent } from './components/view-holidays/view-holidays.component';
@@ -9,7 +9,7 @@ import { ManageHolidaysComponent } from './components/manage-holidays/manage-hol
 import { AdminGuard } from '@core/guards/admin.guard';
 const routes: Routes = [
   {
-    path: '', component: CmsLayoutComponent, children: [
+    path: '', component: CmsContainerComponent, children: [
       { path: 'manage-cms', canActivate: [AdminGuard], component: ManageCmsComponent },
       { path: 'add', canActivate: [AdminGuard], component: AddContentComponent },
       { path: 'edit/:id', canActivate: [AdminGuard], component: AddContentComponent },
@@ -24,3 +24,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class CmsRoutingModule { }
+

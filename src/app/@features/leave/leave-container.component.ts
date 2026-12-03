@@ -2,20 +2,19 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonService } from '@core/services/common.service';
 
 @Component({
-    selector: 'app-user-layout',
-    templateUrl: './user-layout.component.html',
-    styles: [],
+    selector: 'app-leave-container',
+    templateUrl: './leave-container.component.html',
+    styleUrls: ['./leave-container.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class UserLayoutComponent implements OnInit {
+export class LeaveContainerComponent implements OnInit {
 
   constructor(private commonSvc: CommonService) { 
-    this.commonSvc.setTitle('Employee');
-    
+    this.commonSvc.setTitle('Leave');
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
   }
 
 }

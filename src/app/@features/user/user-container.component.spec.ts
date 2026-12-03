@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserLayoutComponent } from './user-layout.component';
+import { UserContainerComponent } from './user-container.component';
 
-describe('UserLayoutComponent', () => {
-  let component: UserLayoutComponent;
-  let fixture: ComponentFixture<UserLayoutComponent>;
+describe('UserContainerComponent', () => {
+  let component: UserContainerComponent;
+  let fixture: ComponentFixture<UserContainerComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ UserLayoutComponent ]
+      declarations: [ UserContainerComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(UserLayoutComponent);
+    fixture = TestBed.createComponent(UserContainerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -23,3 +23,4 @@ describe('UserLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

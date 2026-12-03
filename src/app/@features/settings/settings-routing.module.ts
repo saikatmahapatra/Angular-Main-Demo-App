@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SettingsLayoutComponent } from './settings-layout.component';
+import { SettingsContainerComponent } from './settings-container.component';
 import { SiteSettingsComponent } from './components/site-settings/site-settings.component';
 import { SiteMetaComponent } from './components/site-meta/site-meta.component';
 import { SrbacComponent } from './components/srbac/srbac.component';
 
 const routes: Routes = [
   {
-    path: '', component: SettingsLayoutComponent,
+    path: '', component: SettingsContainerComponent,
     children: [
       { path: '', component: SiteSettingsComponent },
       { path: 'site-meta', component: SiteMetaComponent },
@@ -22,3 +22,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class SettingsRoutingModule { }
+
