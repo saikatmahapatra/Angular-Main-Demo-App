@@ -16,15 +16,15 @@ import { RouterModule } from '@angular/router';
     //OrderStatusComponent,
     RouterModule
   ],
+  providers: [ShopDemoService],
   templateUrl: './shop-demo-main-container.component.html',
   styleUrl: './shop-demo-main-container.component.scss',
 })
-export class ShopDemoMainContainerComponent implements OnInit {
-  constructor(public shopDemoService: ShopDemoService) {}
+export class ShopDemoMainContainerComponent {
   cartItemCount = 0;
   cartItemQtyCount = 0;
 
-  ngOnInit() {
+  constructor(public shopDemoService: ShopDemoService) {
     const cart = this.shopDemoService.myCart();
     this.cartItemCount = cart.length;
     this.cartItemQtyCount = cart.reduce((acc, item) => acc + item.qty, 0);
