@@ -1,1 +1,31 @@
-<p>my-cart works!</p>
+<h5>My Cart</h5>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Product</th>
+      <th scope="col">Price</th>
+      <th scope="col">Quantity</th>
+      <th scope="col">Total</th>
+    </tr>
+  </thead>
+  @if(myCart.length > 0) {
+  <tbody>
+    @for (product of myCart; track $index) {
+    <tr>
+      <th scope="row">{{$index + 1}}</th>
+      <td>{{product.name}}</td>
+      <td>{{product.pricing.discountPercentage}}</td>
+      <td>{{product.qty}}</td>
+      <td>{{product.pricing.discountPercentage * product.qty}}</td>
+    </tr>
+    }
+  </tbody>
+} @else {
+    <tbody>
+        <td colspan="5" class="text-center">No items in the cart</td>
+    </tbody>
+}
+
+</table>
