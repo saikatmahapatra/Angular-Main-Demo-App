@@ -238,5 +238,53 @@
       "bulkPricingTiers": []
     },
     "qty": 0
+  },
+  {
+    "id": 1011,
+    "sku": "LST-BTL-011",
+    "slug": "hydro-flask-insulated-water-bottle",
+    "name": "Hydro Flask Insulated Water Bottle",
+    "brand": "Hydro Flask",
+    "description": "Reusable insulated stainless-steel bottle designed to keep drinks cold or hot throughout the day.",
+    "category": {
+      "id": 20,
+      "name": "Life Style",
+      "slug": "life-style"
+    },
+    "tags": ["water-bottle", "reusable", "hydration"],
+    "pricing": {
+      "currency": "USD",
+      "basePrice": 39.0,
+      "discountedPrice": 34.0,
+      "discountPercentage": 12.82,
+      "taxRate": 0.05,
+      "taxInclusive": false,
+      "bulkPricingTiers": []
+    },
+    "qty": 0
+  },
+  {
+    "id": 1012,
+    "sku": "ELC-MSE-012",
+    "slug": "logitech-wireless-laptop-mouse",
+    "name": "Logitech Wireless Laptop Mouse",
+    "brand": "Logitech",
+    "description": "Compact wireless mouse with a responsive optical sensor and USB receiver for laptop use at home or on the go.",
+    "category": {
+      "id": 10,
+      "name": "Electronics",
+      "slug": "electronics"
+    },
+    "tags": ["computer-mouse", "wireless", "laptop-accessory"],
+    "pricing": {
+      "currency": "USD",
+      "basePrice": 29.0,
+      "discountedPrice": 24.0,
+      "discountPercentage": 17.24,
+      "taxRate": 0.08,
+      "taxInclusive": false,
+      "bulkPricingTiers": []
+    },
+    "qty": 0
   }
 ]
