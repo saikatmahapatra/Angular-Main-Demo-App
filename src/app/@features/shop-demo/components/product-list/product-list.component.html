@@ -4,7 +4,7 @@
 <div class="row">
     @if (products$ | async; as products) {
     @for (product of products; track $index) {
-    <div class="col-md-3">
+    <div class="col-md-3 mb-3">
         <h5>{{ product.name }}</h5>
         <p>{{ product.description }}</p>
         <p>Price: {{ product.pricing.discountedPrice || product.pricing.basePrice}}</p>
