@@ -7,7 +7,7 @@
     <div class="col-md-3">
         <h5>{{ product.name }}</h5>
         <p>{{ product.description }}</p>
-        <p>Price: {{ product.pricing.discountedPrice }}</p>
+        <p>Price: {{ product.pricing.discountedPrice || product.pricing.basePrice}}</p>
         <app-button (click)="addToCart(product)">Add to cart</app-button>
     </div>
     }

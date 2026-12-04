@@ -35,6 +35,7 @@ const routes: Routes = [
         children: [
           {path: '', loadComponent: () => import('./@features/shop-demo/components/product-list/product-list.component').then(m => m.ProductListComponent)},
           {path: 'my-cart', loadComponent: () => import('./@features/shop-demo/components/my-cart/my-cart.component').then(m => m.MyCartComponent)},
+          {path: 'checkout', loadComponent: () => import('./@features/shop-demo/components/checkout/checkout.component').then(m => m.CheckoutComponent)},
         ]
       }
     ]

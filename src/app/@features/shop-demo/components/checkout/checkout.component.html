@@ -1,1 +1,28 @@
-<p>checkout works!</p>
+<h5>Checkout</h5>
+<strong>Shipping Information</strong>
+<form>
+    <div class="mb-3">
+        <label for="shippingName" class="form-label">Name</label>
+        <input type="text" class="form-control" id="shippingName" placeholder="Enter your name">
+    </div>
+    <div class="mb-3">
+        <label for="shippingAddress" class="form-label">Address</label>
+        <input type="text" class="form-control" id="shippingAddress" placeholder="Enter your address">
+    </div>
+</form>
+<strong>Billing Information</strong>
+<input type="checkbox" id="sameAsShipping">
+<label for="sameAsShipping">Same as shipping information</label>
+<br>
+<form>
+    <div class="mb-3">
+        <label for="billingName" class="form-label">Name</label>
+        <input type="text" class="form-control" id="billingName" placeholder="Enter your name">
+    </div>
+    <div class="mb-3">
+        <label for="billingAddress" class="form-label">Address</label>
+        <input type="text" class="form-control" id="billingAddress" placeholder="Enter your address">
+    </div>
+</form>
+
+<button class="btn btn-primary">Place Order</button>

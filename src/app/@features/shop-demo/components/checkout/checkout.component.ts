@@ -5,6 +5,7 @@ import { Component } from '@angular/core';
   standalone: true,
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss',
+  imports: [],
 })
 export class CheckoutComponent {
 

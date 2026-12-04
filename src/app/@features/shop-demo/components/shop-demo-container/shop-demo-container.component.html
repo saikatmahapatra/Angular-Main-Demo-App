@@ -1,5 +1,7 @@
-<h1>Ecommerce Shopping Cart</h1>
+<h1 class="mb-4">Shop</h1>
 <a routerLink="/shop" class="btn btn-primary me-3">Shop Home</a>
 <a routerLink="/shop/my-cart" class="btn btn-primary">My Cart: (Total Products: {{ cartItemCount() }}; Total Qty: {{ cartItemQtyCount() }})</a>
 
-<router-outlet></router-outlet>
+<div class="my-4">
+    <router-outlet></router-outlet>
+</div>
