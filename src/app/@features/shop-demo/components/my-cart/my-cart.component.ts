@@ -13,13 +13,13 @@ import { Router } from '@angular/router';
 })
 export class MyCartComponent {
   myCart: Product[] = [];
-  cartTotal: number = 0;
+  cartTotal: string = '0.00';
   constructor(
     private readonly shopDemoService: ShopDemoService,
     private readonly router: Router
   ) {
     this.myCart = this.shopDemoService.myCart();
-    this.cartTotal = this.calculateCartTotal();
+    this.cartTotal = this.calculateCartTotal().toFixed(2);
   }
 
   redirectTo(route: string) {
