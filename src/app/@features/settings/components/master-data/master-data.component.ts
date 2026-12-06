@@ -16,12 +16,12 @@ import { MyAppConfig } from 'src/app/app.config';
 })
 export class MasterDataComponent {
   dataRow: any;
-  metaTypeDropdown: any = ['city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason','project_type'];
-  metaTypeOptions: Array<{ id: string; name: string }> = this.metaTypeDropdown.map((item: string) => ({
+  masterTypeDropdown: any = ['city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason','project_type'];
+  masterTypeOptions: Array<{ id: string; name: string }> = this.masterTypeDropdown.map((item: string) => ({
     id: item,
     name: item
   }));
-  selectedMetaType = '';
+  selectedMasterType = '';
   // Pagination Config
   currentPageIndex: number = 0;
   first: number = 0;
@@ -39,11 +39,11 @@ export class MasterDataComponent {
   myForm = this.fb.group({
     id: [null],
     action: ['add'],
-    metaType: ['', [Validators.required]],
-    metaValue: ['', [Validators.required, this.validator.notEmpty]],
-    metaCode: ['', [this.validator.alphaNumericWithoutSpace]],
-    metaStatus: ['Y', [Validators.required]],
-    newMetaType: [null]
+    masterType: ['', [Validators.required]],
+    masterValue: ['', [Validators.required, this.validator.notEmpty]],
+    masterCode: ['', [this.validator.alphaNumericWithoutSpace]],
+    masterStatus: ['Y', [Validators.required]],
+    newMasterType: [null]
   });
   DataStatus: Array<any> = [
     { id: 'Y', name: 'Active' },
@@ -79,8 +79,8 @@ export class MasterDataComponent {
   // }
 
   addNewMetaTypeValidator() {
-    const dep = this.myForm.controls['metaType'];
-    const field = this.myForm.controls['newMetaType'];
+    const dep = this.myForm.controls['masterType'];
+    const field = this.myForm.controls['newMasterType'];
     dep?.valueChanges.subscribe((val) => {
       if (val === '-1') {
         field.setValidators([Validators.required, this.validator.notEmpty]);
@@ -95,8 +95,8 @@ export class MasterDataComponent {
 
   getMasterData() {
     let params = new HttpParams();
-    if (this.selectedMetaType) {
-      params = params.append('selectedMetaType', this.selectedMetaType)
+    if (this.selectedMasterType) {
+      params = params.append('selectedMasterType', this.selectedMasterType)
     }
     params = params.append('perPage', String(this.itemPerPage));
     params = params.append('page', String(this.currentPageIndex));
@@ -180,7 +180,7 @@ export class MasterDataComponent {
   }
 
   setAddMode() {
-    this.formTitle = "Add Site Meta";
+    this.formTitle = "Add Master Data";
     this.buttonText = "Submit";
     this.mode = 'add';
     this.resetForm();
@@ -190,10 +190,10 @@ export class MasterDataComponent {
     this.myForm.reset({
       id: null,
       action: 'add',
-      metaKey: '',
-      metaName: '',
-      metaCode: '',
-      metaStatus: '',
+      masterKey: '',
+      masterValue: '',
+      masterCode: '',
+      masterStatus: '',
     });
   }
 }

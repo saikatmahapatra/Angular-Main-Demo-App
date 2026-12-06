@@ -11,33 +11,33 @@
           <div class="row">
 
             <div class="col-md-3 mb-3">
-              <app-select [label]="'Meta Type'" [name]="'metaType'" [inputId]="'metaType'" [placeholder]="'-'"
-                [options]="metaTypeOptions" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false"
-                formControlName="metaType"></app-select>
+              <app-select [label]="'Master Data Type'" [name]="'masterType'" [inputId]="'masterType'" [placeholder]="'-'"
+                [options]="masterTypeOptions" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false"
+                formControlName="masterType"></app-select>
 
-              @if (myForm.value['metaType'] === '-1') {
+              @if (myForm.value['masterType'] === '-1') {
                 <div class="my-3">
-                  <app-input [type]="'text'" [name]="'newMetaType'" [inputId]="'newMetaType'"
-                    [maxLength]="30" [placeholder]="'New meta type'" formControlName="newMetaType"></app-input>
+                  <app-input [type]="'text'" [name]="'newMasterType'" [inputId]="'newMasterType'"
+                    [maxLength]="30" [placeholder]="'New Master Data type'" formControlName="newMasterType"></app-input>
                   <div class="small"><strong>Note:</strong> Make sure you are not adding duplicate entry.
                 </div>
-                <app-validation-error [control]="myForm.controls['newMetaType']"></app-validation-error>
+                <app-validation-error [control]="myForm.controls['newMasterType']"></app-validation-error>
               </div>
             }
 
-            <app-validation-error [control]="myForm.controls['metaType']"></app-validation-error>
+            <app-validation-error [control]="myForm.controls['masterType']"></app-validation-error>
           </div>
 
           <div class="col-md-3 mb-3">
-            <app-input [label]="'Meta Value'" [type]="'text'" [name]="'metaValue'" [inputId]="'metaValue'"
-              [placeholder]="'meta value'" [maxLength]="128" formControlName="metaValue"></app-input>
-            <app-validation-error [control]="myForm.controls['metaValue']"></app-validation-error>
+            <app-input [label]="'Master Data Value'" [type]="'text'" [name]="'masterValue'" [inputId]="'masterValue'"
+              [placeholder]="'Master Data value'" [maxLength]="128" formControlName="masterValue"></app-input>
+            <app-validation-error [control]="myForm.controls['masterValue']"></app-validation-error>
           </div>
 
           <div class="col-md-3 mb-3">
-            <app-input [label]="'Meta Code'" [type]="'text'" [name]="'metaCode'" [inputId]="'metaCode'"
-              [placeholder]="'meta code'" [maxLength]="24" formControlName="metaCode"></app-input>
-            <app-validation-error [control]="myForm.controls['metaCode']"></app-validation-error>
+            <app-input [label]="'Master Data Code'" [type]="'text'" [name]="'masterCode'" [inputId]="'masterCode'"
+              [placeholder]="'Master Data code'" [maxLength]="24" formControlName="masterCode"></app-input>
+            <app-validation-error [control]="myForm.controls['masterCode']"></app-validation-error>
           </div>
 
           <div class="mb-3">
@@ -46,12 +46,12 @@
               @for (data of DataStatus; track data; let i = $index) {
                 <div class="form-check form-check-inline">
                   <input class="form-check-input" type="radio" id="inlineRadio_{{i}}"
-                    value="{{data.id}}" formControlName="metaStatus">
+                    value="{{data.id}}" formControlName="masterStatus">
                   <label class="form-check-label" for="inlineRadio_{{i}}">{{data.name}}</label>
                 </div>
               }
             </div>
-            <app-validation-error [control]="myForm.controls['metaStatus']"></app-validation-error>
+            <app-validation-error [control]="myForm.controls['masterStatus']"></app-validation-error>
           </div>
 
           <div class="col-auto align-center">
@@ -71,8 +71,8 @@
     <div card-body>
       <div class="row mb-3">
         <div class="col-auto">
-          <app-select [name]="'selectedMetaType'" [inputId]="'selectedMetaType'" [options]="metaTypeOptions"
-            [(ngModel)]="selectedMetaType" [placeholder]="'all'" [optionLabel]="'name'" [optionValue]="'id'"
+          <app-select [name]="'selectedMasterType'" [inputId]="'selectedMasterType'" [options]="masterTypeOptions"
+            [(ngModel)]="selectedMasterType" [placeholder]="'all'" [optionLabel]="'name'" [optionValue]="'id'"
             (ngModelChange)="metaKeyChange()"></app-select>
         </div>
         @if (mode === 'update') {
@@ -120,19 +120,19 @@
             <tr class="p-selectable-row">
               <td>
                 <span class="p-column-title">Type</span>
-                {{rowData?.meta_type}}
+                {{rowData?.master_type}}
               </td>
               <td>
                 <span class="p-column-title">Value</span>
-                {{rowData?.meta_value || '-'}}
+                {{rowData?.master_value || '-'}}
               </td>
               <td>
                 <span class="p-column-title">Code</span>
-                {{rowData?.meta_code || '-'}}
+                {{rowData?.master_code || '-'}}
               </td>
               <td>
                 <span class="p-column-title">Status</span>
-                {{rowData?.meta_status || '-'}}
+                {{rowData?.master_status || '-'}}
               </td>
               <td>
                 <button pButton pRipple type="button" icon="pi pi-pencil"
