@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SiteMetaComponent } from './site-meta.component';
+import { MasterDataComponent } from './master-data.component';
 
-describe('SiteMetaComponent', () => {
-  let component: SiteMetaComponent;
-  let fixture: ComponentFixture<SiteMetaComponent>;
+describe('MasterDataComponent', () => {
+  let component: MasterDataComponent;
+  let fixture: ComponentFixture<MasterDataComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SiteMetaComponent ]
+      declarations: [ MasterDataComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SiteMetaComponent);
+    fixture = TestBed.createComponent(MasterDataComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

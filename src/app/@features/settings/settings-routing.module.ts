@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SettingsContainerComponent } from './settings-container.component';
 import { SiteSettingsComponent } from './components/site-settings/site-settings.component';
-import { SiteMetaComponent } from './components/site-meta/site-meta.component';
+import { MasterDataComponent } from './components/master-data/master-data.component';
 import { SrbacComponent } from './components/srbac/srbac.component';
 
 const routes: Routes = [
@@ -10,7 +10,7 @@ const routes: Routes = [
     path: '', component: SettingsContainerComponent,
     children: [
       { path: '', component: SiteSettingsComponent },
-      { path: 'site-meta', component: SiteMetaComponent },
+      { path: 'masterdata', component: MasterDataComponent },
       { path: 'srbac', component: SrbacComponent }
     ]
   },

@@ -8,13 +8,13 @@ import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-site-meta',
-    templateUrl: './site-meta.component.html',
-    styleUrls: ['./site-meta.component.scss'],
+    selector: 'app-master-data',
+    templateUrl: './master-data.component.html',
+    styleUrls: ['./master-data.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class SiteMetaComponent {
+export class MasterDataComponent {
   dataRow: any;
   metaTypeDropdown: any = ['city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason','project_type'];
   metaTypeOptions: Array<{ id: string; name: string }> = this.metaTypeDropdown.map((item: string) => ({

@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { SettingsRoutingModule } from './settings-routing.module';
 import { SettingsContainerComponent } from './settings-container.component';
 import { SiteSettingsComponent } from './components/site-settings/site-settings.component';
-import { SiteMetaComponent } from './components/site-meta/site-meta.component';
+import { MasterDataComponent } from './components/master-data/master-data.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '@shared/shared.module';
 import { SrbacComponent } from './components/srbac/srbac.component';
@@ -15,7 +15,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
   declarations: [
     SettingsContainerComponent,
     SiteSettingsComponent,
-    SiteMetaComponent,
+    MasterDataComponent,
     SrbacComponent
   ],
   imports: [
