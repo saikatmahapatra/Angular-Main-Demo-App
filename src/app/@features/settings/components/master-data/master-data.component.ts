@@ -52,7 +52,7 @@ export class MasterDataComponent {
   submitted = false;
   loading = false;
   mode = 'add';
-  formTitle = "Add Site Meta";
+  formTitle = "Add Master Data";
   buttonText = "Submit";
   showTableDataLoading = false;
 
@@ -63,7 +63,7 @@ export class MasterDataComponent {
     private fb: UntypedFormBuilder,
     private validator: FormValidationService
   ) {
-    this.commonSvc.setTitle('Site Meta');
+    this.commonSvc.setTitle('Master Data');
   }
 
   ngOnInit(): void {
