@@ -31,7 +31,7 @@ export class MasterDataComponent {
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
-    this.getSiteMeta();
+    this.getMasterData();
   }
   // Pagination Config
 
@@ -69,11 +69,11 @@ export class MasterDataComponent {
   ngOnInit(): void {
     this.addNewMetaTypeValidator();
     //this.getFormData();
-    this.getSiteMeta();
+    this.getMasterData();
   }
 
   // getFormData() {
-  //   this.apiSvc.get(MyAppConfig.apiUrl.getMetaType).subscribe((val: any) => {
+  //   this.apiSvc.get(MyAppConfig.apiUrl.getMasterDataType).subscribe((val: any) => {
   //     this.metaTypeDropdown = val?.data?.metaType || [];
   //   });
   // }
@@ -93,7 +93,7 @@ export class MasterDataComponent {
     field.updateValueAndValidity();
   }
 
-  getSiteMeta() {
+  getMasterData() {
     let params = new HttpParams();
     if (this.selectedMetaType) {
       params = params.append('selectedMetaType', this.selectedMetaType)
@@ -101,7 +101,7 @@ export class MasterDataComponent {
     params = params.append('perPage', String(this.itemPerPage));
     params = params.append('page', String(this.currentPageIndex));
     this.showTableDataLoading = true;
-    this.apiSvc.get(MyAppConfig.apiUrl.getSiteMeta, { params: params }).subscribe((response: any) => {
+    this.apiSvc.get(MyAppConfig.apiUrl.getMasterData, { params: params }).subscribe((response: any) => {
       this.totalRecords = response?.data['num_rows'];
       this.dataRow = response?.data['data_rows'];
       this.showTableDataLoading = false;
@@ -113,7 +113,7 @@ export class MasterDataComponent {
     this.first = 0;
     this.totalRecords = 0;
     this.itemPerPage = 30;
-    this.getSiteMeta();
+    this.getMasterData();
   }
 
   // editItem(data: any) {
@@ -142,7 +142,7 @@ export class MasterDataComponent {
   //     next: (response: any) => {
   //       this.setAddMode();
   //       this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message });
-  //       this.getSiteMeta();
+  //       this.getMasterData();
   //     }
   //   });
   // }
@@ -151,10 +151,10 @@ export class MasterDataComponent {
     this.submitted = true;
     this.loading = true;
     if (this.myForm.valid && this.myForm.get('action')?.value === 'add') {
-      this.apiSvc.post(MyAppConfig.apiUrl.addSiteMeta, this.myForm.value).subscribe({
+      this.apiSvc.post(MyAppConfig.apiUrl.addMasterData, this.myForm.value).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message }, true);
-          this.getSiteMeta();
+          this.getMasterData();
           this.setAddMode();
         },
         error: () => { this.loading = false; },
@@ -165,7 +165,7 @@ export class MasterDataComponent {
       this.apiSvc.put(MyAppConfig.apiUrl.updateHoliday, this.myForm.value).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message }, true);
-          this.getSiteMeta();
+          this.getMasterData();
           this.setAddMode();
         },
         error: () => { this.loading = false; },

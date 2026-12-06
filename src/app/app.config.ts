@@ -55,10 +55,10 @@ export const MyAppConfig: MyAppConfig = {
     deleteHoliday: 'cms/deleteHoliday',
     getEvents: 'cms/getEvents',
 
-    // site meta
-    getMetaType: 'cms/getMetaType',
-    getSiteMeta: 'cms/getSiteMeta',
-    addSiteMeta: 'cms/addSiteMeta',
+    // site master data
+    getMasterDataType: 'cms/getMasterDataType',
+    getMasterData: 'cms/getMasterData',
+    addMasterData: 'cms/addMasterData',
 
     // User
     getUsers: 'user/getUser',
