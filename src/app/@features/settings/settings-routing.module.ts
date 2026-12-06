@@ -10,7 +10,7 @@ const routes: Routes = [
     path: '', component: SettingsContainerComponent,
     children: [
       { path: '', component: SiteSettingsComponent },
-      { path: 'masterdata', component: MasterDataComponent },
+      { path: 'master-data', component: MasterDataComponent },
       { path: 'srbac', component: SrbacComponent }
     ]
   },

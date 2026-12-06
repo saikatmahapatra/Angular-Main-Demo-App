@@ -39,7 +39,8 @@ export class SidebarComponent implements OnInit {
           { label: "Timesheet Report", icon: "report", routerLink: ["/timesheet/report"] },
           { label: "Manage Projects", icon: "projects", routerLink: ["/project/manage-project"] },
           { label: "Manage Tasks", icon: "tasks", routerLink: ["/project/manage-tasks"] },
-          { label: "Settings", icon: "settings", routerLink: ["/settings"] }
+          { label: "Settings", icon: "settings", routerLink: ["/settings"] },
+          { label: "Master Data Management", icon: "settings", routerLink: ["/settings/master-data"] }
         ]
       },
       {
