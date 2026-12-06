@@ -27,7 +27,7 @@
                             <th style="width: 12rem" pSortableColumn="user_full_name">
                                 <div class="flex justify-content-between align-items-center">
                                     Emp ID
-                                    <p-sortIcon field="user_uid"></p-sortIcon>
+                                    <p-sortIcon field="user_code"></p-sortIcon>
                                 </div>
                             </th>
                             <th style="width: 20rem" pSortableColumn="designation_name">
@@ -76,7 +76,7 @@
                             </td>
                             <td>
                                 <span class="p-column-title">Emp ID</span>
-                                {{rowData?.user_uid}}
+                                {{rowData?.user_code}}
                             </td>
                             <td>
                                 <span class="p-column-title">Designation</span>
@@ -104,8 +104,8 @@
                         <table class="table table-bordered">
                             <tbody>
                                 <tr>
-                                    <td class="fw-bold">Employee ID</td>
-                                    <td [innerHTML]="rowData?.user_uid || '-'"></td>
+                                    <td class="fw-bold">Employee Code</td>
+                                    <td [innerHTML]="rowData?.user_code || '-'"></td>
                                     <td class="fw-bold">Designation</td>
                                     <td [innerHTML]="rowData?.designation_name || '-'"></td>
                                 </tr>
