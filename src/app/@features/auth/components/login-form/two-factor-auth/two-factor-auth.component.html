@@ -34,5 +34,5 @@
   <app-button [type]="'submit'" [disabled]="loading" [loading]="loading"
     [class]="'w-100 d-block'">Validate</app-button>
 </div>
-<div class="my-3"><a routerLink="../login">Back to Login Page</a></div>
+<div class="my-3"><a [routerLink]="['../login']">Back to Login Page</a></div>
 </form>
