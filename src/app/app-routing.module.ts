@@ -14,7 +14,7 @@ import { DefaultLayoutComponent } from '@shared/components/layouts/default-layou
 const routes: Routes = [
   {
     path: '',
-    redirectTo: '/demo',
+    redirectTo: '/auth',
     pathMatch: 'full'
   },
   {
