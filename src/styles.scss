@@ -1,6 +1,6 @@
 @use "./styles/layout/layout";
 @use "primeicons/primeicons";
-//@use "./styles/demo/demo.scss";
+@use "./styles/demo/demo.scss";
 
 // Bootstrap Import as default CSS framework
 @layer bootstrap {
@@ -8,4 +8,4 @@
 }
 
 // Tailwind CSS import recommmended indirectly by a css file
-// @import "./styles/tailwind-import.css";
+//@import "./styles/tailwind-import.css";
