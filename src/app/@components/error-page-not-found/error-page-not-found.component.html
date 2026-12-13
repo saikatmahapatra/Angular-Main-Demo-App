@@ -1,8 +1,8 @@
-<main class="d-flex align-items-center justify-content-center min-vh-100 px-3 py-5 px-lg-5">
+<main class="min-vh-100 px-3 py-5 px-lg-0">
     <div class="container">
-        <div class="row justify-content-center">
+        <div class="row">
             <div class="col-12 col-md-10 col-lg-8 col-xl-6">
-                <section class="text-center" aria-labelledby="not-found-title">
+                <section aria-labelledby="not-found-title">
                     <p class="mb-3 fs-6 fw-semibold text-primary">{{'pageNotFound.errorCode' | translate}}</p>
                     <h1 id="not-found-title" class="mb-3 display-4 fw-semibold text-body-emphasis">
                         {{'pageNotFound.title' | translate}}
@@ -11,15 +11,15 @@
                         {{'pageNotFound.message' | translate}}
                     </p>
                     <div
-                        class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-center gap-3">
+                        class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3">
                         <a [routerLink]="['/']" class="btn btn-primary px-4 py-3 fw-semibold"
                             aria-describedby="not-found-message">
                             {{'pageNotFound.goHome' | translate}}
                         </a>
-                        <a [routerLink]="['/']" class="btn btn-link px-4 py-3 fw-semibold">
+                        <!-- <a [routerLink]="['/']" class="btn btn-link px-4 py-3 fw-semibold">
                             {{'pageNotFound.contactSupport' | translate}}
                             <span class="ms-1" aria-hidden="true">&rarr;</span>
-                        </a>
+                        </a> -->
                     </div>
                 </section>
             </div>
