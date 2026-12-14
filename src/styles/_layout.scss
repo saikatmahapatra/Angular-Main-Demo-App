@@ -109,8 +109,8 @@ a {
     padding-bottom: 2rem;
 }
 
-// Header and topbar
-.layout-topbar {
+// Header (layout header)
+.layout-header {
     position: fixed;
     height: 4rem;
     z-index: 997;
@@ -123,13 +123,13 @@ a {
     display: flex;
     align-items: center;
 
-    .layout-topbar-logo-container {
+    .layout-header-logo-container {
         width: 20rem;
         display: flex;
         align-items: center;
     }
 
-    .layout-topbar-logo {
+    .layout-header-logo {
         display: inline-flex;
         align-items: center;
         font-size: 1.5rem;
@@ -147,7 +147,7 @@ a {
         }
     }
 
-    .layout-topbar-action {
+    .layout-header-action {
         display: inline-flex;
         justify-content: center;
         align-items: center;
@@ -175,7 +175,7 @@ a {
             font-size: 1rem;
         }
 
-        &.layout-topbar-action-highlight {
+        &.layout-header-action-highlight {
             background-color: var(--app-primary-color);
             color: var(--app-primary-contrast-color);
         }
@@ -185,17 +185,17 @@ a {
         margin-right: 0.5rem;
     }
 
-    .layout-topbar-menu-button {
+    .layout-header-menu-button {
         display: none;
     }
 
-    .layout-topbar-actions {
+    .layout-header-actions {
         margin-left: auto;
         display: flex;
         gap: 1rem;
     }
 
-    .layout-topbar-menu-content {
+    .layout-header-menu-content {
         display: flex;
         gap: 1rem;
     }
@@ -206,12 +206,12 @@ a {
     }
 }
 
-// Responsive topbar
+// Responsive Header (layout header)
 @media (max-width: 991px) {
-    .layout-topbar {
+    .layout-header {
         padding: 0 2rem;
 
-        .layout-topbar-logo-container {
+        .layout-header-logo-container {
             width: auto;
         }
 
@@ -220,11 +220,11 @@ a {
             margin-right: 0.5rem;
         }
 
-        .layout-topbar-menu-button {
+        .layout-header-menu-button {
             display: inline-flex;
         }
 
-        .layout-topbar-menu {
+        .layout-header-menu {
             position: absolute;
             background-color: var(--app-surface-overlay);
             transform-origin: top;
@@ -239,11 +239,11 @@ a {
             min-width: 15rem;
             border: 1px solid var(--app-surface-border);
 
-            .layout-topbar-menu-content {
+            .layout-header-menu-content {
                 gap: 0.5rem;
             }
 
-            .layout-topbar-action {
+            .layout-header-action {
                 display: flex;
                 width: 100%;
                 height: auto;
@@ -263,7 +263,7 @@ a {
             }
         }
 
-        .layout-topbar-menu-content {
+        .layout-header-menu-content {
             flex-direction: column;
         }
     }

@@ -1,20 +1,20 @@
 <header>
-  <div class="layout-topbar">
-    <div class="layout-topbar-logo-container">
+  <div class="layout-header">
+    <div class="layout-header-logo-container">
       @if(showMenu()) {
-        <app-button [type]="'button'" [icon]="'pi pi-bars'" [variant]="'outlined'" [rounded]="true" [class]="'layout-topbar-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
+        <app-button [type]="'button'" [icon]="'pi pi-bars'" [variant]="'outlined'" [rounded]="true" [class]="'layout-header-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
       }
-      <a class="layout-topbar-logo" routerLink="/">
+      <a class="layout-header-logo" routerLink="/">
         <app-logo [className]="'logo header-logo'"></app-logo>
         <span>{{product}}</span>
       </a>
     </div>
 
-    <div class="layout-topbar-actions">
+    <div class="layout-header-actions">
       <div class="layout-config-menu">
         <app-theme-switch></app-theme-switch>
         <!-- <div class="relative">
-          <button class="layout-topbar-action layout-topbar-action-highlight" pStyleClass="@next"
+          <button class="layout-header-action layout-header-action-highlight" pStyleClass="@next"
             enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden"
             leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
             <i class="pi pi-palette"></i>
@@ -23,23 +23,23 @@
         </div> -->
       </div>
 
-      <button class="layout-topbar-menu-button layout-topbar-action" pStyleClass="@next" enterFromClass="hidden"
+      <button class="layout-header-menu-button layout-header-action" pStyleClass="@next" enterFromClass="hidden"
         enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout"
         [hideOnOutsideClick]="true">
         <i class="pi pi-ellipsis-v"></i>
       </button>
 
-      <div class="layout-topbar-menu hidden lg:block">
-        <div class="layout-topbar-menu-content">
-          <!-- <button type="button" class="layout-topbar-action">
+      <div class="layout-header-menu hidden lg:block">
+        <div class="layout-header-menu-content">
+          <!-- <button type="button" class="layout-header-action">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
           </button>
-          <button type="button" class="layout-topbar-action">
+          <button type="button" class="layout-header-action">
             <i class="pi pi-inbox"></i>
             <span>Messages</span>
           </button> -->
-          <!-- <button type="button" class="layout-topbar-action">
+          <!-- <button type="button" class="layout-header-action">
             <i class="pi pi-user"></i>
             <span>Profile</span>
           </button> -->
