@@ -1,4 +1,3 @@
-/* Utils */
 .clearfix:after {
     content: " ";
     display: block;
@@ -24,14 +23,10 @@
     }
 }
 
-.error-message {
-    color: var(--app-error-message-text);
+.layout-topbar .layout-topbar-action .pi {
+    font-size: 1.25rem;
 }
 
-.required {
-    &::after {
-        content: "*";
-        color: var(--app-error-message-text);
-        margin-left: 0.25rem;
-    }
+img {
+    max-width: none !important;
 }

@@ -1,6 +1,7 @@
-@use "./styles/layout/layout";
+@use "./styles/layout";
+@use "./styles/framework-overrides";
+@use "./styles/flags/flags";
 @use "primeicons/primeicons";
-@use "./styles/demo/demo.scss";
 
 // Bootstrap Import as default CSS framework
 @layer bootstrap {
