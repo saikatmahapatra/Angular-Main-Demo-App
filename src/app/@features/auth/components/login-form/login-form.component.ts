@@ -38,9 +38,6 @@ export class LoginFormComponent implements OnInit {
   })
 
   ngOnInit(): void {
-    if (this.authSvc.isLoggedIn()) {
-      this.router.navigate(['/']);
-    }
     if (this.router.url === '/auth/logout') {
       this.loading = true;
       this.authSvc.logoutSessionToken().subscribe({
@@ -56,7 +53,8 @@ export class LoginFormComponent implements OnInit {
           this.authSvc.clearStorageData();
         }
       });
-
+    } else if (this.authSvc.isLoggedIn()) {
+      this.redirectAfterLogin();
     }
   }
 
@@ -70,8 +68,7 @@ export class LoginFormComponent implements OnInit {
       this.authSvc.authenticate(postData).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: 'Redirecting...' });
-          const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
-          this.router.navigate([returnUrl]);
+          this.redirectAfterLogin();
         },
         error: () => {
           this.loading = false;
@@ -85,5 +82,10 @@ export class LoginFormComponent implements OnInit {
       this.formValidationSvc.validateAllFormFields(this.loginForm);
     }
 
+  }
+
+  private redirectAfterLogin(): void {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    this.router.navigateByUrl(returnUrl && returnUrl !== '/' ? returnUrl : '/dashboard');
   }
 }

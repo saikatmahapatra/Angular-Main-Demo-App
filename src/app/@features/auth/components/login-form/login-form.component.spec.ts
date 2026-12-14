@@ -1,25 +1,94 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { Type } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { UntypedFormBuilder } from '@angular/forms';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { of } from 'rxjs';
+import { AlertMessageService } from '@core/services/alert-message.service';
+import { AuthService } from '@core/services/auth.service';
+import { CommonService } from '@core/services/common.service';
+import { FormValidationService } from '@core/services/form-validation.service';
 import { LoginFormComponent } from './login-form.component';
+import { TwoFactorAuthComponent } from './two-factor-auth/two-factor-auth.component';
 
-describe('LoginFormComponent', () => {
-  let component: LoginFormComponent;
-  let fixture: ComponentFixture<LoginFormComponent>;
+describe('Authentication redirects', () => {
+  let authService: jasmine.SpyObj<AuthService>;
+  let router: { url: string; navigateByUrl: jasmine.Spy };
+  let route: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
 
   beforeEach(async () => {
+    authService = jasmine.createSpyObj<AuthService>('AuthService', [
+      'isLoggedIn', 'authenticate', 'logoutSessionToken', 'clearStorageData'
+    ]);
+    authService.isLoggedIn.and.returnValue(false);
+    authService.authenticate.and.returnValue(of({}));
+    authService.logoutSessionToken.and.returnValue(of({}));
+    router = { url: '/auth/login', navigateByUrl: jasmine.createSpy('navigateByUrl') };
+    route = { snapshot: { queryParamMap: convertToParamMap({}) } };
+
     await TestBed.configureTestingModule({
-      declarations: [ LoginFormComponent ]
+      declarations: [LoginFormComponent, TwoFactorAuthComponent],
+      providers: [
+        UntypedFormBuilder,
+        FormValidationService,
+        { provide: AuthService, useValue: authService },
+        { provide: CommonService, useValue: jasmine.createSpyObj('CommonService', ['setTitle']) },
+        { provide: AlertMessageService, useValue: jasmine.createSpyObj('AlertMessageService', ['setAlert']) },
+        { provide: ActivatedRoute, useValue: route },
+        { provide: Router, useValue: router }
+      ]
     })
-    .compileComponents();
+      .overrideComponent(LoginFormComponent, { set: { template: '', providers: [] } })
+      .overrideComponent(TwoFactorAuthComponent, { set: { template: '' } })
+      .compileComponents();
   });
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(LoginFormComponent);
-    component = fixture.componentInstance;
+  const componentTypes: Type<LoginFormComponent | TwoFactorAuthComponent>[] = [
+    LoginFormComponent, TwoFactorAuthComponent
+  ];
+  for (const componentType of componentTypes) {
+    describe(componentType.name, () => {
+      it('redirects successful login to the dashboard by default', () => {
+        const fixture = TestBed.createComponent(componentType);
+        fixture.detectChanges();
+        fixture.componentInstance.loginForm.setValue({ userName: 'user', password: 'password' });
+
+        fixture.componentInstance.onSubmit();
+
+        expect(router.navigateByUrl).toHaveBeenCalledOnceWith('/dashboard');
+      });
+
+      it('preserves a requested URL including its query and fragment', () => {
+        route.snapshot.queryParamMap = convertToParamMap({ returnUrl: '/dashboard?tab=one#details' });
+        const fixture = TestBed.createComponent(componentType);
+        fixture.detectChanges();
+        fixture.componentInstance.loginForm.setValue({ userName: 'user', password: 'password' });
+
+        fixture.componentInstance.onSubmit();
+
+        expect(router.navigateByUrl).toHaveBeenCalledOnceWith('/dashboard?tab=one#details');
+      });
+
+      it('redirects an already authenticated user away from the login page', () => {
+        authService.isLoggedIn.and.returnValue(true);
+        route.snapshot.queryParamMap = convertToParamMap({ returnUrl: '/' });
+
+        const fixture = TestBed.createComponent(componentType);
+        fixture.detectChanges();
+
+        expect(router.navigateByUrl).toHaveBeenCalledOnceWith('/dashboard');
+      });
+    });
+  }
+
+  it('does not redirect to the dashboard before handling logout', () => {
+    router.url = '/auth/logout';
+    authService.isLoggedIn.and.returnValue(true);
+
+    const fixture = TestBed.createComponent(LoginFormComponent);
     fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(authService.logoutSessionToken).toHaveBeenCalled();
+    expect(authService.clearStorageData).toHaveBeenCalled();
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
   });
 });

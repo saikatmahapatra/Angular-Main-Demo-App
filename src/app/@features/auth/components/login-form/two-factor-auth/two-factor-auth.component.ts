@@ -34,12 +34,11 @@ export class TwoFactorAuthComponent {
   })
 
   ngOnInit(): void {
-    if (this.authSvc.isLoggedIn()) {
-      this.router.navigate(['/']);
-    }
     const logout = this.route.snapshot.queryParamMap.get('logout');
     if (logout) {
       this.logout();
+    } else if (this.authSvc.isLoggedIn()) {
+      this.redirectAfterLogin();
     }
   }
 
@@ -52,8 +51,7 @@ export class TwoFactorAuthComponent {
       const postData = this.loginForm.value;
       this.authSvc.authenticate(postData).subscribe({
         next: (response: any) => {
-          const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
-          this.router.navigate([returnUrl]);
+          this.redirectAfterLogin();
         },
         error: () => { this.loading = false; },
         complete: () => { this.loading = false; }
@@ -69,5 +67,10 @@ export class TwoFactorAuthComponent {
   logout() {
     this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: 'You have been logged out.' }, true);
     this.authSvc.clearStorageData();
+  }
+
+  private redirectAfterLogin(): void {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    this.router.navigateByUrl(returnUrl && returnUrl !== '/' ? returnUrl : '/dashboard');
   }
 }
