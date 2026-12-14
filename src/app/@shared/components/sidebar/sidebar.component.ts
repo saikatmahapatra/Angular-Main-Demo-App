@@ -23,7 +23,7 @@ export class SidebarComponent implements OnInit {
       {
         label: 'Home',
         items: [
-          { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] },
+          { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard'] },
           { label: 'Analytics', icon: 'pi pi-fw pi-chart-bar', routerLink: ['/dashboard/my-analytics/emp/', this.loggedInUserId] },
           { label: 'UI Kit Demo (Dev manual)', icon: 'pi pi-fw pi-list', routerLink: ['/uikit'] },
         ]
