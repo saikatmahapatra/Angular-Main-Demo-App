@@ -195,6 +195,10 @@ a {
         gap: 1rem;
     }
 
+    .layout-header-menu.hidden {
+        display: block;
+    }
+
     .layout-header-menu-content {
         display: flex;
         gap: 1rem;
@@ -238,6 +242,11 @@ a {
             top: 4rem;
             min-width: 15rem;
             border: 1px solid var(--app-surface-border);
+            display: block;
+
+            &.hidden {
+                display: none;
+            }
 
             .layout-header-menu-content {
                 gap: 0.5rem;
