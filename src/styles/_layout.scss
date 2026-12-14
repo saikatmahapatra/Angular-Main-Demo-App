@@ -151,7 +151,6 @@ a {
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        color: var(--app-text-color-secondary);
         color: var(--app-text-color);
         transition: background-color var(--app-element-transition-duration);
         cursor: pointer;
@@ -245,7 +244,7 @@ a {
         display: flex;
         gap: 1rem;
 
-        span {
+        .layout-header-menu-label {
             display: none;
         }
     }
@@ -263,6 +262,29 @@ a {
 
         .layout-header-logo-container {
             width: auto;
+            min-width: 0;
+
+            > app-button {
+                flex-shrink: 0;
+            }
+        }
+
+        .layout-header-logo {
+            min-width: 0;
+
+            app-logo {
+                flex-shrink: 0;
+            }
+
+            span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        .layout-header-actions {
+            flex-shrink: 0;
         }
 
         .layout-menu-button {
@@ -313,10 +335,20 @@ a {
                     gap: 0.5rem;
                 }
 
-                span {
+                .layout-header-menu-label {
                     display: block;
                 }
             }
+        }
+    }
+}
+
+@media (max-width: 575px) {
+    .layout-header {
+        padding: 0 1rem;
+
+        .layout-header-actions {
+            gap: 0.5rem;
         }
     }
 }
@@ -423,40 +455,28 @@ a {
             overflow: hidden;
             border-radius: var(--app-content-border-radius);
 
-            li {
-                a {
-                    margin-left: 1rem;
-                }
+            li a {
+                margin-left: 1rem;
+            }
 
-                li {
-                    a {
-                        margin-left: 2rem;
-                    }
+            li li a {
+                margin-left: 2rem;
+            }
 
-                    li {
-                        a {
-                            margin-left: 2.5rem;
-                        }
+            li li li a {
+                margin-left: 2.5rem;
+            }
 
-                        li {
-                            a {
-                                margin-left: 3rem;
-                            }
+            li li li li a {
+                margin-left: 3rem;
+            }
 
-                            li {
-                                a {
-                                    margin-left: 3.5rem;
-                                }
+            li li li li li a {
+                margin-left: 3.5rem;
+            }
 
-                                li {
-                                    a {
-                                        margin-left: 4rem;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+            li li li li li li a {
+                margin-left: 4rem;
             }
         }
     }
@@ -572,6 +592,7 @@ a {
             transform: translateX(-100%);
             left: 0;
             top: 0;
+            max-width: calc(100vw - 2.5rem);
             height: 100vh;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
