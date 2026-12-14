@@ -24,6 +24,24 @@
         </div> -->
       </div>
 
+      <div #notificationDropdown class="layout-header-notifications">
+        <button #notificationButton type="button" class="layout-header-action layout-header-notification-button"
+          (click)="notificationsOpen = !notificationsOpen" [attr.aria-expanded]="notificationsOpen"
+          aria-controls="header-notifications" aria-label="Notifications">
+          <i class="pi pi-bell" aria-hidden="true"></i>
+        </button>
+        @if (notificationsOpen) {
+        <div id="header-notifications" class="layout-header-notification-menu">
+          <div class="layout-header-notification-title">Notifications</div>
+          <ul class="layout-header-notification-list" tabindex="0" aria-label="Notification messages">
+            @for (notification of notifications; track $index) {
+              <li>{{ notification }}</li>
+            }
+          </ul>
+        </div>
+        }
+      </div>
+
       <button class="layout-header-menu-button layout-header-action" pStyleClass="@next" enterFromClass="hidden"
         leaveToClass="hidden" [hideOnOutsideClick]="true">
         <i class="pi pi-ellipsis-v"></i>

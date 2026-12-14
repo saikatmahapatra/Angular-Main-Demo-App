@@ -195,6 +195,52 @@ a {
         gap: 1rem;
     }
 
+    .layout-header-notifications {
+        position: relative;
+    }
+
+    .layout-header-notification-button {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid var(--app-surface-border);
+        border-radius: 50%;
+        background-color: transparent;
+    }
+
+    .layout-header-notification-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.75rem);
+        width: min(20rem, calc(100vw - 2rem));
+        color: var(--app-text-color);
+        background-color: var(--app-surface-overlay);
+        border: 1px solid var(--app-surface-border);
+        border-radius: var(--app-content-border-radius);
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .layout-header-notification-title {
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--app-surface-border);
+    }
+
+    .layout-header-notification-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: min(20rem, calc(100vh - 9rem));
+        overflow-y: auto;
+
+        li {
+            padding: 0.75rem 1rem;
+        }
+
+        li + li {
+            border-top: 1px solid var(--app-surface-border);
+        }
+    }
+
     .layout-header-menu.hidden {
         display: block;
     }
@@ -226,6 +272,12 @@ a {
 
         .layout-header-menu-button {
             display: inline-flex;
+        }
+
+        .layout-header-notification-menu {
+            position: fixed;
+            right: 1rem;
+            top: 4rem;
         }
 
         .layout-header-menu {
