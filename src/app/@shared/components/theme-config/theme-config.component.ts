@@ -7,7 +7,7 @@ import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
 import { PrimeNG } from 'primeng/config';
 import { LayoutService } from '@shared/services/layout.service';
-import MyPreset from 'src/app/mypreset';
+import MyPreset, { myAppDefaultPalette } from 'src/app/mypreset';
 
 const presets = {
   Aura,
@@ -224,7 +224,7 @@ export class ThemeConfigComponent implements OnInit {
   primaryColors = computed<SurfacesType[]>(() => {
     const presetPalette = presets[this.layoutService.layoutConfig().preset as KeyOfType<typeof presets>].primitive;
     const colors = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
-    const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }];
+    const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }, { name: 'myAppDefault', palette: myAppDefaultPalette }];
 
     colors.forEach((color) => {
       palettes.push({
