@@ -1,42 +1,43 @@
-<div class="flex flex-col gap-4">
+<div class="d-flex flex-column gap-4">
     <div>
-        <span class="text-sm text-muted-color font-semibold">Primary</span>
-        <div class="pt-2 flex gap-2 flex-wrap justify-start">
+        <span class="small text-body-secondary fw-semibold">Primary</span>
+        <div class="pt-2 d-flex gap-2 flex-wrap justify-content-start">
             @for (primaryColor of primaryColors(); track primaryColor.name) {
-            <button type="button" [title]="primaryColor.name" (click)="updateColors($event, 'primary', primaryColor)"
-                [ngClass]="{
-                                    'outline outline-primary': primaryColor.name === selectedPrimaryColor()
-                                }"
-                class="cursor-pointer w-5 h-5 rounded-full flex shrink-0 items-center justify-center outline-offset-1 shadow"
-                [style]="{
-                                    'background-color': primaryColor?.name === 'noir' ? 'var(--app-text-color)' : primaryColor?.palette?.['500']
-                                }">
+            <button type="button" class="theme-color rounded-circle flex-shrink-0 p-0 shadow-sm"
+                [title]="primaryColor.name" [attr.aria-label]="'Primary color: ' + primaryColor.name"
+                [attr.aria-pressed]="primaryColor.name === selectedPrimaryColor()"
+                [class.is-selected]="primaryColor.name === selectedPrimaryColor()"
+                (click)="updateColors($event, 'primary', primaryColor)"
+                [style.background-color]="primaryColor.name === 'noir' ? 'var(--app-text-color)' : primaryColor.palette?.['500']">
             </button>
             }
         </div>
     </div>
     <div>
-        <span class="text-sm text-muted-color font-semibold">Surface</span>
-        <div class="pt-2 flex gap-2 flex-wrap justify-start">
+        <span class="small text-body-secondary fw-semibold">Surface</span>
+        <div class="pt-2 d-flex gap-2 flex-wrap justify-content-start">
             @for (surface of surfaces; track surface.name) {
-            <button type="button" [title]="surface.name" (click)="updateColors($event, 'surface', surface)"
-                class="cursor-pointer w-5 h-5 rounded-full flex shrink-0 items-center justify-center p-0 outline-offset-1"
-                [ngClass]="{
-                                    'outline outline-primary': selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : layoutService.layoutConfig().darkTheme ? surface.name === 'zinc' : surface.name === 'slate'
-                                }" [style]="{
-                                    'background-color': surface?.palette?.['500']
-                                }"></button>
+            <button type="button" class="theme-color rounded-circle flex-shrink-0 p-0"
+                [title]="surface.name" [attr.aria-label]="'Surface color: ' + surface.name"
+                [attr.aria-pressed]="selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : layoutService.layoutConfig().darkTheme ? surface.name === 'zinc' : surface.name === 'slate'"
+                [class.is-selected]="selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : layoutService.layoutConfig().darkTheme ? surface.name === 'zinc' : surface.name === 'slate'"
+                [style.background-color]="surface.palette?.['500']"
+                (click)="updateColors($event, 'surface', surface)"></button>
             }
         </div>
     </div>
-    <div class="flex flex-col gap-2">
-        <span class="text-sm text-muted-color font-semibold">Presets</span>
-        <p-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)"
-            [allowEmpty]="false" size="small" />
+    <div class="d-flex flex-column gap-2">
+        <span class="small text-body-secondary fw-semibold">Presets</span>
+        <div class="overflow-x-auto">
+            <p-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)"
+                [allowEmpty]="false" size="small" />
+        </div>
     </div>
-    <div *ngIf="showMenuModeButton()" class="flex flex-col gap-2">
-        <span class="text-sm text-muted-color font-semibold">Menu Mode</span>
-        <p-selectbutton [ngModel]="menuMode()" (ngModelChange)="onMenuModeChange($event)" [options]="menuModeOptions"
-            [allowEmpty]="false" size="small" />
+    <div *ngIf="showMenuModeButton()" class="d-flex flex-column gap-2">
+        <span class="small text-body-secondary fw-semibold">Menu Mode</span>
+        <div class="overflow-x-auto">
+            <p-selectbutton [ngModel]="menuMode()" (ngModelChange)="onMenuModeChange($event)" [options]="menuModeOptions"
+                [allowEmpty]="false" size="small" />
+        </div>
     </div>
 </div>
