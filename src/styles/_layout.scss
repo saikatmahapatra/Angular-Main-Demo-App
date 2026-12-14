@@ -147,17 +147,23 @@ a {
         }
     }
 
-    .layout-header-action {
+    .btn-header-action {
         display: inline-flex;
         justify-content: center;
         align-items: center;
         color: var(--app-text-color-secondary);
-        //border-radius: 50%;
-        //width: 2.5rem;
-        //height: 2.5rem;
         color: var(--app-text-color);
         transition: background-color var(--app-element-transition-duration);
         cursor: pointer;
+
+        &:not(.layout-header-menu-action) {
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+            border: 1px solid var(--app-surface-border);
+            border-radius: 50%;
+            background-color: transparent;
+        }
 
         &:hover {
             background-color: var(--app-surface-hover);
@@ -197,14 +203,6 @@ a {
 
     .layout-header-notifications {
         position: relative;
-    }
-
-    .layout-header-notification-button {
-        width: 2.5rem;
-        height: 2.5rem;
-        border: 1px solid var(--app-surface-border);
-        border-radius: 50%;
-        background-color: transparent;
     }
 
     .layout-header-notification-menu {
@@ -304,7 +302,7 @@ a {
                 gap: 0.5rem;
             }
 
-            .layout-header-action {
+            .btn-header-action {
                 display: flex;
                 width: 100%;
                 height: auto;

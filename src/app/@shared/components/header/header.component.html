@@ -3,7 +3,7 @@
     <div class="layout-header-logo-container">
       @if(showMenu()) {
       <app-button [type]="'button'" [icon]="'pi pi-bars'" [variant]="'outlined'" [rounded]="true"
-        [class]="'layout-header-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
+        [class]="'btn-header-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
       }
       <a class="layout-header-logo" routerLink="/">
         <app-logo [className]="'logo header-logo'"></app-logo>
@@ -15,7 +15,7 @@
       <div class="layout-config-menu">
         <app-theme-switch></app-theme-switch>
         <!-- <div class="relative">
-          <button class="layout-header-action layout-header-action-highlight" pStyleClass="@next"
+          <button class="btn-header-action layout-header-action-highlight" pStyleClass="@next"
             enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden"
             leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
             <i class="pi pi-palette"></i>
@@ -25,7 +25,7 @@
       </div>
 
       <div #notificationDropdown class="layout-header-notifications">
-        <button #notificationButton type="button" class="layout-header-action layout-header-notification-button"
+        <button #notificationButton type="button" class="btn-header-action"
           (click)="notificationsOpen = !notificationsOpen" [attr.aria-expanded]="notificationsOpen"
           aria-controls="header-notifications" aria-label="Notifications">
           <i class="pi pi-bell" aria-hidden="true"></i>
@@ -42,22 +42,22 @@
         }
       </div>
 
-      <button class="layout-header-menu-button layout-header-action" pStyleClass="@next" enterFromClass="hidden"
+      <button class="layout-header-menu-button btn-header-action" pStyleClass="@next" enterFromClass="hidden"
         leaveToClass="hidden" [hideOnOutsideClick]="true">
         <i class="pi pi-ellipsis-v"></i>
       </button>
 
       <div class="layout-header-menu hidden">
         <div class="layout-header-menu-content">
-          <button type="button" class="layout-header-action">
+          <button type="button" class="btn-header-action layout-header-menu-action">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
           </button>
-          <button type="button" class="layout-header-action">
+          <button type="button" class="btn-header-action layout-header-menu-action">
             <i class="pi pi-inbox"></i>
             <span>Messages</span>
           </button>
-          <button type="button" class="layout-header-action">
+          <button type="button" class="btn-header-action layout-header-menu-action">
             <i class="pi pi-user"></i>
             <span>Profile</span>
           </button>
