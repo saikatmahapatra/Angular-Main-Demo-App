@@ -2,7 +2,8 @@
   <div class="layout-header">
     <div class="layout-header-logo-container">
       @if(showMenu()) {
-        <app-button [type]="'button'" [icon]="'pi pi-bars'" [variant]="'outlined'" [rounded]="true" [class]="'layout-header-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
+      <app-button [type]="'button'" [icon]="'pi pi-bars'" [variant]="'outlined'" [rounded]="true"
+        [class]="'layout-header-action me-4'" (clickAction)="layoutService.onMenuToggle()"></app-button>
       }
       <a class="layout-header-logo" routerLink="/">
         <app-logo [className]="'logo header-logo'"></app-logo>
@@ -31,18 +32,18 @@
 
       <div class="layout-header-menu hidden lg:block">
         <div class="layout-header-menu-content">
-          <!-- <button type="button" class="layout-header-action">
+          <button type="button" class="layout-header-action">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
           </button>
           <button type="button" class="layout-header-action">
             <i class="pi pi-inbox"></i>
             <span>Messages</span>
-          </button> -->
-          <!-- <button type="button" class="layout-header-action">
+          </button>
+          <button type="button" class="layout-header-action">
             <i class="pi pi-user"></i>
             <span>Profile</span>
-          </button> -->
+          </button>
         </div>
       </div>
     </div>
