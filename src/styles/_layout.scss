@@ -156,14 +156,12 @@ a {
         transition: background-color var(--app-element-transition-duration);
         cursor: pointer;
 
-        &:not(.layout-header-menu-action) {
-            width: 2.5rem;
-            height: 2.5rem;
-            padding: 0;
-            border: 1px solid var(--app-surface-border);
-            border-radius: 50%;
-            background-color: transparent;
-        }
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid var(--app-surface-border);
+        border-radius: 50%;
+        background-color: transparent;
 
         &:hover {
             background-color: var(--app-surface-hover);
@@ -246,6 +244,10 @@ a {
     .layout-header-menu-content {
         display: flex;
         gap: 1rem;
+
+        span {
+            display: none;
+        }
     }
 
     .layout-config-menu {
@@ -290,7 +292,7 @@ a {
             padding: 1rem;
             right: 2rem;
             top: 4rem;
-            min-width: 15rem;
+            width: min(15rem, calc(100vw - 4rem));
             border: 1px solid var(--app-surface-border);
             display: block;
 
@@ -299,31 +301,22 @@ a {
             }
 
             .layout-header-menu-content {
+                flex-direction: column;
                 gap: 0.5rem;
-            }
 
-            .btn-header-action {
-                display: flex;
-                width: 100%;
-                height: auto;
-                justify-content: flex-start;
-                border-radius: var(--app-content-border-radius);
-                padding: 0.5rem 1rem;
-
-                i {
-                    font-size: 1rem;
-                    margin-right: 0.5rem;
+                .btn-header-action {
+                    width: 100%;
+                    height: auto;
+                    padding: 0.5rem 1rem;
+                    justify-content: flex-start;
+                    border-radius: var(--app-content-border-radius);
+                    gap: 0.5rem;
                 }
 
                 span {
-                    font-weight: medium;
                     display: block;
                 }
             }
-        }
-
-        .layout-header-menu-content {
-            flex-direction: column;
         }
     }
 }

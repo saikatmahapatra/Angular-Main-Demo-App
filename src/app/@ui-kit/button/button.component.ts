@@ -21,6 +21,7 @@ export type Variant = 'text' | 'raised' | 'outlined' | null | any;
       [text]="text() || variant() === 'text'"
       [loading]="loading()"
       [class]="class()"
+      [attr.aria-label]="ariaLabel()"
       [pTooltip]="tooltip()"
       [tooltipPosition]="tooltipPosition()"
       (click)="handleClick($event)"
@@ -48,6 +49,7 @@ export class ButtonComponent {
   text = input(false);
   loading = input(false);
   class = input<string | undefined>('');
+  ariaLabel = input<string | undefined>();
   tooltip = input<string | undefined>('');
   tooltipPosition = input<'top' | 'bottom' | 'left' | 'right'>('right');
   clickAction = output<MouseEvent>();

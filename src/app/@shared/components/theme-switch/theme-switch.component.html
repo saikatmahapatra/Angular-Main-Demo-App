@@ -1,1 +1,5 @@
-<app-button [type]="'button'" [icon]="(layoutService.isDarkTheme() ? 'pi pi-moon' : 'pi pi-sun')" [variant]="'outlined'" [rounded]="true" [class]="'btn-header-action'" (clickAction)="toggleDarkMode()"></app-button>
+<app-button [type]="'button'" [class]="'btn-header-action'" (clickAction)="toggleDarkMode()"
+  [ariaLabel]="layoutService.isDarkTheme() ? 'Switch to light mode' : 'Switch to dark mode'"
+  [attr.title]="layoutService.isDarkTheme() ? 'Switch to light mode' : 'Switch to dark mode'" [variant]="'outlined'">
+  <i [class]="layoutService.isDarkTheme() ? 'pi pi-moon' : 'pi pi-sun'" aria-hidden="true"></i>
+</app-button>
