@@ -3,17 +3,17 @@ import { definePreset } from '@primeuix/themes';
 
 // To be customized for my app as per UI/UX branding
 export const myAppDefaultPalette = {
-  50: '#faf5ff',
-  100: '#f2e7ff',
-  200: '#e5ccff',
-  300: '#d3a6f5',
-  400: '#bc78e8',
-  500: '#a34ed6',
-  600: '#8835b7',
-  700: '#702a96',
-  800: '#592377',
-  900: '#451d5b',
-  950: '#290f36'
+  50: '#eff6ff',
+  100: '#dbeafe',
+  200: '#bfdbfe',
+  300: '#93c5fd',
+  400: '#60a5fa',
+  500: '#3b82f6',
+  600: '#2563eb',
+  700: '#1d4ed8',
+  800: '#1e40af',
+  900: '#1e3a8a',
+  950: '#172554'
 };
 
 const MyPreset = definePreset(Aura, {
