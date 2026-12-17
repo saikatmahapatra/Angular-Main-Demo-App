@@ -1,0 +1,9 @@
+.dropdown-menu {
+  max-height: min(24rem, 60vh);
+  max-width: calc(100vw - 2rem);
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  white-space: normal;
+}

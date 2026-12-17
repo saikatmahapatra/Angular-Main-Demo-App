@@ -4,6 +4,7 @@
   "copyRight": "কপিরাইট © {{ year }} {{product}}। সর্বস্বত্ত্ব সংরক্ষিত।",
   "welcomeMessage": "স্বাগতম, {{ firstName }}!",
   "language": {
+    "change": "ভাষা পরিবর্তন করুন",
     "englishFallback": "ইংরেজি অস্থায়ী পাঠ্য"
   },
   "primeNGConfig": {

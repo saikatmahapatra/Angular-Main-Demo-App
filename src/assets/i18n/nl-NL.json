@@ -4,6 +4,7 @@
   "copyRight": "Copyright © {{ year }} {{product}}. All rights reserved.",
   "welcomeMessage": "Welcome, {{ firstName }}!",
   "language": {
+    "change": "Change language",
     "englishFallback": "English placeholder"
   },
   "primeNGConfig": {

@@ -1,7 +1,17 @@
+import { CommonModule } from '@angular/common';
+import { CUSTOM_ELEMENTS_SCHEMA, Pipe, PipeTransform } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { LANGUAGE_LIST } from '@utils/const/common.constant';
 import { LanguageSwitchComponent } from './language-switch.component';
+
+@Pipe({ name: 'translate', standalone: false })
+class TestTranslatePipe implements PipeTransform {
+  transform(key: string): string {
+    return key === 'language.change' ? 'Change language' : key;
+  }
+}
 
 describe('LanguageSwitchComponent', () => {
   let translate: jasmine.SpyObj<TranslateService>;
@@ -53,5 +63,47 @@ describe('LanguageSwitchComponent', () => {
     expect(component.selectedLang).toBe('en-US');
     expect(localStorage.getItem('appLang')).toBe('en-US');
     expect(translate.use).toHaveBeenCalledWith('en-US');
+  });
+
+  describe('header markup', () => {
+    beforeEach(async () => {
+      await TestBed.configureTestingModule({
+        imports: [CommonModule],
+        declarations: [LanguageSwitchComponent, TestTranslatePipe],
+        providers: [{ provide: TranslateService, useValue: translate }],
+        schemas: [CUSTOM_ELEMENTS_SCHEMA]
+      }).compileComponents();
+    });
+
+    it('labels the icon button and identifies the selected locale', () => {
+      const fixture = TestBed.createComponent(LanguageSwitchComponent);
+      fixture.detectChanges();
+
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('.dropdown > button');
+      const selected: HTMLButtonElement = fixture.nativeElement.querySelector('.dropdown-item[aria-current="true"]');
+      expect(trigger.getAttribute('aria-label')).toBe('Change language: EN-US');
+      expect(trigger.title).toBe('Change language: EN-US');
+      expect(trigger.querySelector('app-icon')).not.toBeNull();
+      expect(selected.textContent).toContain('en-US');
+      expect(selected.classList.contains('active')).toBeTrue();
+      expect(fixture.nativeElement.querySelector('.dropdown-menu-end')).not.toBeNull();
+      expect(trigger.id).toBe('');
+    });
+
+    it('supports header classes and remains visible when the icon is disabled', () => {
+      const fixture = TestBed.createComponent(LanguageSwitchComponent);
+      fixture.componentInstance.showBtnIcon = false;
+      fixture.componentInstance.showTooltip = false;
+      fixture.componentInstance.buttonText = 'Languages';
+      fixture.componentInstance.buttonClass = 'btn-header-action';
+      fixture.detectChanges();
+
+      const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('.dropdown > button');
+      expect(trigger.querySelector('app-icon')).toBeNull();
+      expect(trigger.textContent).toContain('Languages');
+      expect(trigger.classList.contains('btn-header-action')).toBeTrue();
+      expect(trigger.hasAttribute('title')).toBeFalse();
+      expect(trigger.getAttribute('aria-label')).toBe('Change language: EN-US');
+    });
   });
 });

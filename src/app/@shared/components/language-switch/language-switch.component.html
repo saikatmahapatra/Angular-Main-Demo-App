@@ -1,15 +1,20 @@
 <div class="dropdown">
-  <button class="btn btn-link nav-link mt-auto d-flex align-items-center" type="button" id="langSwitchButton"
-    data-bs-toggle="dropdown" aria-expanded="false">
-    <app-icon [name]="'language'" [styleClass]="iconClass"></app-icon>
-    @if (showBtnText) {
-      <span [ngClass]="textClass" class="ms-2" [innerHTML]="selectedLangLabel"></span>
+  <button class="btn btn-link nav-link d-inline-flex align-items-center" [ngClass]="buttonClass" type="button"
+    data-bs-toggle="dropdown" aria-expanded="false"
+    [attr.aria-label]="('language.change' | translate) + ': ' + selectedLangLabel"
+    [attr.title]="showTooltip ? (('language.change' | translate) + ': ' + selectedLangLabel) : null">
+    @if (showBtnIcon) {
+      <app-icon [name]="'language'" [styleClass]="iconClass"></app-icon>
+    }
+    @if (showBtnText || !showBtnIcon) {
+      <span [ngClass]="textClass" [class.ms-2]="showBtnIcon">{{ buttonText || selectedLangLabel }}</span>
     }
   </button>
-  <ul class="dropdown-menu" aria-labelledby="langSwitchButton">
-    @for (lang of languageListDropdown; track lang) {
-      <li (click)="changeLanguage(lang.code)">
-        <button type="button" class="dropdown-item d-flex align-items-center">
+  <ul class="dropdown-menu dropdown-menu-end" [attr.aria-label]="'language.change' | translate">
+    @for (lang of languageListDropdown; track lang.code) {
+      <li>
+        <button type="button" class="dropdown-item" [class.active]="lang.code === selectedLang"
+          [attr.aria-current]="lang.code === selectedLang ? 'true' : null" (click)="changeLanguage(lang.code)">
           {{ lang.endonym }} ({{ lang.code }})
           @if (lang.englishFallback) {
             &nbsp;— {{ 'language.englishFallback' | translate }}

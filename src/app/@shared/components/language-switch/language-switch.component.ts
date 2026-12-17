@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_LANGUAGE, LANGUAGE_LIST } from '@utils/const/common.constant';
 @Component({
@@ -12,6 +12,7 @@ export class LanguageSwitchComponent implements OnInit {
   @Input() showBtnIcon = true;
   @Input() showBtnText = false;
   @Input() showTooltip = true;
+  @Input() buttonClass = '';
   @Input() iconClass = '';
   @Input() textClass = '';
   @Input() buttonText = '';

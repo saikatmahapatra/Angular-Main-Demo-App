@@ -106,6 +106,11 @@ keys and interpolation placeholders such as `{{ firstName }}`; then set its `eng
 entry to `false` in `LANGUAGE_LIST`. Arabic is only an English placeholder: right-to-left layout
 and Arabic translations have not been implemented.
 
+The shared language selector can be added to a header with
+`<app-language-switch buttonClass="btn-header-action"></app-language-switch>`. It uses Bootstrap's
+dropdown JavaScript and supports optional icon, text, tooltip, and class inputs. Selecting a
+language saves the preference and reloads the page.
+
 ## Google sign-in learning demo (PHP 5.6)
 
 The login page can display a Google profile using the standalone example in
