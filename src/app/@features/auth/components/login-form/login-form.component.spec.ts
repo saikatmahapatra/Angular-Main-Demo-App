@@ -2,7 +2,8 @@ import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { UntypedFormBuilder } from '@angular/forms';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
+import { HttpBackend, HttpResponse } from '@angular/common/http';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { AuthService } from '@core/services/auth.service';
 import { CommonService } from '@core/services/common.service';
@@ -14,6 +15,7 @@ describe('Authentication redirects', () => {
   let authService: jasmine.SpyObj<AuthService>;
   let router: { url: string; navigateByUrl: jasmine.Spy };
   let route: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
+  let httpBackend: jasmine.SpyObj<HttpBackend>;
 
   beforeEach(async () => {
     authService = jasmine.createSpyObj<AuthService>('AuthService', [
@@ -24,11 +26,13 @@ describe('Authentication redirects', () => {
     authService.logoutSessionToken.and.returnValue(of({}));
     router = { url: '/auth/login', navigateByUrl: jasmine.createSpy('navigateByUrl') };
     route = { snapshot: { queryParamMap: convertToParamMap({}) } };
+    httpBackend = jasmine.createSpyObj<HttpBackend>('HttpBackend', ['handle']);
 
     await TestBed.configureTestingModule({
       declarations: [LoginFormComponent, TwoFactorAuthComponent],
       providers: [
         UntypedFormBuilder,
+        { provide: HttpBackend, useValue: httpBackend },
         FormValidationService,
         { provide: AuthService, useValue: authService },
         { provide: CommonService, useValue: jasmine.createSpyObj('CommonService', ['setTitle']) },
@@ -90,5 +94,28 @@ describe('Authentication redirects', () => {
     expect(authService.logoutSessionToken).toHaveBeenCalled();
     expect(authService.clearStorageData).toHaveBeenCalled();
     expect(router.navigateByUrl).not.toHaveBeenCalled();
+  });
+
+  it('loads the isolated Google profile without signing into the app', () => {
+    route.snapshot.queryParamMap = convertToParamMap({ google: 'success' });
+    httpBackend.handle.and.returnValue(of(new HttpResponse({ body: { profile: { subject: '123', name: 'Demo' } } })));
+    const fixture = TestBed.createComponent(LoginFormComponent);
+    Object.defineProperty(fixture.componentInstance, 'googleDemoUrl', { value: 'http://localhost/google-auth.php' });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.googleProfile?.subject).toBe('123');
+    expect(authService.authenticate).not.toHaveBeenCalled();
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
+  });
+
+  it('shows an error when the Google demo backend cannot be reached', () => {
+    route.snapshot.queryParamMap = convertToParamMap({ google: 'success' });
+    httpBackend.handle.and.returnValue(throwError(() => new Error('unavailable')));
+    const fixture = TestBed.createComponent(LoginFormComponent);
+    Object.defineProperty(fixture.componentInstance, 'googleDemoUrl', { value: 'http://localhost/google-auth.php' });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.googleMessage).toBe('auth.google.unavailable');
+    expect(fixture.componentInstance.googleLoading).toBeFalse();
   });
 });

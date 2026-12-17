@@ -92,3 +92,74 @@ From `proxy-mock-server`:
 npm install
 npm start
 ```
+
+## Google sign-in learning demo (PHP 5.6)
+
+The login page can display a Google profile using the standalone example in
+`examples/php56-google-login/google-auth.php`. This is an **isolated learning demo**, not an
+application login: it does not issue the PHP API's existing token, assign roles, or unlock
+protected pages. Password login is unchanged. The demo is hidden in production builds.
+
+**PHP 5.6 is end-of-life and insecure for production.** Migrate to a supported PHP version and
+use a maintained OAuth/OIDC library before implementing real authentication. The example uses
+PHP sessions, cURL, OpenSSL and JSON; it is not a production-ready auth backend.
+
+### Setup
+
+1. In Google Cloud, configure the OAuth consent screen and create a **Web application** OAuth
+   client. Add your Google account as a test user if the consent screen requires it.
+2. Copy `examples/php56-google-login/google-auth.php` to your PHP web root. For example, if
+   served as `http://localhost/ci-emp-portal-api/google-auth.php`, register that exact URL as
+   the client's authorized redirect URI. Google permits HTTP for localhost development; use
+   HTTPS for real deployments.
+3. Configure these environment variables **for the PHP web server process**, not just the
+   Angular terminal. How to set them depends on Apache/PHP configuration. Restart the server.
+   Never commit your client secret or share it in chat.
+
+   | Variable | Example |
+   | --- | --- |
+   | `GOOGLE_CLIENT_ID` | OAuth client ID from Google |
+   | `GOOGLE_CLIENT_SECRET` | OAuth client secret from Google |
+   | `GOOGLE_DEMO_CALLBACK_URL` | `http://localhost/ci-emp-portal-api/google-auth.php` |
+   | `GOOGLE_DEMO_FRONTEND_ORIGIN` | `http://localhost:4200` |
+
+4. Set `googleDemoUrl` in `src/environments/environment.ts` to the same PHP script URL,
+   without a query string. Start Angular (`npm start`) and the PHP web server, then open
+   `http://localhost:4200/auth/login`. Use `localhost` consistently in all URLs.
+
+The demo requires working PHP session storage and a CA certificate bundle trusted by cURL.
+The profile session expires after one hour. Demo sign-out clears only this session, not the
+user's Google session. If the callback fails, check the redirect URI, test-user settings and PHP
+error log. Browser privacy settings may block cookies; the frontend and backend must be
+same-site for the sample (e.g. both `localhost`), and the configured frontend origin must match.
+
+### What happens after clicking Google?
+
+1. Angular navigates the browser to the PHP script. PHP generates a random, single-use `state`
+   and PKCE verifier in its session, then redirects to Google with the S256 code challenge.
+2. Google authenticates the user and returns a short-lived **authorization code** to PHP.
+   PHP validates `state` and exchanges the code and PKCE verifier with Google over HTTPS.
+   The Google client secret remains on the server; Angular never receives it or the Google token.
+3. PHP calls Google's UserInfo endpoint over HTTPS using the access token received directly
+   from Google. It stores the returned Google subject, name and optional email in its own demo
+   session and redirects back to Angular. This example does **not** validate an ID token; it
+   uses the direct server-to-server UserInfo response for this isolated profile demonstration.
+4. Angular requests that profile using the PHP session cookie and displays it. The cookie
+   identifies the **demo session only**; the existing app token and dashboard access are unchanged.
+
+For interviews: OAuth 2.0 is an authorization framework; OpenID Connect adds an identity layer.
+An authorization code is exchanged for tokens, an access token is for an API, and an ID token
+contains identity claims. `state` binds the callback to the browser's attempt and helps prevent
+CSRF; PKCE binds the authorization code to the verifier. Google’s stable `sub` identifies the
+account; email can change and must not automatically link accounts. Google authentication
+does not prove a user's real-world identity.
+
+To turn this into **actual application login**, integrate it into your PHP backend: validate
+identity using a maintained OIDC library (including issuer, audience, signature, expiry and
+nonce as applicable), safely look up or provision an app user by provider and `sub`, apply your
+account-linking and role policies, then issue the same app session/token used by your existing
+`auth/authenticate` and token-validation endpoints. Never put tokens in redirect URLs. PHP 5.6
+lacks modern SameSite session-cookie configuration; production also needs HTTPS, appropriate
+SameSite/Secure/HttpOnly cookies, CSRF protection, rate limiting and secure session storage.
+
+Reference: [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect).

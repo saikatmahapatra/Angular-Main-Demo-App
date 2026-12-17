@@ -226,6 +226,24 @@
     "contactSupport": "Contact support"
   },
   "auth": {
+    "google": {
+      "title": "Google sign-in demo",
+      "description": "This demo shows your Google profile. It does not sign you in to the app or grant access to protected pages.",
+      "continue": "Continue with Google",
+      "checkSession": "Check demo session",
+      "signedIn": "Demo signed in with Google",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Provider user ID",
+      "signOut": "Sign out of demo",
+      "signedOut": "Signed out of the demo.",
+      "noSession": "No active demo session.",
+      "unconfigured": "The Google demo is not configured. See the setup guide.",
+      "cancelled": "Sign-in was cancelled.",
+      "invalid": "The sign-in request expired or was invalid. Please try again.",
+      "failed": "Google sign-in failed. Check the PHP server logs and setup guide.",
+      "unavailable": "Cannot reach the PHP demo backend. Check the setup and try again."
+    },
     "titleLogin": "Sign in to your account",
     "infoTextLogin": "Log in to your account",
     "yourEmail": "Your email",

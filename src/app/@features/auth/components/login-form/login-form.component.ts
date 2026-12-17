@@ -4,9 +4,15 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { CommonService } from '@core/services/common.service';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpBackend, HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { AlertMessageService } from '@core/services/alert-message.service';
+import { environment } from '@env/environment';
 
+interface GoogleDemoProfile {
+  subject: string;
+  name?: string;
+  email?: string;
+}
 
 @Component({
   selector: 'app-login-form',
@@ -19,6 +25,12 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 export class LoginFormComponent implements OnInit {
   submitted = false;
   loading = false;
+  readonly googleDemoEnabled = !environment.production;
+  readonly googleDemoUrl = environment.production ? '' : environment.googleDemoUrl;
+  googleProfile: GoogleDemoProfile | null = null;
+  googleMessage = '';
+  googleLoading = false;
+  private readonly googleHttp: HttpClient;
 
   constructor(
     private readonly commonSvc: CommonService,
@@ -26,9 +38,12 @@ export class LoginFormComponent implements OnInit {
     private readonly authSvc: AuthService,
     private readonly route: ActivatedRoute,
     private readonly alertMessageService: AlertMessageService,
+    httpBackend: HttpBackend,
     private readonly router: Router,
     private readonly formValidationSvc: FormValidationService
   ) {
+    // Keep demo errors and credentials separate from the app's auth interceptors.
+    this.googleHttp = new HttpClient(httpBackend);
     this.commonSvc.setTitle('Login');
   }
 
@@ -55,10 +70,49 @@ export class LoginFormComponent implements OnInit {
       });
     } else if (this.authSvc.isLoggedIn()) {
       this.redirectAfterLogin();
+    } else if (this.googleDemoUrl) {
+      const status = this.route.snapshot.queryParamMap.get('google');
+      if (status === 'success') {
+        this.loadGoogleSession();
+      } else if (status === 'unconfigured' || status === 'cancelled' || status === 'invalid' || status === 'failed') {
+        this.googleMessage = `auth.google.${status}`;
+      }
     }
   }
 
   get f() { return this.loginForm.controls; }
+
+  loadGoogleSession(): void {
+    this.googleLoading = true;
+    this.googleMessage = '';
+    this.googleHttp.get<{ profile: GoogleDemoProfile | null }>(`${this.googleDemoUrl}?action=profile`, { withCredentials: true })
+      .subscribe({
+        next: response => {
+          this.googleProfile = response.profile;
+          if (!response.profile) this.googleMessage = 'auth.google.noSession';
+          this.googleLoading = false;
+        },
+        error: () => {
+          this.googleMessage = 'auth.google.unavailable';
+          this.googleLoading = false;
+        }
+      });
+  }
+
+  logoutGoogleSession(): void {
+    this.googleLoading = true;
+    this.googleHttp.post(`${this.googleDemoUrl}?action=logout`, null, { withCredentials: true }).subscribe({
+      next: () => {
+        this.googleProfile = null;
+        this.googleMessage = 'auth.google.signedOut';
+        this.googleLoading = false;
+      },
+      error: () => {
+        this.googleMessage = 'auth.google.unavailable';
+        this.googleLoading = false;
+      }
+    });
+  }
 
   onSubmit() {
     this.submitted = true;

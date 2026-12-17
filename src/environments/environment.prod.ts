@@ -5,5 +5,6 @@ export const environment = {
   production: true,
   apiBaseUrl: "http://portalapi.ueipl.co.in/api/",
   mockAPIUrl: "http://localhost:7878/",
+  googleDemoUrl: "",
   useMockServer: false
 };

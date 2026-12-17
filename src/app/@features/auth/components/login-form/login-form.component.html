@@ -27,3 +27,37 @@
     Don't have an account yet? <a [routerLink]="['/auth/sign-up']" class="">Sign up</a>
   </p>
 </form>
+
+@if (googleDemoEnabled) {
+<section class="border-top pt-3" aria-labelledby="google-demo-title">
+  <h2 id="google-demo-title" class="h5">{{ 'auth.google.title' | translate }}</h2>
+  <p>{{ 'auth.google.description' | translate }}</p>
+  @if (googleDemoUrl) {
+  <a class="btn btn-outline-secondary w-100"
+    [href]="googleDemoUrl + '?action=start'">{{ 'auth.google.continue' | translate }}</a>
+  <button type="button" class="btn btn-link px-0" [disabled]="googleLoading" (click)="loadGoogleSession()">
+    {{ 'auth.google.checkSession' | translate }}
+  </button>
+  } @else {
+  <p>{{ 'auth.google.unconfigured' | translate }}</p>
+  }
+  @if (googleMessage) {
+  <p role="status">{{ googleMessage | translate }}</p>
+  }
+  @if (googleProfile; as profile) {
+  <div class="alert alert-info" role="status">
+    <p>{{ 'auth.google.signedIn' | translate }}</p>
+    @if (profile.name) {
+    <p>{{ 'auth.google.name' | translate }}: {{ profile.name }}</p>
+    }
+    @if (profile.email) {
+    <p>{{ 'auth.google.email' | translate }}: {{ profile.email }}</p>
+    }
+    <p>{{ 'auth.google.subject' | translate }}: {{ profile.subject }}</p>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="googleLoading" (click)="logoutGoogleSession()">
+      {{ 'auth.google.signOut' | translate }}
+    </button>
+  </div>
+  }
+</section>
+}
