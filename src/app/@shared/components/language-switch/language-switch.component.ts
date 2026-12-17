@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { LANGUAGE_LIST } from '@utils/const/common.constant';
+import { DEFAULT_LANGUAGE, LANGUAGE_LIST } from '@utils/const/common.constant';
 @Component({
     selector: 'app-language-switch',
     templateUrl: './language-switch.component.html',
@@ -15,7 +15,7 @@ export class LanguageSwitchComponent implements OnInit {
   @Input() iconClass = '';
   @Input() textClass = '';
   @Input() buttonText = '';
-  selectedLang: string = localStorage.getItem('appLang') || 'en_US';
+  selectedLang: string = DEFAULT_LANGUAGE;
   selectedLangLabel: string = '';
   languageListDropdown = LANGUAGE_LIST;
   allowedLanguageList: Array<string> = [];
@@ -27,9 +27,15 @@ export class LanguageSwitchComponent implements OnInit {
     });
     this.tranlateSvc.addLangs(list);
     this.allowedLanguageList = this.tranlateSvc.getLangs();
-    if (this.allowedLanguageList.includes(this.selectedLang)) {
-      this.tranlateSvc.use(this.selectedLang);
+    const savedLang = localStorage.getItem('appLang');
+    const normalizedLang = savedLang?.replace(/_/g, '-');
+    if (normalizedLang && this.allowedLanguageList.includes(normalizedLang)) {
+      this.selectedLang = normalizedLang;
     }
+    if (savedLang && savedLang !== this.selectedLang) {
+      localStorage.setItem('appLang', this.selectedLang);
+    }
+    this.tranlateSvc.use(this.selectedLang);
   }
 
   ngOnInit() {
@@ -47,6 +53,6 @@ export class LanguageSwitchComponent implements OnInit {
 
   getSelectedLangLabel() {
     const lang = LANGUAGE_LIST.find((lang) => lang.code === this.selectedLang);
-    this.selectedLangLabel = lang ? lang.label : 'EN';
+    this.selectedLangLabel = lang ? lang.label : 'EN-US';
   }
 }

@@ -66,10 +66,28 @@ export const REG_EX = {
     alphanumericWithoutSpace: /^[a-zA-Z0-9]*$/
 };
 
+export const DEFAULT_LANGUAGE = 'en-US';
+
 export const LANGUAGE_LIST = [
-    { code: 'en_US', label: 'EN', ISOLangName: 'English', endonym: 'English' },
-    { code: 'es_US', label: 'ES', ISOLangName: 'Spanish', endonym: 'Español' },
-    { code: 'bn_IN', label: 'BN', ISOLangName: 'Bengali', endonym: 'Bangla' }
+    { code: 'en-US', label: 'EN-US', ISOLangName: 'English', endonym: 'English (US)', englishFallback: false },
+    { code: 'en-GB', label: 'EN-GB', ISOLangName: 'English', endonym: 'English (UK)', englishFallback: true },
+    { code: 'es-US', label: 'ES-US', ISOLangName: 'Spanish', endonym: 'Español (EE. UU.)', englishFallback: false },
+    { code: 'es-ES', label: 'ES-ES', ISOLangName: 'Spanish', endonym: 'Español (España)', englishFallback: true },
+    { code: 'es-419', label: 'ES-419', ISOLangName: 'Spanish', endonym: 'Español (Latinoamérica)', englishFallback: true },
+    { code: 'fr-FR', label: 'FR-FR', ISOLangName: 'French', endonym: 'Français (France)', englishFallback: true },
+    { code: 'fr-CA', label: 'FR-CA', ISOLangName: 'French', endonym: 'Français (Canada)', englishFallback: true },
+    { code: 'de-DE', label: 'DE-DE', ISOLangName: 'German', endonym: 'Deutsch (Deutschland)', englishFallback: true },
+    { code: 'pt-BR', label: 'PT-BR', ISOLangName: 'Portuguese', endonym: 'Português (Brasil)', englishFallback: true },
+    { code: 'pt-PT', label: 'PT-PT', ISOLangName: 'Portuguese', endonym: 'Português (Portugal)', englishFallback: true },
+    { code: 'it-IT', label: 'IT-IT', ISOLangName: 'Italian', endonym: 'Italiano (Italia)', englishFallback: true },
+    { code: 'nl-NL', label: 'NL-NL', ISOLangName: 'Dutch', endonym: 'Nederlands (Nederland)', englishFallback: true },
+    { code: 'ja-JP', label: 'JA-JP', ISOLangName: 'Japanese', endonym: '日本語 (日本)', englishFallback: true },
+    { code: 'ko-KR', label: 'KO-KR', ISOLangName: 'Korean', endonym: '한국어 (대한민국)', englishFallback: true },
+    { code: 'zh-Hans', label: 'ZH-HANS', ISOLangName: 'Chinese', endonym: '简体中文', englishFallback: true },
+    { code: 'zh-Hant', label: 'ZH-HANT', ISOLangName: 'Chinese', endonym: '繁體中文', englishFallback: true },
+    { code: 'ar-SA', label: 'AR-SA', ISOLangName: 'Arabic', endonym: 'العربية (السعودية)', englishFallback: true },
+    { code: 'hi-IN', label: 'HI-IN', ISOLangName: 'Hindi', endonym: 'हिन्दी (भारत)', englishFallback: true },
+    { code: 'bn-IN', label: 'BN-IN', ISOLangName: 'Bengali', endonym: 'বাংলা (ভারত)', englishFallback: false }
 ];
 
 export const USER_STATUS: any = {

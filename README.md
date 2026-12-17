@@ -93,6 +93,19 @@ npm install
 npm start
 ```
 
+## Translation catalogs
+
+Translation files in `src/assets/i18n` use BCP 47 locale tags, such as `en-US`, `es-419`,
+`zh-Hans`, and `zh-Hant`. Existing saved preferences using underscores (`en_US`, `es_US`, and
+`bn_IN`) are migrated automatically. The English (US), Spanish (US), and Bengali (India)
+catalogs retain their existing content.
+
+The other requested locales contain **English placeholder text**, not translations. The language
+switcher marks them accordingly. To translate a locale, update its JSON values while preserving
+keys and interpolation placeholders such as `{{ firstName }}`; then set its `englishFallback`
+entry to `false` in `LANGUAGE_LIST`. Arabic is only an English placeholder: right-to-left layout
+and Arabic translations have not been implemented.
+
 ## Google sign-in learning demo (PHP 5.6)
 
 The login page can display a Google profile using the standalone example in

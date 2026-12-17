@@ -3,6 +3,9 @@
   "version": "App version {{ version }}",
   "copyRight": "Copyright © {{ year }} {{product}}. All rights reserved.",
   "welcomeMessage": "Welcome, {{ firstName }}!",
+  "language": {
+    "englishFallback": "English placeholder"
+  },
   "primeNGConfig": {
     "startsWith": "Starts with",
     "contains": "Contains",

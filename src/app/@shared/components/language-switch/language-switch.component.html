@@ -9,7 +9,12 @@
   <ul class="dropdown-menu" aria-labelledby="langSwitchButton">
     @for (lang of languageListDropdown; track lang) {
       <li (click)="changeLanguage(lang.code)">
-        <button type="button" class="dropdown-item d-flex align-items-center">{{lang.label}}</button>
+        <button type="button" class="dropdown-item d-flex align-items-center">
+          {{ lang.endonym }} ({{ lang.code }})
+          @if (lang.englishFallback) {
+            &nbsp;— {{ 'language.englishFallback' | translate }}
+          }
+        </button>
       </li>
     }
   </ul>
