@@ -14,6 +14,9 @@ export class AuthGuard  {
     private readonly alertMessageService: AlertMessageService
   ) { }
   canActivateChild(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    if (this.authService.isMockAuthenticationEnabled()) {
+      return true;
+    }
     let routeMessage: string = '';
     const isTokenExpired = this.authService.isTokenExpired();
 

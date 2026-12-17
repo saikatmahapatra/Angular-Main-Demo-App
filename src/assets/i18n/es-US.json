@@ -230,6 +230,7 @@
     "contactSupport": "Contactar con soporte"
   },
   "auth": {
+    "mockAuthNotice": "Solo desarrollo: la autenticación simulada está activada. Las solicitudes de API aún pueden requerir un servidor.",
     "google": {
       "title": "Demostración de inicio de sesión con Google",
       "description": "Esta demostración muestra tu perfil de Google. No inicia sesión en la aplicación ni da acceso a páginas protegidas.",

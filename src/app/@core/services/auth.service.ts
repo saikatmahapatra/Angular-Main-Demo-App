@@ -4,6 +4,15 @@ import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { MyAppConfig } from 'src/app/app.config';
+import { environment } from '@env/environment';
+
+const MOCK_USER = {
+  id: '1',
+  user_role: '1',
+  user_role_name: 'Admin',
+  user_full_name: 'Demo User',
+  user_email: 'demo@example.test'
+};
 @Injectable({
   providedIn: 'root'
 })
@@ -13,12 +22,18 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {
     const loggedInData: any = localStorage.getItem('userProfile');
-    this.loggedInUserSubject = new BehaviorSubject<any>(JSON.parse(loggedInData));
+    this.loggedInUserSubject = new BehaviorSubject<any>(
+      this.isMockAuthenticationEnabled() ? { ...MOCK_USER } : JSON.parse(loggedInData)
+    );
     this.loggedInUser = this.loggedInUserSubject.asObservable();
   }
 
   isTokenExpired() {
     return false;
+  }
+
+  isMockAuthenticationEnabled(): boolean {
+    return !environment.production && environment.mockAuthentication;
   }
 
   isLoggedIn() {
@@ -44,6 +59,9 @@ export class AuthService {
   }
 
   getUser() {
+    if (this.isMockAuthenticationEnabled()) {
+      return { ...MOCK_USER };
+    }
     return JSON.parse(localStorage.getItem('userProfile') || '') || {};
   }
 
@@ -67,12 +85,12 @@ export class AuthService {
   }
 
   getUserId() {
-    const user = JSON.parse(localStorage.getItem('userProfile') || '') || {};
+    const user = this.getUser();
     return user.id;
   }
 
   getRoleId() {
-    const user = JSON.parse(localStorage.getItem('userProfile') || '') || {};
+    const user = this.getUser();
     return user.user_role;
   }
 

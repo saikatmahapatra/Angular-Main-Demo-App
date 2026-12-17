@@ -37,6 +37,9 @@ export class HttpErrorInterceptor implements HttpInterceptor {
   private handleServerSideError(error: HttpErrorResponse): boolean {
     let handled: boolean = false;
     let errorMessage: any;
+    if (this.authSvc.isMockAuthenticationEnabled() && (error.status === 401 || error.status === 403)) {
+      return false;
+    }
     switch (error.status) {
       case 400:
         {

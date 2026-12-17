@@ -3,6 +3,7 @@ import { Observable, Subscription } from 'rxjs';
 import { CommonService } from '@core/services/common.service';
 import { NavigationService } from '@core/services/navigation.service';
 import { LayoutService } from '@shared/services/layout.service';
+import { AuthService } from '@core/services/auth.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -12,7 +13,7 @@ import { LayoutService } from '@shared/services/layout.service';
   standalone: false
 })
 export class MainLayoutComponent {
-  constructor(public layoutService: LayoutService) { }
+  constructor(public layoutService: LayoutService, public authService: AuthService) { }
   get containerClass() {
     return {
       'layout-overlay': this.layoutService.layoutConfig().menuMode === 'overlay',

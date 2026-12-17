@@ -10,6 +10,7 @@ export const environment = {
   apiBaseUrl: "http://localhost/ci-emp-portal-api/",
   mockAPIUrl: "http://localhost:7878/",
   googleDemoUrl: "",
+  mockAuthentication: true,
   useMockServer: false
 };
 

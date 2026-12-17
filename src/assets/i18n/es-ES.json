@@ -230,6 +230,7 @@
     "contactSupport": "Contact support"
   },
   "auth": {
+    "mockAuthNotice": "Development only: mock authentication is enabled. API requests may still require a backend.",
     "google": {
       "title": "Google sign-in demo",
       "description": "This demo shows your Google profile. It does not sign you in to the app or grant access to protected pages.",

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/app/@core/guards/auth.guard.spec.ts",
+    "src/app/@core/services/auth.service.spec.ts",
+    "src/app/@core/interceptors/auth.interceptor.spec.ts",
+    "src/app/@core/interceptors/http-error.interceptor.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}

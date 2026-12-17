@@ -21,7 +21,7 @@ export class AuthInterceptor implements HttpInterceptor {
     const isMockServer = MyAppConfig.useMockServer;
     this.loader.show();
     //this.alertMessageService.clear();
-    if(authToken && !isMockServer) {
+    if(authToken && !isMockServer && !this.authSvc.isMockAuthenticationEnabled()) {
       const clonedReq = request.clone({
         setHeaders: {
           Authorization: authToken

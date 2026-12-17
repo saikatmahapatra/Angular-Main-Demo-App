@@ -4,6 +4,9 @@
   <app-sidebar></app-sidebar>
   <div class="layout-main-container">
     <div class="layout-main">
+      @if (authService.isMockAuthenticationEnabled()) {
+        <div class="alert alert-warning" role="status">{{ 'auth.mockAuthNotice' | translate }}</div>
+      }
       <router-outlet></router-outlet>
       <app-scroll-to-top></app-scroll-to-top>
     </div>

@@ -75,6 +75,18 @@ Typical flow:
 2. Start `proxy-mock-server` from its own directory
 3. Point frontend API calls to mock/proxy endpoints as needed for feature development and testing
 
+### Development-only mock authentication
+
+`mockAuthentication` is enabled in `src/environments/environment.ts` so guarded pages can be
+opened with a hard-coded demo administrator (user ID and role ID `1`) without logging in.
+A banner marks this mode. Set it to `false` and restart the dev server to use normal login and
+guards. Production explicitly disables it, and the mock is also blocked when `production` is true.
+
+This only bypasses the Angular authentication and administrator guards; it does not authenticate
+with the PHP API or mock page data. API calls still target the configured backend and can fail or
+modify data if that backend permits them. Mock mode does not send an existing app token, and API
+401/403 responses do not redirect away from the page. Use a disposable backend or mock server.
+
 ## Common Commands
 
 From repository root:

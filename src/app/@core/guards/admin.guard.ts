@@ -12,6 +12,9 @@ export class AdminGuard  {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+    if (this.authService.isMockAuthenticationEnabled()) {
+      return true;
+    }
     const result = new Subject<boolean>();
     this.authService.validateRolePermissions().subscribe(res => {
       if (res?.data?.roleId === '1') {
