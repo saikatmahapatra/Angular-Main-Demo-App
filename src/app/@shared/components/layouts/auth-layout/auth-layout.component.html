@@ -1,2 +1,7 @@
 <app-alert-message [mode]="'toast'" [toastKey]="'appGlobalLayoutAlert'"></app-alert-message>
-<router-outlet></router-outlet>
+<div class="layout-wrapper">
+    <div class="d-flex justify-content-end">
+        <app-language-switch buttonClass="btn-header-action"></app-language-switch>
+    </div>
+    <router-outlet></router-outlet>
+</div>
