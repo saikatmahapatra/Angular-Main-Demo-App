@@ -16,9 +16,9 @@
         <button type="button" class="dropdown-item" [class.active]="lang.code === selectedLang"
           [attr.aria-current]="lang.code === selectedLang ? 'true' : null" (click)="changeLanguage(lang.code)">
           {{ lang.endonym }} ({{ lang.code }})
-          @if (lang.englishFallback) {
+          <!-- @if (lang.englishFallback) {
             &nbsp;— {{ 'language.englishFallback' | translate }}
-          }
+          } -->
         </button>
       </li>
     }
