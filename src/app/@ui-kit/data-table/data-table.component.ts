@@ -43,7 +43,7 @@ export interface AppDataTableAction {
       
       @if (caption() !== '') {
         <ng-template pTemplate="caption">
-          <div class="font-semibold">{{ caption() }}</div>
+          <div class="fw-semibold py-2">{{ caption() }}</div>
         </ng-template>
       }
 
