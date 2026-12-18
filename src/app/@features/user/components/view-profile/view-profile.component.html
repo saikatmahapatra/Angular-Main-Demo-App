@@ -1,20 +1,22 @@
+<div class="profile-page">
 <h1 class="page-title">Profile</h1>
 <div class="back-to-page mb-3">
   <a [routerLink]="['/emp/manage']" [state]="{ manageUserPageIndex: routedFromPageIndex }"> <app-icon
   [name]="'chevronLeft'" [styleClass]=""></app-icon>Back </a>
 </div>
 
-<div class="row">
-  <div class="col-12">
     <app-card>
       <div card-header><app-icon [name]="'info'"></app-icon> Employee Information</div>
       <div card-body>
-        <section>
-          <h5 class="">{{userInfo?.user_full_name}}</h5>
-          <div>{{userInfo?.designation_name}}</div>
-          <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+        <section class="profile-summary" aria-label="Employee summary">
+          <div class="profile-summary__details">
+          <h2 class="profile-summary__name">{{userInfo?.user_full_name}}</h2>
+          <div class="profile-summary__designation">{{userInfo?.designation_name}}</div>
+          @if (userInfo?.user_email) {
+            <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+          }
           <div>{{userInfo?.user_phone}}</div>
-          <div>
+          <div class="profile-summary__status">
             @if (userInfo?.user_status === 'Y' ) {
               <span class="badge rounded-pill bg-success">Active</span>
             }
@@ -26,17 +28,19 @@
               <span class="badge rounded-pill bg-danger">Archived</span>
             }
           </div>
-          @if (userInfo?.user_status !== 'A') {
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-3"
+          </div>
+          @if (userInfo?.id && userInfo?.user_status !== 'A') {
+            <button type="button" class="btn btn-sm btn-outline-secondary profile-summary__edit"
               (click)="navigateTo(['/emp/edit/', $safeNavigationMigration(userInfo?.id)])"><app-icon [name]="'edit'"
            ></app-icon> Edit</button>
           }
         </section>
 
+        <div class="profile-sections">
         <section class="my-3">
-          <h5 class="text-primary"><app-icon [name]="'user'"></app-icon>
+          <h2 class="h5"><app-icon [name]="'user'"></app-icon>
           Basic
-        Info</h5>
+        Info</h2>
         <hr class="mt-0">
         <dl class="row">
           <dt class="col-md-4 col-lg-3">Employee Code</dt>
@@ -69,8 +73,8 @@
 
 
       <section class="my-3">
-        <h5 class="text-primary"><app-icon [name]="'map'"></app-icon>
-      Address</h5>
+        <h2 class="h5"><app-icon [name]="'map'"></app-icon>
+      Address</h2>
       <hr class="mt-0">
       @for (addr of addressInfo; track addr) {
         <div class="my-3">
@@ -93,9 +97,9 @@
 
 
     <section class="my-3">
-      <h5 class="text-primary"><app-icon [name]="'qualification'"
+      <h2 class="h5"><app-icon [name]="'qualification'"
      ></app-icon>
-    Highest Qualification</h5>
+      Highest Qualification</h2>
     <hr class="mt-0">
     @for (education of educationInfo; track education) {
       <div class="my-3">
@@ -116,9 +120,9 @@
 
 
   <section class="my-3">
-    <h5 class="text-primary"><app-icon [name]="'job'"></app-icon> Work
+    <h2 class="h5"><app-icon [name]="'job'"></app-icon> Work
     Experience
-  </h5>
+  </h2>
   <hr class="mt-0">
   <div class="my-3">
     <h6 class="fw-bold">{{userInfo?.designation_name}}</h6>
@@ -152,8 +156,8 @@
 
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'currency'"></app-icon>
-Payroll Info</h5>
+  <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
+Payroll Info</h2>
 <hr class="mt-0">
 <div class="my-3">
   <dl class="row">
@@ -179,9 +183,9 @@ Payroll Info</h5>
 
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'heart'"></app-icon>
+  <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
   Emergency Contacts
-</h5>
+</h2>
 <hr class="mt-0">
 @for (contact of emergencyContact; track contact) {
   <div class="my-3">
@@ -199,8 +203,8 @@ Payroll Info</h5>
 </section>
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'users'"></app-icon>
-Workflow Approvers</h5>
+  <h2 class="h5"><app-icon [name]="'users'"></app-icon>
+Workflow Approvers</h2>
 <hr class="mt-0">
 <dl class="row mt-4">
   <dt class="col-md-4 col-lg-3">L1 Workflow Approver</dt>
@@ -231,9 +235,9 @@ Workflow Approvers</h5>
 
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'info'"></app-icon>
+  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
   Leave
-Balance</h5>
+Balance</h2>
 <hr class="mt-0">
 @if (!leaveBalance?.id) {
   <div class="my-3 text-muted">
@@ -278,9 +282,9 @@ Balance</h5>
 
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'info'"></app-icon>
+  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
   Account Information
-</h5>
+</h2>
 <hr class="mt-0">
 <dl class="row">
   <dt class="col-md-4 col-lg-3">Account Status</dt>
@@ -324,6 +328,6 @@ Balance</h5>
 </dl>
 </section>
 </div>
-</app-card>
 </div>
+</app-card>
 </div>

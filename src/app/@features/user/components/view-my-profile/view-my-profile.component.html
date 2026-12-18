@@ -1,15 +1,17 @@
+<div class="profile-page">
 <h1 class="page-title">My Profile</h1>
-<div class="row">
-  <div class="col-md-12">
     <app-card>
       <div card-header><app-icon [name]="'info'"></app-icon> Information</div>
       <div card-body>
-        <section class="card-title">
-          <h5>{{userInfo?.user_full_name}}</h5>
-          <div>{{userInfo?.designation_name}}</div>
-          <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+        <section class="profile-summary" aria-label="Employee summary">
+          <div class="profile-summary__details">
+          <h2 class="profile-summary__name">{{userInfo?.user_full_name}}</h2>
+          <div class="profile-summary__designation">{{userInfo?.designation_name}}</div>
+          @if (userInfo?.user_email) {
+            <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+          }
           <div>{{userInfo?.user_phone}}</div>
-          <div>
+          <div class="profile-summary__status">
             @if (userInfo?.user_status === 'Y' ) {
               <span class="badge rounded-pill bg-success">Active</span>
             }
@@ -21,15 +23,17 @@
               <span class="badge rounded-pill bg-danger">Archived</span>
             }
           </div>
-          @if (userInfo?.user_status !== 'A') {
-            <button type="button" class="btn btn-sm btn-outline-secondary mt-3"
-              (click)="navigateTo(['/emp/edit-basic-info'])"><app-icon [name]="'edit'"></app-icon> Edit</button>
+          </div>
+          @if (userInfo?.id && userInfo?.user_status !== 'A') {
+            <app-button severity="secondary" variant="outlined" [class]="'p-button-sm profile-summary__edit'"
+              (clickAction)="navigateTo(['/emp/edit-basic-info'])"><app-icon [name]="'edit'"></app-icon> Edit</app-button>
             }
           </section>
 
+          <div class="profile-sections">
           <section class="my-3">
-            <h5 class="text-primary"><app-icon [name]="'user'"></app-icon>
-          Basic Info</h5>
+            <h2 class="h5"><app-icon [name]="'user'"></app-icon>
+          Basic Info</h2>
           <hr class="mt-0">
           <dl class="row">
             <dt class="col-md-4 col-lg-3">Employee Code</dt>
@@ -60,8 +64,8 @@
         </section>
 
         <section class="my-3">
-          <h5 class="text-primary"><app-icon [name]="'map'"></app-icon>
-        Address</h5>
+          <h2 class="h5"><app-icon [name]="'map'"></app-icon>
+        Address</h2>
         <hr class="mt-0">
         @if (selfAccount && addressInfo.length < 2) {
           <a [routerLink]="['/emp/add-address']"
@@ -79,12 +83,10 @@
               </address>
               @if (selfAccount) {
                 <div>
-                  <button pButton pRipple type="button" icon="pi pi-pencil"
-                    class="p-button-rounded p-button-text p-button-secondary mr-2"
-                  (click)="navigateTo(['/emp/edit-address/', addr.id])"></button>
-                  <button pButton pRipple type="button" icon="pi pi-trash"
-                    class="p-button-rounded p-button-text p-button-danger"
-                  (click)="deleteAddress(addr.id)"></button>
+                  <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                    ariaLabel="Edit address" (clickAction)="navigateTo(['/emp/edit-address/', addr.id])"></app-button>
+                  <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                    ariaLabel="Delete address" (clickAction)="deleteAddress(addr.id)"></app-button>
                 </div>
               }
             </div>
@@ -98,8 +100,8 @@
         </section>
 
         <section class="my-3">
-          <h5 class="text-primary"><app-icon [name]="'qualification'"></app-icon>
-        Highest Qualification</h5>
+          <h2 class="h5"><app-icon [name]="'qualification'"></app-icon>
+        Highest Qualification</h2>
         <hr class="mt-0">
         @if (selfAccount && educationInfo.length < 1) {
           <a [routerLink]="['/emp/add-education']"
@@ -118,12 +120,10 @@
             <div>{{education.academic_marks_percentage}}%</div>
             @if (selfAccount) {
               <div>
-                <button pButton pRipple type="button" icon="pi pi-pencil"
-                  class="p-button-rounded p-button-text p-button-secondary mr-2"
-                (click)="navigateTo(['/emp/edit-education/', education.id])"></button>
-                <button pButton pRipple type="button" icon="pi pi-trash"
-                  class="p-button-rounded p-button-text p-button-danger"
-                (click)="deleteEducation(education.id)"></button>
+                <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                  ariaLabel="Edit qualification" (clickAction)="navigateTo(['/emp/edit-education/', education.id])"></app-button>
+                <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                  ariaLabel="Delete qualification" (clickAction)="deleteEducation(education.id)"></app-button>
               </div>
             }
           </div>
@@ -137,9 +137,9 @@
       </section>
 
       <section class="my-3">
-        <h5 class="text-primary"><app-icon [name]="'job'"></app-icon>
+        <h2 class="h5"><app-icon [name]="'job'"></app-icon>
         Work Experience
-      </h5>
+      </h2>
       <hr class="mt-0">
       @if (selfAccount && workExp.length < 2) {
         <a [routerLink]="['/emp/add-work-experience']"
@@ -170,12 +170,10 @@
           </div>
           @if (selfAccount) {
             <div>
-              <button pButton pRipple type="button" icon="pi pi-pencil"
-                class="p-button-rounded p-button-text p-button-secondary mr-2"
-              (click)="navigateTo(['/emp/edit-work-experience/', exp.id])"></button>
-              <button pButton pRipple type="button" icon="pi pi-trash"
-                class="p-button-rounded p-button-text p-button-danger"
-              (click)="deleteWorkExp(exp.id)"></button>
+              <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                ariaLabel="Edit work experience" (clickAction)="navigateTo(['/emp/edit-work-experience/', exp.id])"></app-button>
+              <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                ariaLabel="Delete work experience" (clickAction)="deleteWorkExp(exp.id)"></app-button>
             </div>
           }
         </div>
@@ -184,8 +182,8 @@
     </section>
 
     <section class="my-3">
-      <h5 class="text-primary"><app-icon [name]="'currency'"></app-icon>
-    Payroll Info</h5>
+      <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
+    Payroll Info</h2>
     <hr class="mt-0">
     @if (selfAccount && payrollInfo.length < 1) {
       <a [routerLink]="['/emp/add-payroll-info']"
@@ -208,12 +206,10 @@
         <div class="text-muted" [innerHTML]="payroll.ifsc_code"></div>
         @if (selfAccount) {
           <div>
-            <button pButton pRipple type="button" icon="pi pi-pencil"
-              class="p-button-rounded p-button-text p-button-secondary mr-2"
-            (click)="navigateTo(['/emp/edit-payroll-info/', payroll.id])"></button>
-            <button pButton pRipple type="button" icon="pi pi-trash"
-              class="p-button-rounded p-button-text p-button-danger"
-            (click)="deletePayrollInfo(payroll.id)"></button>
+            <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+              ariaLabel="Edit payroll information" (clickAction)="navigateTo(['/emp/edit-payroll-info/', payroll.id])"></app-button>
+            <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+              ariaLabel="Delete payroll information" (clickAction)="deletePayrollInfo(payroll.id)"></app-button>
           </div>
         }
       </div>
@@ -226,9 +222,9 @@
   </section>
 
   <section class="my-3">
-    <h5 class="text-primary"><app-icon [name]="'heart'"></app-icon>
+    <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
     Emergency Contacts
-  </h5>
+  </h2>
   <hr class="mt-0">
   @if (selfAccount && emergencyContact.length < 2) {
     <a [routerLink]="['/emp/add-emergency-contact']"
@@ -243,12 +239,10 @@
         <div>Phone: {{contact?.contact_person_phone1}}</div>
         @if (selfAccount) {
           <div>
-            <button pButton pRipple type="button" icon="pi pi-pencil"
-              class="p-button-rounded p-button-text p-button-secondary mr-2"
-            (click)="navigateTo(['/emp/edit-emergency-contact/', contact.id])"></button>
-            <button pButton pRipple type="button" icon="pi pi-trash"
-              class="p-button-rounded p-button-text p-button-danger"
-            (click)="deleteContact(contact.id)"></button>
+            <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+              ariaLabel="Edit emergency contact" (clickAction)="navigateTo(['/emp/edit-emergency-contact/', contact.id])"></app-button>
+            <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+              ariaLabel="Delete emergency contact" (clickAction)="deleteContact(contact.id)"></app-button>
           </div>
         }
       </div>
@@ -261,13 +255,13 @@
   </section>
 
   <section class="my-3">
-    <h5 class="text-primary"><app-icon [name]="'users'"></app-icon>
-  Workflow Approvers</h5>
+    <h2 class="h5"><app-icon [name]="'users'"></app-icon>
+  Workflow Approvers</h2>
   <hr class="mt-0">
   @if (selfAccount) {
     <div>
-      <button type="button" class="btn btn-sm btn-outline-success"
-        (click)="navigateTo(['/emp/change-approvers/'])"><app-icon [name]="'add'"></app-icon> Add or Change Approvers</button>
+      <app-button severity="success" variant="outlined" [class]="'p-button-sm text-wrap'"
+        (clickAction)="navigateTo(['/emp/change-approvers/'])"><app-icon [name]="'add'"></app-icon> Add or Change Approvers</app-button>
       </div>
     }
     <dl class="row mt-4">
@@ -298,8 +292,8 @@
   </section>
 
   <section class="my-3">
-    <h5 class="text-primary"><app-icon [name]="'info'"></app-icon>
-  Leave Balance</h5>
+    <h2 class="h5"><app-icon [name]="'info'"></app-icon>
+  Leave Balance</h2>
   <hr class="mt-0">
   @if (leaveBalance?.id) {
     <dl class="row">
@@ -333,9 +327,9 @@
 </section>
 
 <section class="my-3">
-  <h5 class="text-primary"><app-icon [name]="'info'"></app-icon>
+  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
   Account Information
-</h5>
+</h2>
 <hr class="mt-0">
 <dl class="row">
   <dt class="col-md-4 col-lg-3">Account Status</dt>
@@ -379,6 +373,6 @@
 </dl>
 </section>
 </div>
-</app-card>
 </div>
+</app-card>
 </div>
