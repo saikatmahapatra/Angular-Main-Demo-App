@@ -45,6 +45,14 @@ describe('LanguageSwitchComponent', () => {
     });
   }
 
+  it('initializes English when no language was saved', () => {
+    initializeLanguage(translate);
+
+    expect(translate.addLangs).toHaveBeenCalledWith(LANGUAGE_LIST.map(language => language.code));
+    expect(translate.use).toHaveBeenCalledWith('en-US');
+    expect(localStorage.getItem('appLang')).toBeNull();
+  });
+
   it('loads a saved BCP 47 locale unchanged', () => {
     localStorage.setItem('appLang', 'zh-Hant');
 

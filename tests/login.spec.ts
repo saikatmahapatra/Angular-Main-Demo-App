@@ -19,6 +19,19 @@ test.describe('Login Page', () => {
     expect(englishRequests).toHaveLength(1);
   });
 
+  test('switches languages and preserves the selection after reload', async ({ page }) => {
+    await page.goto('http://localhost:4200/auth');
+    await page.locator('[data-bs-toggle="dropdown"]').first().click();
+    await page.getByRole('button', { name: 'বাংলা (ভারত) (bn-IN)' }).click();
+    await expect(page.locator('h1.page-title')).toHaveText('আপনার অ্যাকাউন্টে সাইন ইন করুন');
+
+    await page.reload();
+    await expect(page.locator('h1.page-title')).toHaveText('আপনার অ্যাকাউন্টে সাইন ইন করুন');
+    await page.locator('[data-bs-toggle="dropdown"]').first().click();
+    await page.getByRole('button', { name: 'English (US) (en-US)' }).click();
+    await expect(page.locator('h1.page-title')).toHaveText('Sign in to your account');
+  });
+
   test('has title', async ({ page }) => {
     await page.goto('http://localhost:4200/auth/login');
   
