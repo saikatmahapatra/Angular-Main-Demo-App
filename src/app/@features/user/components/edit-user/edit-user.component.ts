@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild } from '@angular/core';
 import { AbstractControl, AsyncValidatorFn, UntypedFormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { Observable, forkJoin, of } from 'rxjs';
@@ -32,7 +32,15 @@ export class EditUserComponent {
   submitted = false;
   loading = false;
   routedFromPageIndex = 0;
+  closeAccountRequested = false;
   navigationExtras: NavigationExtras = {};
+
+  @ViewChild('accountStatusSection', { read: ElementRef })
+  set accountStatusSection(section: ElementRef<HTMLElement> | undefined) {
+    if (section && this.closeAccountRequested) {
+      section.nativeElement.scrollIntoView({ block: 'start' });
+    }
+  }
 
   DataGender: Array<any> = [
     { name: 'Male', id: 'M' },
@@ -156,6 +164,7 @@ export class EditUserComponent {
   ngOnInit(): void {
     this.addNewDesignationValidator();
     this.routedFromPageIndex = history.state['manageUserPageIndex'] || 0;
+    this.closeAccountRequested = history.state['closeUserAccount'] === true;
     this.navigationExtras = {
       state: {manageUserPageIndex: this.routedFromPageIndex},
     };
@@ -239,7 +248,9 @@ export class EditUserComponent {
   patchUserAccountStatusDefailsForm() {
     this.userStatusForm.patchValue({
       id: this.userInfo?.id,
-      accountStatus: this.userInfo?.user_status,
+      accountStatus: this.closeAccountRequested && this.userInfo?.user_status !== 'A'
+        ? 'A'
+        : this.userInfo?.user_status,
     });
   }
 

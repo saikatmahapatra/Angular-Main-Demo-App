@@ -90,19 +90,19 @@ export class ManageUsersComponent implements OnInit {
       icon: 'pi pi-eye',
       severity: 'info',
       tooltip: 'View',
-      onClick: (row) => console.log('View', row)
+      onClick: (row) => this.withUserId(row, id => this.redirectToProfile(id))
     },
     {
       icon: 'pi pi-pencil',
       severity: 'success',
       tooltip: 'Edit',
-      onClick: (row) => console.log('Edit', row)
+      onClick: (row) => this.withUserId(row, id => this.editUserProfile(id))
     },
     {
       icon: 'pi pi-trash',
       severity: 'danger',
       tooltip: 'Delete',
-      onClick: (row) => console.log('Delete', row)
+      onClick: (row) => this.withUserId(row, id => this.closeUserAccount(id))
     }
   ];
 
@@ -170,16 +170,39 @@ export class ManageUsersComponent implements OnInit {
   //   });
   // }
 
-  redirectToProfile(id: number) {
+  private withUserId(row: unknown, action: (id: string | number) => void): void {
+    if (typeof row === 'object' && row !== null && 'id' in row) {
+      const id = row.id;
+      if ((typeof id === 'string' && id.trim().length > 0) ||
+          (typeof id === 'number' && Number.isFinite(id))) {
+        action(id);
+        return;
+      }
+    }
+    this.alertMessageService.setAlert({
+      severity: 'error',
+      summary: 'Error',
+      detail: 'Cannot open this employee because the employee ID is missing.'
+    });
+  }
+
+  redirectToProfile(id: string | number) {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex },
     };
     this.router.navigate(['/emp/view-emp-profile', id], navigationExtras);
   }
 
-  editUserProfile(id: number) {
+  editUserProfile(id: string | number) {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex },
+    };
+    this.router.navigate(['/emp/edit', id], navigationExtras);
+  }
+
+  closeUserAccount(id: string | number) {
+    const navigationExtras: NavigationExtras = {
+      state: { manageUserPageIndex: this.currentPageIndex, closeUserAccount: true },
     };
     this.router.navigate(['/emp/edit', id], navigationExtras);
   }

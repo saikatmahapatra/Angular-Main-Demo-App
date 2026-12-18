@@ -181,8 +181,8 @@
   </app-card>
 }
 
-@if (userInfo?.user_status !== 'A') {
-  <app-card styleClass="my-3">
+@if (userInfo?.id && userInfo?.user_status !== 'A') {
+  <app-card #accountStatusSection styleClass="my-3">
     <div card-header><app-icon [name]="'info'"></app-icon> Edit Leave Balance</div>
     <div card-body>
       <div class="row">
