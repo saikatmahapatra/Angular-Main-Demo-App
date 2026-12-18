@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { UntypedFormBuilder } from '@angular/forms';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
@@ -10,14 +10,17 @@ import { MyAppConfig } from 'src/app/app.config';
 import { EditUserComponent } from './edit-user.component';
 
 describe('EditUserComponent account closure', () => {
-  let api: jasmine.SpyObj<ApiService>;
+  let api: jasmine.SpyObj<{
+    get: (url: string) => Observable<unknown>;
+    post: (url: string, data: unknown) => Observable<unknown>;
+  }>;
   let previousState: unknown;
   let userStatus: string;
 
   beforeEach(async () => {
     previousState = history.state;
     userStatus = 'Y';
-    api = jasmine.createSpyObj<ApiService>('ApiService', ['get', 'post']);
+    api = jasmine.createSpyObj('ApiService', ['get', 'post']);
     api.get.and.callFake(url => {
       if (url === MyAppConfig.apiUrl.userFormData) {
         return of({ data: {} });

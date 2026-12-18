@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { UntypedFormBuilder } from '@angular/forms';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
@@ -16,7 +16,7 @@ describe('ManageUsersComponent actions', () => {
   beforeEach(async () => {
     router = jasmine.createSpyObj<Router>('Router', ['navigate']);
     alerts = jasmine.createSpyObj<AlertMessageService>('AlertMessageService', ['setAlert']);
-    const api = jasmine.createSpyObj<ApiService>('ApiService', ['get']);
+    const api = jasmine.createSpyObj<{ get: () => Observable<unknown> }>('ApiService', ['get']);
     api.get.and.returnValue(of({ data: { num_rows: 0, data_rows: [] } }));
 
     await TestBed.configureTestingModule({
