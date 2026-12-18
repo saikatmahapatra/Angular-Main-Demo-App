@@ -254,6 +254,8 @@
     "yourEmail": "Your email",
     "yourPassword": "Your password",
     "rememberMe": "Remember me",
+    "noAccount": "Don't have an account yet?",
+    "signUp": "Sign up",
     "placeholderUsername": "name@example.com",
     "placeholderPassword": "password",
     "register": "Register a new account",

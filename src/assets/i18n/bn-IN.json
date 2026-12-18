@@ -254,6 +254,8 @@
     "yourEmail": "আপনার ইমেল",
     "yourPassword": "আপনার পাসওয়ার্ড",
     "rememberMe": "আমাকে মনে রাখুন",
+    "noAccount": "এখনও অ্যাকাউন্ট নেই?",
+    "signUp": "নিবন্ধন করুন",
     "placeholderUsername": "name@example.com",
     "placeholderPassword": "পাসওয়ার্ড",
     "register": "একটি নতুন অ্যাকাউন্ট নিবন্ধন করুন",

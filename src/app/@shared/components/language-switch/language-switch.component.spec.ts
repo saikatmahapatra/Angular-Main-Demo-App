@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { LANGUAGE_LIST } from '@utils/const/common.constant';
+import { initializeLanguage } from '../../../translate-language.module';
 import { LanguageSwitchComponent } from './language-switch.component';
 
 @Pipe({ name: 'translate', standalone: false })
@@ -37,10 +38,8 @@ describe('LanguageSwitchComponent', () => {
     it(`migrates saved ${legacy} to ${canonical}`, () => {
       localStorage.setItem('appLang', legacy);
 
-      const component = new LanguageSwitchComponent(translate);
-      component.ngOnInit();
+      initializeLanguage(translate);
 
-      expect(component.selectedLang).toBe(canonical);
       expect(localStorage.getItem('appLang')).toBe(canonical);
       expect(translate.use).toHaveBeenCalledWith(canonical);
     });
@@ -49,18 +48,16 @@ describe('LanguageSwitchComponent', () => {
   it('loads a saved BCP 47 locale unchanged', () => {
     localStorage.setItem('appLang', 'zh-Hant');
 
-    const component = new LanguageSwitchComponent(translate);
+    initializeLanguage(translate);
 
-    expect(component.selectedLang).toBe('zh-Hant');
     expect(translate.use).toHaveBeenCalledWith('zh-Hant');
   });
 
   it('falls back to English for an unsupported saved locale', () => {
     localStorage.setItem('appLang', 'unknown');
 
-    const component = new LanguageSwitchComponent(translate);
+    initializeLanguage(translate);
 
-    expect(component.selectedLang).toBe('en-US');
     expect(localStorage.getItem('appLang')).toBe('en-US');
     expect(translate.use).toHaveBeenCalledWith('en-US');
   });
@@ -88,6 +85,15 @@ describe('LanguageSwitchComponent', () => {
       expect(selected.classList.contains('active')).toBeTrue();
       expect(fixture.nativeElement.querySelector('.dropdown-menu-end')).not.toBeNull();
       expect(trigger.id).toBe('');
+    });
+
+    it('shows the language selected during app initialization', () => {
+      translate.currentLang = 'bn-IN';
+      const fixture = TestBed.createComponent(LanguageSwitchComponent);
+      fixture.detectChanges();
+
+      const selected: HTMLButtonElement = fixture.nativeElement.querySelector('.dropdown-item[aria-current="true"]');
+      expect(selected.textContent).toContain('bn-IN');
     });
 
     it('supports header classes and remains visible when the icon is disabled', () => {

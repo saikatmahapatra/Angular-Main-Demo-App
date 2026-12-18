@@ -19,24 +19,10 @@ export class LanguageSwitchComponent implements OnInit {
   selectedLang: string = DEFAULT_LANGUAGE;
   selectedLangLabel: string = '';
   languageListDropdown = LANGUAGE_LIST;
-  allowedLanguageList: Array<string> = [];
+  allowedLanguageList = LANGUAGE_LIST.map(language => language.code);
 
-  constructor(private tranlateSvc: TranslateService) {
-    const list: Array<string> = [];
-    LANGUAGE_LIST.forEach((lang) => {
-      list.push(lang.code);
-    });
-    this.tranlateSvc.addLangs(list);
-    this.allowedLanguageList = this.tranlateSvc.getLangs();
-    const savedLang = localStorage.getItem('appLang');
-    const normalizedLang = savedLang?.replace(/_/g, '-');
-    if (normalizedLang && this.allowedLanguageList.includes(normalizedLang)) {
-      this.selectedLang = normalizedLang;
-    }
-    if (savedLang && savedLang !== this.selectedLang) {
-      localStorage.setItem('appLang', this.selectedLang);
-    }
-    this.tranlateSvc.use(this.selectedLang);
+  constructor(private translateSvc: TranslateService) {
+    this.selectedLang = this.translateSvc.currentLang || DEFAULT_LANGUAGE;
   }
 
   ngOnInit() {

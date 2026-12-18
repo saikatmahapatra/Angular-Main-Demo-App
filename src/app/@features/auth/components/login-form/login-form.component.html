@@ -24,7 +24,7 @@
     [loading]="loading" [class]="'w-100 d-block'">{{ 'button.submit' | translate }}</app-button>
 
   <p class="pt-4">
-    Don't have an account yet? <a [routerLink]="['/auth/sign-up']" class="">Sign up</a>
+    {{ 'auth.noAccount' | translate }} <a [routerLink]="['/auth/sign-up']" class="">{{ 'auth.signUp' | translate }}</a>
   </p>
 </form>
 

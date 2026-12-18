@@ -10,6 +10,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
   HTTP_INTERCEPTORS,
+  HttpClient,
   provideHttpClient,
   withInterceptorsFromDi,
   withXhr
@@ -24,7 +25,9 @@ import { ErrorPageNotFoundComponent } from './@components/error-page-not-found/e
 import { ErrorUnauthorizedComponent } from './@components/error-unauthorized/error-unauthorized.component';
 import { ErrorPageComponent } from './@components/error-page/error-page.component';
 import { FaqComponent } from './@components/faq/faq.component';
-import { TranslateLangModule } from './translate-language.module';
+import { HttpLoaderFactory, initializeLanguage, TranslateLangModule } from './translate-language.module';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { DEFAULT_LANGUAGE } from '@utils/const/common.constant';
 import { providePrimeNG } from 'primeng/config';
 import { MessageService } from 'primeng/api';
 import MyPreset from './mypreset';
@@ -67,6 +70,14 @@ export function initializeApp(configService: ConfigService) {
     CoreModule,
     SharedModule,
     TranslateLangModule,
+    TranslateModule.forRoot({
+      defaultLanguage: DEFAULT_LANGUAGE,
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     // Routing modules must be at the last and AppRouting Module must be the last one.
     AppRoutingModule,
   ],
@@ -75,6 +86,7 @@ export function initializeApp(configService: ConfigService) {
       const initializerFn = initializeApp(inject(ConfigService));
       return initializerFn();
     }),
+    provideAppInitializer(() => initializeLanguage(inject(TranslateService))),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     providePrimeNG({ theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } } }),
