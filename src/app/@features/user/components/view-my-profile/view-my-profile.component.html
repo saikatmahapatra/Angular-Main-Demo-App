@@ -1,39 +1,38 @@
 <div class="profile-page">
-<h1 class="page-title">My Profile</h1>
-    <app-card>
-      <div card-header><app-icon [name]="'info'"></app-icon> Information</div>
-      <div card-body>
-        <section class="profile-summary" aria-label="Employee summary">
-          <div class="profile-summary__details">
+  <h1 class="page-title">My Profile</h1>
+  <app-card>
+    <div card-header><app-icon [name]="'info'"></app-icon> Information</div>
+    <div card-body>
+      <section class="profile-summary" aria-label="Employee summary">
+        <div class="profile-summary__details">
           <h2 class="profile-summary__name">{{userInfo?.user_full_name}}</h2>
           <div class="profile-summary__designation">{{userInfo?.designation_name}}</div>
           @if (userInfo?.user_email) {
-            <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+          <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
           }
           <div>{{userInfo?.user_phone}}</div>
           <div class="profile-summary__status">
             @if (userInfo?.user_status === 'Y' ) {
-              <span class="badge rounded-pill bg-success">Active</span>
+            <span class="badge rounded-pill bg-success">Active</span>
             }
             @if (userInfo?.user_status === 'N' ) {
-              <span
-              class="badge rounded-pill bg-warning text-dark">Inactive</span>
+            <span class="badge rounded-pill bg-warning text-dark">Inactive</span>
             }
             @if (userInfo?.user_status === 'A' ) {
-              <span class="badge rounded-pill bg-danger">Archived</span>
+            <span class="badge rounded-pill bg-danger">Archived</span>
             }
           </div>
-          </div>
-          @if (userInfo?.id && userInfo?.user_status !== 'A') {
-            <app-button severity="secondary" variant="outlined" [class]="'p-button-sm profile-summary__edit'"
-              (clickAction)="navigateTo(['/emp/edit-basic-info'])"><app-icon [name]="'edit'"></app-icon> Edit</app-button>
-            }
-          </section>
+        </div>
+        @if (userInfo?.id && userInfo?.user_status !== 'A') {
+        <app-button severity="secondary" [class]="'p-button-sm profile-summary__edit'"
+          (clickAction)="navigateTo(['/emp/edit-basic-info'])"><app-icon [name]="'edit'"></app-icon> Edit</app-button>
+        }
+      </section>
 
-          <div class="profile-sections">
-          <section class="my-3">
-            <h2 class="h5"><app-icon [name]="'user'"></app-icon>
-          Basic Info</h2>
+      <div class="profile-sections">
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'user'"></app-icon>
+            Basic Info</h2>
           <hr class="mt-0">
           <dl class="row">
             <dt class="col-md-4 col-lg-3">Employee Code</dt>
@@ -65,14 +64,14 @@
 
         <section class="my-3">
           <h2 class="h5"><app-icon [name]="'map'"></app-icon>
-        Address</h2>
-        <hr class="mt-0">
-        @if (selfAccount && addressInfo.length < 2) {
-          <a [routerLink]="['/emp/add-address']"
-            class="btn btn-sm btn-outline-success">
-            <app-icon [name]="'add'"></app-icon> Add New Address</a>
-          }
-          @for (addr of addressInfo; track addr) {
+            Address</h2>
+          <hr class="mt-0">
+          @if (selfAccount && addressInfo.length < 2) { <app-button severity="success" [class]="'p-button-sm'"
+            (clickAction)="navigateTo(['/emp/add-address'])">
+            <app-icon [name]="'add'"></app-icon> Add New Address
+            </app-button>
+            }
+            @for (addr of addressInfo; track addr) {
             <div class="my-3">
               <h6 class="fw-bold" [innerHTML]="getAddressType(addr.address_type)"></h6>
               <address>
@@ -82,297 +81,303 @@
                 Landmark: {{addr?.landmark}}
               </address>
               @if (selfAccount) {
-                <div>
-                  <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
-                    ariaLabel="Edit address" (clickAction)="navigateTo(['/emp/edit-address/', addr.id])"></app-button>
-                  <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
-                    ariaLabel="Delete address" (clickAction)="deleteAddress(addr.id)"></app-button>
-                </div>
+              <div>
+                <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                  ariaLabel="Edit address" (clickAction)="navigateTo(['/emp/edit-address/', addr.id])"></app-button>
+                <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                  ariaLabel="Delete address" (clickAction)="deleteAddress(addr.id)"></app-button>
+              </div>
               }
             </div>
-          }
-          @if (selfAccount && addressInfo.length === 0) {
+            }
+            @if (selfAccount && addressInfo.length === 0) {
             <div class="my-3 text-muted">
               No records found.
             </div>
-          }
+            }
 
         </section>
 
         <section class="my-3">
           <h2 class="h5"><app-icon [name]="'qualification'"></app-icon>
-        Highest Qualification</h2>
-        <hr class="mt-0">
-        @if (selfAccount && educationInfo.length < 1) {
-          <a [routerLink]="['/emp/add-education']"
+            Highest Qualification</h2>
+          <hr class="mt-0">
+          @if (selfAccount && educationInfo.length < 1) { <a [routerLink]="['/emp/add-education']"
             class="btn btn-sm btn-outline-success">
             <app-icon [name]="'add'"></app-icon>
             Add Qualification
-          </a>
-        }
-        @for (education of educationInfo; track education) {
-          <div class="my-3">
-            <h6 class="fw-bold">{{education?.degree_name}};
-              {{education?.academic_to_year}}
-            </h6>
-            <div [innerHTML]="education.specialization_name"></div>
-            <div [innerHTML]="education.institute_name"></div>
-            <div>{{education.academic_marks_percentage}}%</div>
-            @if (selfAccount) {
+            </a>
+            }
+            @for (education of educationInfo; track education) {
+            <div class="my-3">
+              <h6 class="fw-bold">{{education?.degree_name}};
+                {{education?.academic_to_year}}
+              </h6>
+              <div [innerHTML]="education.specialization_name"></div>
+              <div [innerHTML]="education.institute_name"></div>
+              <div>{{education.academic_marks_percentage}}%</div>
+              @if (selfAccount) {
               <div>
                 <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
-                  ariaLabel="Edit qualification" (clickAction)="navigateTo(['/emp/edit-education/', education.id])"></app-button>
+                  ariaLabel="Edit qualification"
+                  (clickAction)="navigateTo(['/emp/edit-education/', education.id])"></app-button>
                 <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
                   ariaLabel="Delete qualification" (clickAction)="deleteEducation(education.id)"></app-button>
               </div>
+              }
+            </div>
             }
+            @if (selfAccount && educationInfo.length === 0) {
+            <div class="my-3 text-muted">
+              No records found.
+            </div>
+            }
+
+        </section>
+
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'job'"></app-icon>
+            Work Experience
+          </h2>
+          <hr class="mt-0">
+          @if (selfAccount && workExp.length < 2) { <app-button severity="success" [class]="'p-button-sm'"
+            (clickAction)="navigateTo(['/emp/add-work-experience'])">
+            <app-icon [name]="'add'"></app-icon> Add Work Experience
+            </app-button>
+            }
+            <div class="my-3">
+              <h6 class="fw-bold">{{userInfo?.designation_name}}</h6>
+              <div [innerHTML]="orgName"></div>
+              <div class="text-muted">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}} -
+                {{userInfo?.user_dor ?
+                (userInfo.user_dor| date: 'dd/MM/yyyy') : 'Present'}}
+              </div>
+            </div>
+            @for (exp of workExp; track exp) {
+            <div class="my-3">
+              <h5>{{exp?.designation_name}}</h5>
+              <div>
+                <span [innerHTML]="exp.company_name"></span>
+                @if (exp.job_location_name) {
+                <span>, </span>
+                }
+                <span [innerHTML]="exp.job_location_name"></span>
+              </div>
+              <div class="text-muted">{{$safeNavigationMigration(exp?.from_date) | date: 'dd/MM/yyyy'}} -
+                {{$safeNavigationMigration(exp?.to_date) | date:
+                'dd/MM/yyyy'}}
+              </div>
+              @if (selfAccount) {
+              <div>
+                <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                  ariaLabel="Edit work experience"
+                  (clickAction)="navigateTo(['/emp/edit-work-experience/', exp.id])"></app-button>
+                <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                  ariaLabel="Delete work experience" (clickAction)="deleteWorkExp(exp.id)"></app-button>
+              </div>
+              }
+            </div>
+            }
+
+        </section>
+
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
+            Payroll Info</h2>
+          <hr class="mt-0">
+          @if (selfAccount && payrollInfo.length < 1) { <app-button severity="success" [class]="'p-button-sm'"
+            (clickAction)="navigateTo(['/emp/add-payroll-info'])">
+            <app-icon [name]="'add'"></app-icon> Add Payroll Info
+            </app-button>
+            }
+            <div class="my-3">
+              <dl class="row">
+                <dt class="col-md-4 col-lg-3">PAN No</dt>
+                <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_pan_no : '-'}}</dd>
+                <dt class="col-md-4 col-lg-3">UAN No</dt>
+                <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_uan_no : '-'}}</dd>
+              </dl>
+            </div>
+            @for (payroll of payrollInfo; track payroll) {
+            <div class="my-3">
+              <h5>{{payroll?.bank_name}}</h5>
+              <div [innerHTML]="payroll.bank_account_no"></div>
+              <div class="text-muted" [innerHTML]="payroll.ifsc_code"></div>
+              @if (selfAccount) {
+              <div>
+                <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                  ariaLabel="Edit payroll information"
+                  (clickAction)="navigateTo(['/emp/edit-payroll-info/', payroll.id])"></app-button>
+                <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                  ariaLabel="Delete payroll information" (clickAction)="deletePayrollInfo(payroll.id)"></app-button>
+              </div>
+              }
+            </div>
+            }
+            @if (selfAccount && payrollInfo.length === 0) {
+            <div class="my-3 text-muted">
+              No records found.
+            </div>
+            }
+        </section>
+
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
+            Emergency Contacts
+          </h2>
+          <hr class="mt-0">
+          @if (selfAccount && emergencyContact.length < 2) {
+            <app-button severity="success" [class]="'p-button-sm'"
+              (clickAction)="navigateTo(['/emp/add-emergency-contact'])">
+              <app-icon [name]="'add'"></app-icon> Add Emergency Contact
+            </app-button>
+            }
+            @for (contact of emergencyContact; track contact) {
+            <div class="my-3">
+              <h6 class="fw-bold">{{contact?.contact_person_name}}</h6>
+              <div class="text-muted" [innerHTML]="contact.relationship"></div>
+              <div>{{contact?.contact_person_address}}</div>
+              <div>Phone: {{contact?.contact_person_phone1}}</div>
+              @if (selfAccount) {
+              <div>
+                <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
+                  ariaLabel="Edit emergency contact"
+                  (clickAction)="navigateTo(['/emp/edit-emergency-contact/', contact.id])"></app-button>
+                <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
+                  ariaLabel="Delete emergency contact" (clickAction)="deleteContact(contact.id)"></app-button>
+              </div>
+              }
+            </div>
+            }
+            @if (selfAccount && emergencyContact.length === 0) {
+            <div class="my-3 text-muted">
+              No records found.
+            </div>
+            }
+        </section>
+
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'users'"></app-icon>
+            Workflow Approvers</h2>
+          <hr class="mt-0">
+          @if (selfAccount) {
+          <div>
+            <app-button severity="success" variant="outlined" [class]="'p-button-sm text-wrap'"
+              (clickAction)="navigateTo(['/emp/change-approvers/'])"><app-icon [name]="'add'"></app-icon> Add or Change
+              Approvers</app-button>
           </div>
-        }
-        @if (selfAccount && educationInfo.length === 0) {
+          }
+          <dl class="row mt-4">
+            <dt class="col-md-4 col-lg-3">L1 Workflow Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.user_supervisor_id ? ($safeNavigationMigration(approvers?.supervisor_name) + ' ('+$safeNavigationMigration(approvers?.supervisor_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">L2 Workflow Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.director_name ? ($safeNavigationMigration(approvers?.director_name) + ' ('+$safeNavigationMigration(approvers?.director_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">HR Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.hr_name ? ($safeNavigationMigration(approvers?.hr_name) + ' ('+$safeNavigationMigration(approvers?.hr_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">Finance Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.finance_name ? ($safeNavigationMigration(approvers?.finance_name) + ' ('+$safeNavigationMigration(approvers?.finance_email)+')'):  '-'">
+              </div>
+            </dd>
+          </dl>
+        </section>
+
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'info'"></app-icon>
+            Leave Balance</h2>
+          <hr class="mt-0">
+          @if (leaveBalance?.id) {
+          <dl class="row">
+            <dt class="col-md-3">Casual Leave (CL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.cl ? $safeNavigationMigration(leaveBalance?.cl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Sick Leave (SL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.sl ? $safeNavigationMigration(leaveBalance?.sl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Privileged Leave (PL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.pl ? $safeNavigationMigration(leaveBalance?.pl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Optional Leave (OL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.ol ? $safeNavigationMigration(leaveBalance?.ol) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Comp. Off (CO)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.co ? $safeNavigationMigration(leaveBalance?.co) : '-'"></span>
+            </dd>
+          </dl>
+          }
+          @if (selfAccount && !leaveBalance?.id) {
           <div class="my-3 text-muted">
             No records found.
           </div>
-        }
-
-      </section>
-
-      <section class="my-3">
-        <h2 class="h5"><app-icon [name]="'job'"></app-icon>
-        Work Experience
-      </h2>
-      <hr class="mt-0">
-      @if (selfAccount && workExp.length < 2) {
-        <a [routerLink]="['/emp/add-work-experience']"
-          class="btn btn-sm btn-outline-success">
-          <app-icon [name]="'add'"></app-icon>
-          Add Work Experience
-        </a>
-      }
-      <div class="my-3">
-        <h6 class="fw-bold">{{userInfo?.designation_name}}</h6>
-        <div [innerHTML]="orgName"></div>
-        <div class="text-muted">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}} - {{userInfo?.user_dor ?
-          (userInfo.user_dor| date: 'dd/MM/yyyy') : 'Present'}}
-        </div>
-      </div>
-      @for (exp of workExp; track exp) {
-        <div class="my-3">
-          <h5>{{exp?.designation_name}}</h5>
-          <div>
-            <span [innerHTML]="exp.company_name"></span>
-            @if (exp.job_location_name) {
-              <span>, </span>
-            }
-            <span [innerHTML]="exp.job_location_name"></span>
-          </div>
-          <div class="text-muted">{{$safeNavigationMigration(exp?.from_date) | date: 'dd/MM/yyyy'}} - {{$safeNavigationMigration(exp?.to_date) | date:
-            'dd/MM/yyyy'}}
-          </div>
-          @if (selfAccount) {
-            <div>
-              <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
-                ariaLabel="Edit work experience" (clickAction)="navigateTo(['/emp/edit-work-experience/', exp.id])"></app-button>
-              <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
-                ariaLabel="Delete work experience" (clickAction)="deleteWorkExp(exp.id)"></app-button>
-            </div>
           }
-        </div>
-      }
+        </section>
 
-    </section>
+        <section class="my-3">
+          <h2 class="h5"><app-icon [name]="'info'"></app-icon>
+            Account Information
+          </h2>
+          <hr class="mt-0">
+          <dl class="row">
+            <dt class="col-md-4 col-lg-3">Account Status</dt>
+            <dd class="col-md-8 col-lg-9">
+              @if (userInfo?.user_status === 'Y' ) {
+              <span class="badge rounded-pill bg-success">Active</span>
+              }
+              @if (userInfo?.user_status === 'N' ) {
+              <span class="badge rounded-pill bg-warning text-dark">Inactive</span>
+              }
+              @if (userInfo?.user_status === 'A' ) {
+              <span class="badge rounded-pill bg-danger">Archived</span>
+              }
+            </dd>
+            <dt class="col-md-4 col-lg-3">Status Updated On</dt>
+            <dd class="col-md-8 col-lg-9">
+              {{$safeNavigationMigration(userInfo?.user_status_updated_on) | date:
+              'dd/MM/yyyy h:mm:ss a'}}
+              @if ($safeNavigationMigration(userInfo?.user_status_updated_on) === null) {
+              <span>-</span>
+              }
+            </dd>
 
-    <section class="my-3">
-      <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
-    Payroll Info</h2>
-    <hr class="mt-0">
-    @if (selfAccount && payrollInfo.length < 1) {
-      <a [routerLink]="['/emp/add-payroll-info']"
-        class="btn btn-sm btn-outline-success">
-        <app-icon [name]="'add'"></app-icon>
-      Add Payroll Info</a>
-    }
-    <div class="my-3">
-      <dl class="row">
-        <dt class="col-md-4 col-lg-3">PAN No</dt>
-        <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_pan_no : '-'}}</dd>
-        <dt class="col-md-4 col-lg-3">UAN No</dt>
-        <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_uan_no : '-'}}</dd>
-      </dl>
+            <dt class="col-md-4 col-lg-3">Permitted Role/Access</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.role_name}}</dd>
+
+            <dt class="col-md-4 col-lg-3">User Since</dt>
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_created_on) | date: 'dd/MM/yyyy
+              h:mm:ss a'}}</dd>
+
+            @if (userInfo?.user_status === 'A' ) {
+            <dt class="col-md-4 col-lg-3">Date of Release</dt>
+            }
+            @if (userInfo?.user_status === 'A' ) {
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dor) |
+              date:'dd-MM-y'}}</dd>
+            }
+
+            <dt class="col-md-4 col-lg-3">Last Login</dt>
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy
+              h:mm:ss a'}}</dd>
+          </dl>
+        </section>
+      </div>
     </div>
-    @for (payroll of payrollInfo; track payroll) {
-      <div class="my-3">
-        <h5>{{payroll?.bank_name}}</h5>
-        <div [innerHTML]="payroll.bank_account_no"></div>
-        <div class="text-muted" [innerHTML]="payroll.ifsc_code"></div>
-        @if (selfAccount) {
-          <div>
-            <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
-              ariaLabel="Edit payroll information" (clickAction)="navigateTo(['/emp/edit-payroll-info/', payroll.id])"></app-button>
-            <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
-              ariaLabel="Delete payroll information" (clickAction)="deletePayrollInfo(payroll.id)"></app-button>
-          </div>
-        }
-      </div>
-    }
-    @if (selfAccount && payrollInfo.length === 0) {
-      <div class="my-3 text-muted">
-        No records found.
-      </div>
-    }
-  </section>
-
-  <section class="my-3">
-    <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
-    Emergency Contacts
-  </h2>
-  <hr class="mt-0">
-  @if (selfAccount && emergencyContact.length < 2) {
-    <a [routerLink]="['/emp/add-emergency-contact']"
-      class="btn btn-sm btn-outline-success">
-      <app-icon [name]="'add'"></app-icon> Add New Contact</a>
-    }
-    @for (contact of emergencyContact; track contact) {
-      <div class="my-3">
-        <h6 class="fw-bold">{{contact?.contact_person_name}}</h6>
-        <div class="text-muted" [innerHTML]="contact.relationship"></div>
-        <div>{{contact?.contact_person_address}}</div>
-        <div>Phone: {{contact?.contact_person_phone1}}</div>
-        @if (selfAccount) {
-          <div>
-            <app-button icon="pi pi-pencil" severity="secondary" variant="text" [rounded]="true"
-              ariaLabel="Edit emergency contact" (clickAction)="navigateTo(['/emp/edit-emergency-contact/', contact.id])"></app-button>
-            <app-button icon="pi pi-trash" severity="danger" variant="text" [rounded]="true"
-              ariaLabel="Delete emergency contact" (clickAction)="deleteContact(contact.id)"></app-button>
-          </div>
-        }
-      </div>
-    }
-    @if (selfAccount && emergencyContact.length === 0) {
-      <div class="my-3 text-muted">
-        No records found.
-      </div>
-    }
-  </section>
-
-  <section class="my-3">
-    <h2 class="h5"><app-icon [name]="'users'"></app-icon>
-  Workflow Approvers</h2>
-  <hr class="mt-0">
-  @if (selfAccount) {
-    <div>
-      <app-button severity="success" variant="outlined" [class]="'p-button-sm text-wrap'"
-        (clickAction)="navigateTo(['/emp/change-approvers/'])"><app-icon [name]="'add'"></app-icon> Add or Change Approvers</app-button>
-      </div>
-    }
-    <dl class="row mt-4">
-      <dt class="col-md-4 col-lg-3">L1 Workflow Approver</dt>
-      <dd class="col-md-8 col-lg-9">
-        <div
-          [innerHTML]="approvers?.user_supervisor_id ? ($safeNavigationMigration(approvers?.supervisor_name) + ' ('+$safeNavigationMigration(approvers?.supervisor_email)+')'):  '-'">
-        </div>
-      </dd>
-      <dt class="col-md-4 col-lg-3">L2 Workflow Approver</dt>
-      <dd class="col-md-8 col-lg-9">
-        <div
-          [innerHTML]="approvers?.director_name ? ($safeNavigationMigration(approvers?.director_name) + ' ('+$safeNavigationMigration(approvers?.director_email)+')'):  '-'">
-        </div>
-      </dd>
-      <dt class="col-md-4 col-lg-3">HR Approver</dt>
-      <dd class="col-md-8 col-lg-9">
-        <div [innerHTML]="approvers?.hr_name ? ($safeNavigationMigration(approvers?.hr_name) + ' ('+$safeNavigationMigration(approvers?.hr_email)+')'):  '-'">
-        </div>
-      </dd>
-      <dt class="col-md-4 col-lg-3">Finance Approver</dt>
-      <dd class="col-md-8 col-lg-9">
-        <div
-          [innerHTML]="approvers?.finance_name ? ($safeNavigationMigration(approvers?.finance_name) + ' ('+$safeNavigationMigration(approvers?.finance_email)+')'):  '-'">
-        </div>
-      </dd>
-    </dl>
-  </section>
-
-  <section class="my-3">
-    <h2 class="h5"><app-icon [name]="'info'"></app-icon>
-  Leave Balance</h2>
-  <hr class="mt-0">
-  @if (leaveBalance?.id) {
-    <dl class="row">
-      <dt class="col-md-3">Casual Leave (CL)</dt>
-      <dd class="col-md-3">
-        <span [innerHTML]="leaveBalance?.cl ? $safeNavigationMigration(leaveBalance?.cl) : '-'"></span>
-      </dd>
-      <dt class="col-md-3">Sick Leave (SL)</dt>
-      <dd class="col-md-3">
-        <span [innerHTML]="leaveBalance?.sl ? $safeNavigationMigration(leaveBalance?.sl) : '-'"></span>
-      </dd>
-      <dt class="col-md-3">Privileged Leave (PL)</dt>
-      <dd class="col-md-3">
-        <span [innerHTML]="leaveBalance?.pl ? $safeNavigationMigration(leaveBalance?.pl) : '-'"></span>
-      </dd>
-      <dt class="col-md-3">Optional Leave (OL)</dt>
-      <dd class="col-md-3">
-        <span [innerHTML]="leaveBalance?.ol ? $safeNavigationMigration(leaveBalance?.ol) : '-'"></span>
-      </dd>
-      <dt class="col-md-3">Comp. Off (CO)</dt>
-      <dd class="col-md-3">
-        <span [innerHTML]="leaveBalance?.co ? $safeNavigationMigration(leaveBalance?.co) : '-'"></span>
-      </dd>
-    </dl>
-  }
-  @if (selfAccount && !leaveBalance?.id) {
-    <div class="my-3 text-muted">
-      No records found.
-    </div>
-  }
-</section>
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
-  Account Information
-</h2>
-<hr class="mt-0">
-<dl class="row">
-  <dt class="col-md-4 col-lg-3">Account Status</dt>
-  <dd class="col-md-8 col-lg-9">
-    @if (userInfo?.user_status === 'Y' ) {
-      <span class="badge rounded-pill bg-success">Active</span>
-    }
-    @if (userInfo?.user_status === 'N' ) {
-      <span
-      class="badge rounded-pill bg-warning text-dark">Inactive</span>
-    }
-    @if (userInfo?.user_status === 'A' ) {
-      <span class="badge rounded-pill bg-danger">Archived</span>
-    }
-  </dd>
-  <dt class="col-md-4 col-lg-3">Status Updated On</dt>
-  <dd class="col-md-8 col-lg-9">
-    {{$safeNavigationMigration(userInfo?.user_status_updated_on) | date:
-    'dd/MM/yyyy h:mm:ss a'}}
-    @if ($safeNavigationMigration(userInfo?.user_status_updated_on) === null) {
-      <span>-</span>
-    }
-  </dd>
-
-  <dt class="col-md-4 col-lg-3">Permitted Role/Access</dt>
-  <dd class="col-md-8 col-lg-9">{{userInfo?.role_name}}</dd>
-
-  <dt class="col-md-4 col-lg-3">User Since</dt>
-  <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_created_on) | date: 'dd/MM/yyyy h:mm:ss a'}}</dd>
-
-  @if (userInfo?.user_status === 'A' ) {
-    <dt class="col-md-4 col-lg-3">Date of Release</dt>
-  }
-  @if (userInfo?.user_status === 'A' ) {
-    <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dor) |
-    date:'dd-MM-y'}}</dd>
-  }
-
-  <dt class="col-md-4 col-lg-3">Last Login</dt>
-  <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy h:mm:ss a'}}</dd>
-</dl>
-</section>
-</div>
-</div>
-</app-card>
+  </app-card>
 </div>
