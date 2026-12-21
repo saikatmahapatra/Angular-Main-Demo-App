@@ -1,6 +1,6 @@
 <h1 class="page-title">Manage Employees</h1>
 <div class="mb-4">
-  <app-toolbar [styleClass]="'mb-3'">
+  <app-toolbar>
     <ng-template #start>
       <app-button severity="success" (clickAction)="navigateToAddUser()" class="me-2">Add New</app-button>
       <!-- <app-button [icon]="'pi pi-plus'" [variant]="'outlined'" [severity]="'success'"></app-button> -->
@@ -16,8 +16,7 @@
   </app-toolbar>
 
 </div>
-<div class="mb">
-
+<div class="mb-4">
   <app-card>
     <div card-header>List of Employees</div>    
     <div card-body>
