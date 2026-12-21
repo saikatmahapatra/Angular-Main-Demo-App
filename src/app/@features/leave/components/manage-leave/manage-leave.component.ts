@@ -1,11 +1,13 @@
+import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, LOCALE_ID } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, NavigationExtras, Router } from '@angular/router';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
+import { TableAction, TableColumn } from '@ui-kit/index';
 import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
@@ -17,6 +19,7 @@ import { MyAppConfig } from 'src/app/app.config';
   standalone: false
 })
 export class ManageLeaveComponent implements OnInit {
+  private readonly datePipe = new DatePipe(inject(LOCALE_ID));
   title = 'Manage Leave Applications';
   helpInfoMessage = '';
   isManagePage = true;
@@ -26,6 +29,27 @@ export class ManageLeaveComponent implements OnInit {
   loading = false;
   submitted = false;
   showTableDataLoading = false;
+  readonly tableCols: TableColumn[] = [
+    { field: 'leave_created_on', header: 'Date', sortable: true,
+      displayFormatter: value => this.formatDate(value) },
+    { field: 'leave_req_id', header: 'App. No', sortable: true },
+    { field: 'user_id', header: 'Applicant', sortable: true,
+      displayFormatter: (_value, row) => String(row['user_full_name'] ?? '') },
+    { field: 'leave_from_date', header: 'Leave Date', sortable: true,
+      displayFormatter: (value, row) => `${this.formatDate(value)} - ${this.formatDate(row['leave_to_date'])}` },
+    { field: 'leave_type', header: 'Type', sortable: false,
+      displayFormatter: (value, row) => `${value ?? ''}-${row['leave_term'] ?? ''}` },
+    { field: 'supervisor_approver_name', header: 'Workflow Approval Status', sortable: false,
+      displayFormatter: (_value, row) => this.formatWorkflow(row) },
+    { field: 'leave_status', header: 'Status', sortable: false,
+      displayFormatter: value => typeof value === 'string' ? this.getStatusText(value)?.text ?? '' : '' }
+  ];
+  readonly tableActions: TableAction[] = [{
+    icon: 'pi pi-info-circle',
+    tooltip: 'View details',
+    onClick: row => this.viewDetails(row)
+  }];
+
   // Pagination Config
   itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
   currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
@@ -137,6 +161,28 @@ export class ManageLeaveComponent implements OnInit {
   getStatusText(statusChar: string) {
     let obj = this.leaveStatus.find(o => o.value === statusChar);
     return obj;
+  }
+
+  private formatDate(value: unknown): string {
+    if (value === null || value === undefined || value === '') return '';
+    if (typeof value !== 'string' && typeof value !== 'number' && !(value instanceof Date)) {
+      throw new TypeError('Invalid leave date');
+    }
+    return this.datePipe.transform(value, 'dd/MM/yyyy') ?? '';
+  }
+
+  private formatWorkflow(row: Record<string, unknown>): string {
+    const statuses = new Map([
+      ['P', 'Pending'], ['A', 'Approved'], ['R', 'Rejected'], ['C', 'Cancelled'], ['V', 'Verified']
+    ]);
+    const formatApprover = (name: unknown, status: unknown, allowVerified: boolean): string => {
+      const label = typeof status === 'string' && (allowVerified || status !== 'V') ? statuses.get(status) : undefined;
+      return [name == null ? '' : String(name), label].filter(Boolean).join(' - ');
+    };
+    const supervisor = formatApprover(row['supervisor_approver_name'], row['supervisor_approver_status'], true);
+    if (row['supervisor_approver_id'] === row['director_approver_id']) return supervisor;
+    const director = formatApprover(row['director_approver_name'], row['director_approver_status'], false);
+    return `${supervisor} -> ${director}`;
   }
 
   viewDetails(leave: any) {
