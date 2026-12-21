@@ -126,7 +126,7 @@ export class UiKitDemoComponent {
     }
   ];
 
-  readonly employeeData = [
+  readonly dataRows = [
     {
       id: 1,
       name: 'Luca Romano',
@@ -216,24 +216,24 @@ export class UiKitDemoComponent {
     { field: 'allocation', header: 'Allocation' }
   ];
 
-  readonly employeeActions: TableAction[] = [
+  readonly tableActions: TableAction[] = [
     {
       icon: 'pi pi-eye',
       severity: 'info',
       tooltip: 'View',
-      onClick: (row) => console.log('View', row)
+      onClick: (row) => this.tableAction(row, 'view')
     },
     {
       icon: 'pi pi-pencil',
       severity: 'success',
       tooltip: 'Edit',
-      onClick: (row) => console.log('Edit', row)
+      onClick: (row) => this.tableAction(row, 'edit')
     },
     {
       icon: 'pi pi-trash',
       severity: 'danger',
       tooltip: 'Delete',
-      onClick: (row) => console.log('Delete', row)
+      onClick: (row) => this.tableAction(row, 'delete')
     }
   ];
   // Data table ends here
@@ -303,5 +303,9 @@ export class UiKitDemoComponent {
         this.alertMessageService.setAlert({ severity: 'error', summary: 'Error', detail: 'An error occurred' });
         break;
     }
+  }
+  
+  tableAction(row: any, action: string) {
+    console.log(action, row);
   }
 }
