@@ -4,7 +4,6 @@
     <app-toolbar>
       <ng-template #start>
         <app-button severity="success" (clickAction)="navigateToAddUser()" class="me-2">Add New</app-button>
-        <!-- <app-button [icon]="'pi pi-plus'" [variant]="'outlined'" [severity]="'success'"></app-button> -->
       </ng-template>
 
       <ng-template #end>
@@ -21,7 +20,7 @@
 <div class="row mb-4">
   <div class="col-md-12">
     <app-card>
-      <div card-header>List of Employees</div>
+      <!-- <div card-header>List of Employees</div> -->
       <div card-body>
         <app-table [dataRows]="userList" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
           [sortMode]="'single'" [actions]="tableActions">

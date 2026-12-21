@@ -1,18 +1,29 @@
 <h1 class="page-title">Manage Contents</h1>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <app-toolbar>
+      <ng-template #start>
+        <a [routerLink]="['/cms/add']" class="btn btn-success me-2">
+          <app-icon [name]="'add'"></app-icon>
+          Add New Content
+        </a>
+      </ng-template>
+
+      <ng-template #end>
+        <app-select [name]="'postType'" [inputId]="'postType'" [options]="contentCategoryList" [(ngModel)]="postType"
+          [placeholder]="'Filter by a Type'" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="true"
+          (ngModelChange)="postTypeChange()"></app-select>
+      </ng-template>
+    </app-toolbar>
+  </div>
+</div>
+
 <div class="row">
   <div class="col-md-12">
     <app-card>
-      <div card-header>List of Contents</div>
+      <!-- <div card-header>List of Contents</div> -->
       <div card-body>
-        <div class="d-flex gap-3 flex-wrap justify-content-between">
-          <a [routerLink]="['/cms/add']" class="btn btn-success me-2">
-            <app-icon [name]="'add'"></app-icon>
-            Add New Content
-          </a>
-          <app-select [name]="'postType'" [inputId]="'postType'" [options]="contentCategoryList" [(ngModel)]="postType"
-            [placeholder]="'Filter by a Type'" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="true"
-            (ngModelChange)="postTypeChange()"></app-select>
-        </div>
         <app-table [dataRows]="dataRow" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
           [sortMode]="'single'" [actions]="tableActions">
           <ng-template #expandedRow let-rowData>
