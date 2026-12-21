@@ -1,10 +1,12 @@
+import { DatePipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, LOCALE_ID } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { ExcelService } from '@core/services/excel.service';
+import { TableAction, TableColumn } from '@ui-kit/index';
 import { MyAppConfig } from 'src/app/app.config';
 import * as XLSX from 'xlsx';
 @Component({
@@ -16,11 +18,47 @@ import * as XLSX from 'xlsx';
 })
 export class LeaveBalanceCalculationComponent implements OnInit {
 
+  private readonly datePipe = new DatePipe(inject(LOCALE_ID));
   dataRow = [];
   showTableDataLoading = false;
   dataForExcel: any = [];
   leaveBalJson !: string;
   postData: any = [];
+  readonly tableCols: TableColumn[] = [
+    { field: 'user_full_name', header: 'Active Employee Name', sortable: false },
+    ...['cl', 'sl', 'pl', 'ol', 'co'].map(field => ({
+      field,
+      header: field.toUpperCase(),
+      sortable: false,
+      displayFormatter: (value: unknown) => value ? String(value) : '--'
+    })),
+    {
+      field: 'leave_balance_bulk_updated_on',
+      header: 'Bulk Updated On',
+      sortable: false,
+      displayFormatter: value => this.formatUpdatedOn(value)
+    }
+  ];
+  readonly tableActions: TableAction[] = [{
+    icon: 'pi pi-cog',
+    severity: 'secondary',
+    tooltip: 'Edit employee',
+    onClick: (row: unknown) => {
+      if (typeof row === 'object' && row !== null && 'user_id' in row) {
+        const id = row.user_id;
+        if ((typeof id === 'string' && id.trim().length > 0) ||
+            (typeof id === 'number' && Number.isFinite(id))) {
+          this.editUserProfile(id);
+          return;
+        }
+      }
+      this.alertMessageService.setAlert({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Cannot open this employee because the employee ID is missing.'
+      });
+    }
+  }];
 
   // Pagination Config
   currentPageIndex: number = 0;
@@ -65,7 +103,15 @@ export class LeaveBalanceCalculationComponent implements OnInit {
     })
   }
 
-  editUserProfile(id: number) {
+  private formatUpdatedOn(value: unknown): string {
+    if (value === null || value === undefined) return '';
+    if (typeof value !== 'string' && typeof value !== 'number' && !(value instanceof Date)) {
+      throw new TypeError('Invalid leave balance update date');
+    }
+    return this.datePipe.transform(value, 'dd/MM/yyyy h:mm:ss a') ?? '';
+  }
+
+  editUserProfile(id: string | number) {
     this.router.navigate(['/emp/edit', id]);
   }
 
