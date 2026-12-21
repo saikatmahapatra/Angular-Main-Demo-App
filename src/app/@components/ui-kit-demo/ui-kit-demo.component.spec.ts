@@ -72,23 +72,23 @@ describe('UiKitDemoComponent', () => {
   });
 
   it('should define employee columns in expected order', () => {
-    expect(component.employeeColumns.map((column) => column.field)).toEqual([
+    expect(component.tableCols.map((column) => column.field)).toEqual([
       'name',
       'department',
       'location',
       'dob',
       'salary'
     ]);
-    expect(component.employeeColumns.find((column) => column.field === 'salary')?.displayFormatter).toEqual(jasmine.any(Function));
+    expect(component.tableCols.find((column) => column.field === 'salary')?.displayFormatter).toEqual(jasmine.any(Function));
   });
 
   it('should define employee data with unique ids and positive salaries', () => {
-    const ids = component.employeeData.map((row: { id: number }) => row.id);
+    const ids = component.dataRows.map((row: { id: number }) => row.id);
     const uniqueIds = new Set(ids);
 
-    expect(uniqueIds.size).toBe(component.employeeData.length);
-    expect(component.employeeData.every((row: { salary: number }) => row.salary > 0)).toBeTrue();
-    expect(component.employeeData[0]).toEqual({
+    expect(uniqueIds.size).toBe(component.dataRows.length);
+    expect(component.dataRows.every((row: { salary: number }) => row.salary > 0)).toBeTrue();
+    expect(component.dataRows[0]).toEqual({
       id: 1,
       name: 'Luca Romano',
       department: 'Engineering',
