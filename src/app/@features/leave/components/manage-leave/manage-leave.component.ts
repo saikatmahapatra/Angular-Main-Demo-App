@@ -157,4 +157,8 @@ export class ManageLeaveComponent implements OnInit {
     this.searchForm.controls['leaveStatus'].setValue('');
   }
 
+  navigateTo(path: string) {
+    this.router.navigate([path]);
+  }
+
 }

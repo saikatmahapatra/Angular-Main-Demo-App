@@ -12,13 +12,12 @@
         </div>
         }
 
-        <!-- <span class="me-4" *ngIf="isHistoryPage">Showing your Leave History</span> -->
         @if (isHistoryPage) {
-        <a [routerLink]="['/leave/apply']" class="btn btn-success mb-3"><app-icon [name]="'send'"
-            [styleClass]=""></app-icon> Apply Leave</a>
+        <app-button severity="success" (clickAction)="navigateTo('/leave/apply')" class="me-2">
+          <app-icon [name]="'send'" [styleClass]=""></app-icon>Add Leave</app-button>
         }
         @if (!isHistoryPage) {
-        <form [formGroup]="searchForm" class="form app-form my-2" (ngSubmit)="onSubmit()">
+        <form [formGroup]="searchForm" class="form app-form my-3" (ngSubmit)="onSubmit()">
           <input type="hidden" value="search" formControlName="action">
           <input type="hidden" value="manage" formControlName="pageName">
           <div class="row">
@@ -205,10 +204,9 @@
           </ng-template>
         </p-table>
 
-        <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
-          (handlePageChange)="paginate($event)"></app-pagination>
-
-      </div> <!--/.card-body-->
-    </app-card> <!--/.card-->
+        <div card-footer><app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
+            (handlePageChange)="paginate($event)"></app-pagination></div>
+      </div>
+    </app-card>
   </div>
 </div>
