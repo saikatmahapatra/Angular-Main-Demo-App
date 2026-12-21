@@ -186,17 +186,18 @@ export class MasterDataComponent {
     }
   }
 
-  editItem(data: any) {
-    if (data.id) {
+  editItem(row: any) {
+    if (row.id) {
       this.mode = 'update';
-      this.formTitle = "Edit Holiday";
+      this.formTitle = "Edit Master Data";
       this.buttonText = "Update";
       this.myForm.patchValue({
-        id: data?.id,
+        id: row?.id,
         action: 'edit',
-        date: new Date(data?.holiday_date),
-        occasion: data?.holiday_description,
-        type: data?.holiday_type
+        masterType: row?.master_type,
+        masterValue: row?.master_value,
+        masterCode: row?.master_code,
+        masterStatus: row?.master_status
       });
     }
   }
@@ -208,7 +209,7 @@ export class MasterDataComponent {
     }
     let options = {};
     options = { params: queryParams };
-    this.apiSvc.delete(MyAppConfig.apiUrl.deleteHoliday, options).subscribe({
+    this.apiSvc.delete(MyAppConfig.apiUrl.deleteMasterData, options).subscribe({
       next: (response: any) => {
         this.setAddMode();
         this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message });
@@ -232,7 +233,7 @@ export class MasterDataComponent {
       });
     }
     else if (this.myForm.valid && this.myForm.get('action')?.value === 'edit' && this.myForm.get('id')?.value) {
-      this.apiSvc.put(MyAppConfig.apiUrl.updateHoliday, this.myForm.value).subscribe({
+      this.apiSvc.put(MyAppConfig.apiUrl.updateMasterData, this.myForm.value).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message }, true);
           this.getMasterData();
@@ -260,7 +261,7 @@ export class MasterDataComponent {
     this.myForm.reset({
       id: null,
       action: 'add',
-      masterKey: '',
+      masterType: '',
       masterValue: '',
       masterCode: '',
       masterStatus: '',
