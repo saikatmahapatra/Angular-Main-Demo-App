@@ -5,7 +5,7 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { MyAppConfig } from 'src/app/app.config';
-
+import { TableColumn, TableAction } from '@ui-kit/table/table.component';
 @Component({
     selector: 'app-manage-cms',
     templateUrl: './manage-cms.component.html',
@@ -38,6 +38,66 @@ export class ManageCmsComponent implements OnInit {
     //{id: 'mandatory_holiday', name: 'Mandatory Holiday'},
     //{id: 'optional_holiday', name: 'Optional Holiday'},
   ];
+
+  // Data table
+  readonly tableColumns: TableColumn[] = [
+    {
+      field: 'content_title',
+      header: 'Title',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'content_type',
+      header: 'Type',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'content_created_on',
+      header: 'Created On',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'content_status',
+      header: 'Status',
+      sortable: true,
+      filterable: true,
+    }
+  ];
+
+  readonly tableActions: TableAction[] = [
+    {
+      icon: 'pi pi-eye',
+      severity: 'info',
+      tooltip: 'View',
+      onClick: (row) => this.tableAction(row, 'view')
+    },
+    {
+      icon: 'pi pi-pencil',
+      severity: 'success',
+      tooltip: 'Edit',
+      onClick: (row) => this.tableAction(row, 'edit')
+    },
+    {
+      icon: 'pi pi-trash',
+      severity: 'danger',
+      tooltip: 'Delete',
+      onClick: (row) => this.tableAction(row, 'delete')
+    }
+  ];
+
+  tableAction(row: any, action?: string) {
+    const rowId = row?.id;
+    if(action === 'view') {
+      console.log('View details for ID:', rowId);
+    } else if(action === 'edit') {
+      console.log('Edit details for ID:', rowId);
+    } else {
+      console.log('Delete details for ID:', rowId);
+    }
+  }
 
   constructor(
     private commonSvc: CommonService,

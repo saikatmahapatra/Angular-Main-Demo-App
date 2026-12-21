@@ -46,37 +46,35 @@ export class ManageAssetsComponent {
     }
   ];
 
-  readonly userTableActions: TableAction[] = [
+  readonly tableActions: TableAction[] = [
     {
       icon: 'pi pi-eye',
       severity: 'info',
       tooltip: 'View',
-      onClick: (row) => this.withAssetId(row)
+      onClick: (row) => this.tableAction(row, 'view')
     },
     {
       icon: 'pi pi-pencil',
       severity: 'success',
       tooltip: 'Edit',
-      onClick: (row) => this.withAssetId(row)
+      onClick: (row) => this.tableAction(row, 'edit')
     },
     {
       icon: 'pi pi-trash',
       severity: 'danger',
       tooltip: 'Delete',
-      onClick: (row) => this.withAssetId(row)
+      onClick: (row) => this.tableAction(row, 'delete')
     }
   ];
 
-  withAssetId(row: any) {
-    const assetId = row?.id;
-    console.log('Asset ID:', assetId);
-  }
-
-  editAsset(assetId: any) {
-    console.log('Edit Asset ID:', assetId);
-  }
-
-  deleteAsset(assetId: any) {
-    console.log('Delete Asset ID:', assetId);
+  tableAction(row: any, action?: string) {
+    const rowId = row?.id;
+    if(action === 'view') {
+      console.log('View ID:', rowId);
+    } else if(action === 'edit') {
+      console.log('Edit ID:', rowId);
+    } else {
+      console.log('Delete ID:', rowId);
+    }
   }
 }
