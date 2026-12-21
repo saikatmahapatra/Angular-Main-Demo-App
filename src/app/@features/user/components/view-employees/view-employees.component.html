@@ -4,8 +4,8 @@
     <app-card>
       <div card-header>List of Employees</div>
       <div card-body>
-        <app-table [dataRows]="empList" [columns]="employeeColumns" [dataKey]="'id'"
-          [sortMode]="'single'" [emptyMessage]="'No records found.'">
+        <app-table [dataRows]="empList" [columns]="tableColumns" [dataKey]="'id'"
+          [sortMode]="'single'">
         </app-table>
       </div>
       <div card-footer class="d-flex gap-2 justify-content-center">

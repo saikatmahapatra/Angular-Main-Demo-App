@@ -24,7 +24,7 @@ export class ViewEmployeesComponent implements OnInit {
   totalRecords: number = 0;
   itemPerPage: number = 10;
   itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
-  readonly employeeColumns: TableColumn[] = [
+  readonly tableColumns: TableColumn[] = [
     { field: 'user_full_name', header: 'Name', sortable: true },
     {
       field: 'user_email',

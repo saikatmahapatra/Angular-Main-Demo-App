@@ -45,7 +45,7 @@ export class ManageUsersComponent implements OnInit {
   expandedRows = {};
 
   // Data table
-  readonly userTableColumns: TableColumn[] = [
+  readonly tableColumns: TableColumn[] = [
     {
       field: 'user_full_name',
       header: 'Name',
@@ -85,24 +85,30 @@ export class ManageUsersComponent implements OnInit {
     }
   ];
 
-  readonly userTableActions: TableAction[] = [
+  readonly tableActions: TableAction[] = [
     {
       icon: 'pi pi-eye',
       severity: 'info',
       tooltip: 'View',
-      onClick: (row) => this.withUserId(row, id => this.redirectToProfile(id))
+      onClick: (row) => this.tableAction(row, 'view')
     },
     {
       icon: 'pi pi-pencil',
       severity: 'success',
       tooltip: 'Edit',
-      onClick: (row) => this.withUserId(row, id => this.editUserProfile(id))
+      onClick: (row) => this.tableAction(row, 'edit')
+    },
+    {
+      icon: 'pi pi-chart-bar',
+      severity: 'success',
+      tooltip: 'Analytics',
+      onClick: (row) => this.tableAction(row, 'analytics')
     },
     {
       icon: 'pi pi-trash',
       severity: 'danger',
       tooltip: 'Delete',
-      onClick: (row) => this.withUserId(row, id => this.closeUserAccount(id))
+      onClick: (row) => this.tableAction(row, 'closeAccount')
     }
   ];
 
@@ -146,36 +152,25 @@ export class ManageUsersComponent implements OnInit {
     });
   }
 
-  // expandAll() {
-  //   this.expandedRows = this.userList.reduce((acc: { [x: string]: boolean; }, p: { id: string | number; }) => (acc[p.id] = true) && acc, {});
-  // }
-
-  // collapseAll() {
-  //   this.expandedRows = {};
-  // }
-
-  // onRowExpand(event: TableRowExpandEvent) {
-  //   this.messageService.add({ severity: 'info', summary: 'Product Expanded', detail: event.data.name, life: 3000 });
-  // }
-
-  // onRowCollapse(event: TableRowCollapseEvent) {
-  //   this.messageService.add({ severity: 'success', summary: 'Product Collapsed', detail: event.data.name, life: 3000 });
-  // }
-
-  // getUserInterval() {
-  //   this.subscription = timer(0, 10000).pipe(
-  //     switchMap(() => this.apiSvc.get(MyAppConfig.apiUrl.getUsers))
-  //   ).subscribe((val: any) => {
-  //     this.userList = val?.data?.data_rows;
-  //   });
-  // }
-
-  private withUserId(row: unknown, action: (id: string | number) => void): void {
+  private tableAction(row: unknown, action: string): void {
     if (typeof row === 'object' && row !== null && 'id' in row) {
       const id = row.id;
       if ((typeof id === 'string' && id.trim().length > 0) ||
           (typeof id === 'number' && Number.isFinite(id))) {
-        action(id);
+        switch (action) {
+          case 'view':
+            this.redirectToProfile(id);
+            break;
+          case 'edit':
+            this.editUserProfile(id);
+            break;
+          case 'analytics':
+            this.navigateToAnalytics(id);
+            break;
+          case 'closeAccount':
+            this.closeUserAccount(id);
+            break;
+        }
         return;
       }
     }
@@ -190,21 +185,21 @@ export class ManageUsersComponent implements OnInit {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex },
     };
-    this.router.navigate(['/emp/view-emp-profile', id], navigationExtras);
+    void this.router.navigate(['/emp/view-emp-profile', id], navigationExtras);
   }
 
   editUserProfile(id: string | number) {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex },
     };
-    this.router.navigate(['/emp/edit', id], navigationExtras);
+    void this.router.navigate(['/emp/edit', id], navigationExtras);
   }
 
   closeUserAccount(id: string | number) {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex, closeUserAccount: true },
     };
-    this.router.navigate(['/emp/edit', id], navigationExtras);
+    void this.router.navigate(['/emp/edit', id], navigationExtras);
   }
 
   getSearchKeyword(str: string) {
@@ -227,7 +222,7 @@ export class ManageUsersComponent implements OnInit {
     this.router.navigate(['/emp/add'], navigationExtras);
   }
 
-  navigateToAnalytics(id: number) {
+  navigateToAnalytics(id: number | string) {
     const navigationExtras: NavigationExtras = {
       state: { manageUserPageIndex: this.currentPageIndex },
     };
