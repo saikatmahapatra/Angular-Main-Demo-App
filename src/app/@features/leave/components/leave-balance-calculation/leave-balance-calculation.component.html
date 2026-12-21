@@ -42,10 +42,8 @@
                 </app-table>
             </div>
             <div card-footer>
-                <p-paginator [rows]="itemPerPage" [totalRecords]="totalRecords"
-                    [rowsPerPageOptions]="itemPerPageDropdown" [showCurrentPageReport]="true"
-                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-                    (onPageChange)="paginate($event)"></p-paginator>
+                <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
+          (handlePageChange)="paginate($event)"></app-pagination>
             </div>
         </app-card>
     </div>

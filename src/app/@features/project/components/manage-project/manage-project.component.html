@@ -1,13 +1,17 @@
 <h1 class="page-title">Manage Projects</h1>
 <div class="row">
-  <div class="col-12">
-    <app-card>
-      <div card-header>List of Projects</div>
-      <div card-body>
+  <div class="col-md-12">
+    <app-toolbar [styleClass]="'mb-3'">
+      <ng-template #start>
         <a [routerLink]="['/project/add-project']" class="btn btn-success mb-3">
           <app-icon [name]="'add'"></app-icon>
           Add New Project
         </a>
+      </ng-template>
+    </app-toolbar>
+    <app-card>
+      <div card-header><h5 class="m-0">List of Projects</h5></div>
+      <div card-body>
         <p-table #dt [value]="dataRow" dataKey="id" [rowHover]="true" styleClass="p-datatable-sm table-font-sm ">
           <ng-template pTemplate="header">
             <tr>
@@ -132,12 +136,11 @@
             </tr>
           </ng-template>
         </p-table>
-
-        <p-paginator [rows]="itemPerPage" [totalRecords]="totalRecords" [rowsPerPageOptions]="itemPerPageDropdown"
-          [showCurrentPageReport]="true"
-          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-        (onPageChange)="paginate($event)"></p-paginator>
-      </div> <!--/.card-body-->
+      </div>
+      <div class="card-footer">
+        <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
+          (handlePageChange)="paginate($event)"></app-pagination>
+      </div>
     </app-card> <!--/.card-->
 
   </div>

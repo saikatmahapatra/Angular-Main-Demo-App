@@ -60,43 +60,39 @@
         [placeHolderText]="'Search Name/Email...'"></app-search-input> -->
 
         @if (totalRecords>0) {
-          <div class="">
-            <strong>Note:</strong> You need get in touch with your local HR/Admin to set the appropriate staff
-            as your
-            approvers.
-          </div>
+        <div class="">
+          <strong>Note:</strong> You need get in touch with your local HR/Admin to set the appropriate staff
+          as your
+          approvers.
+        </div>
         }
         @if (totalRecords>0) {
-          <div class="table-responsive">
-            <table class="table">
-              <tbody>
-                @for (user of data; track user) {
-                  <tr>
-                    <td>
-                      <div class="">{{user?.user_full_name}}</div>
-                      <div class="text-muted small">{{user?.user_email}}</div>
-                      <div class="text-muted small">{{user?.designation_name}}</div>
-                    </td>
-                    <td>
-                      <select class="form-select" (change)="setApprover($event, user)"
-                        style="width: 160px;">
-                        <option value="">Set as</option>
-                        <option value="L1">L1 Workflow Approver</option>
-                        <option value="L2">L2 Workflow Approver</option>
-                        <option value="HR">HR Approver</option>
-                        <option value="FIN">Finance Approver</option>
-                      </select>
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-            @if (totalRecords>0) {
-              <p-paginator [rows]="itemPerPage" [totalRecords]="totalRecords"
-                [rowsPerPageOptions]="itemPerPageDropdown" [showCurrentPageReport]="true"
-              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" (onPageChange)="paginate($event)"></p-paginator>
-            }
-          </div>
+        <div class="table-responsive">
+          <table class="table">
+            <tbody>
+              @for (user of data; track user) {
+              <tr>
+                <td>
+                  <div class="">{{user?.user_full_name}}</div>
+                  <div class="text-muted small">{{user?.user_email}}</div>
+                  <div class="text-muted small">{{user?.designation_name}}</div>
+                </td>
+                <td>
+                  <select class="form-select" (change)="setApprover($event, user)" style="width: 160px;">
+                    <option value="">Set as</option>
+                    <option value="L1">L1 Workflow Approver</option>
+                    <option value="L2">L2 Workflow Approver</option>
+                    <option value="HR">HR Approver</option>
+                    <option value="FIN">Finance Approver</option>
+                  </select>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+          <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
+            (handlePageChange)="paginate($event)"></app-pagination>
+        </div>
         }
       </div>
     </app-card>
