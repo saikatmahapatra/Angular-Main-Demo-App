@@ -51,7 +51,7 @@
     <app-card [styleClass]="'mb-3'">
       <div card-header>List of Holidays {{selectedYear}}</div>
       <div card-body>
-        <app-table [dataRows]="dataRow" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
+        <app-table [dataRows]="dataRow" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="false"
           [sortMode]="'single'" [actions]="tableActions"></app-table>
         <p class="small mt-2">* Holidays are subject to change.</p>
       </div>
