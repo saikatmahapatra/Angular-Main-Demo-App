@@ -4,6 +4,7 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { TableColumn } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
@@ -20,17 +21,17 @@ export class ViewHolidaysComponent implements OnInit {
   selectedYear: number = new Date().getFullYear();
   yearList: Array<{ id: number; name: number }> = [];
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 30;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getHolidays();
   }
-  // Pagination Config
+  // Pagination Config ends
   showTableDataLoading = false;
 
   // Data table

@@ -7,6 +7,7 @@ import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
 import { TableColumn, TableAction } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 
 @Component({
   selector: 'app-master-data',
@@ -24,17 +25,17 @@ export class MasterDataComponent {
   }));
   selectedMasterType = '';
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 30;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getMasterData();
   }
-  // Pagination Config
+  // Pagination Config ends
 
   // Data table
   readonly tableCols: TableColumn[] = [

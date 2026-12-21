@@ -4,37 +4,38 @@ import { Route, Router } from '@angular/router';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-manage-project',
-    templateUrl: './manage-project.component.html',
-    styleUrls: ['./manage-project.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-manage-project',
+  templateUrl: './manage-project.component.html',
+  styleUrls: ['./manage-project.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ManageProjectComponent implements OnInit {
   dataRow: any;
   showTableDataLoading = false;
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getProjects();
   }
-  // Pagination Config
+  // Pagination Config ends
 
   constructor(
     private commonSvc: CommonService,
-    public apiSvc: ApiService, 
-    private alertMessageService: AlertMessageService, 
-    private router: Router) { 
+    public apiSvc: ApiService,
+    private alertMessageService: AlertMessageService,
+    private router: Router) {
     this.commonSvc.setTitle('Manage Projects');
   }
 

@@ -7,13 +7,14 @@ import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
 import { TableColumn, TableAction } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 
 @Component({
-    selector: 'app-manage-holidays',
-    templateUrl: './manage-holidays.component.html',
-    styleUrls: ['./manage-holidays.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-manage-holidays',
+  templateUrl: './manage-holidays.component.html',
+  styleUrls: ['./manage-holidays.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ManageHolidaysComponent implements OnInit {
 
@@ -27,17 +28,17 @@ export class ManageHolidaysComponent implements OnInit {
     { id: 'O', name: 'Optional' }
   ];
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getHolidays();
   }
-  // Pagination Config
+  // Pagination Config ends
 
 
   myForm = this.fb.group({
@@ -135,8 +136,8 @@ export class ManageHolidaysComponent implements OnInit {
 
   tableAction(row: any, action?: string) {
     const rowId = row?.id;
-    if(action === 'view') {
-    } else if(action === 'edit') {
+    if (action === 'view') {
+    } else if (action === 'edit') {
       this.editItem(row);
     } else {
       this.deleteItem(row);

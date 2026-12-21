@@ -5,15 +5,16 @@ import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { ExcelService } from '@core/services/excel.service';
 import { FormValidationService } from '@core/services/form-validation.service';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 
 @Component({
-    selector: 'app-timesheet-report',
-    templateUrl: './timesheet-report.component.html',
-    styleUrls: ['./timesheet-report.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-timesheet-report',
+  templateUrl: './timesheet-report.component.html',
+  styleUrls: ['./timesheet-report.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class TimesheetReportComponent implements OnInit {
   rangeDates!: Date[];
@@ -36,11 +37,11 @@ export class TimesheetReportComponent implements OnInit {
   });
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 100;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 250, 500, 1000, 1500, 2000];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
@@ -58,7 +59,7 @@ export class TimesheetReportComponent implements OnInit {
     let today = new Date();
     this.maxDate = today;
     this.commonSvc.setTitle('Timesheet Report');
-    
+
   }
 
   ngOnInit(): void {
@@ -117,7 +118,7 @@ export class TimesheetReportComponent implements OnInit {
         "ID": item?.id,
         "TIMESHEET DATE": item?.timesheet_date,
         "EMPLOYEE NAME": item?.user_full_name,
-        "PROJECT NAME": item?.project_name + ' '+item?.project_code,
+        "PROJECT NAME": item?.project_name + ' ' + item?.project_code,
         "TASK NAME": item?.task_name,
         "DESCRIPTION": item?.timesheet_description || '-',
         "LOGGED HOURS": item?.timesheet_hours,
@@ -125,7 +126,7 @@ export class TimesheetReportComponent implements OnInit {
         "UPDATED ON": item?.timesheet_updated_on || '-'
       }
     });
-    this.excelService.exportToExcel(fileToExport,'Timesheet-Report');
+    this.excelService.exportToExcel(fileToExport, 'Timesheet-Report');
   }
 
   resetForm() {

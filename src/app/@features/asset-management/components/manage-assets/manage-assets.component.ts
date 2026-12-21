@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TableColumn, TableAction } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 
 @Component({
   selector: 'app-manage-assets',
@@ -13,16 +14,16 @@ export class ManageAssetsComponent {
   showTableDataLoading = false;
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
   }
-  // Pagination Config
+  // Pagination Config ends
 
   // Data table
   readonly tableCols: TableColumn[] = [
@@ -69,9 +70,9 @@ export class ManageAssetsComponent {
 
   tableAction(row: any, action?: string) {
     const rowId = row?.id;
-    if(action === 'view') {
+    if (action === 'view') {
       console.log('View ID:', rowId);
-    } else if(action === 'edit') {
+    } else if (action === 'edit') {
       console.log('Edit ID:', rowId);
     } else {
       console.log('Delete ID:', rowId);

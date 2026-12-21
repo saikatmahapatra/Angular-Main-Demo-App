@@ -6,35 +6,36 @@ import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { MyAppConfig } from 'src/app/app.config';
 import { TableColumn, TableAction } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 @Component({
-    selector: 'app-manage-cms',
-    templateUrl: './manage-cms.component.html',
-    styleUrls: ['./manage-cms.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-manage-cms',
+  templateUrl: './manage-cms.component.html',
+  styleUrls: ['./manage-cms.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ManageCmsComponent implements OnInit {
   dataRow: any;
   showTableDataLoading = false;
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getContents(this.postType);
   }
-  // Pagination Config
+  // Pagination Config ends
 
   postType: any = '';
   contentCategoryList = [
-    {id: 'notice', name: 'Notice'},
-    {id: 'news', name: 'News'},
-    {id: 'policy', name: 'HR Policy'},
+    { id: 'notice', name: 'Notice' },
+    { id: 'news', name: 'News' },
+    { id: 'policy', name: 'HR Policy' },
     //{id: 'mandatory_holiday', name: 'Mandatory Holiday'},
     //{id: 'optional_holiday', name: 'Optional Holiday'},
   ];
@@ -93,7 +94,7 @@ export class ManageCmsComponent implements OnInit {
     public apiSvc: ApiService,
     private router: Router,
     private alertMessageService: AlertMessageService
-  ) { 
+  ) {
     this.commonSvc.setTitle('CMS');
   }
 
@@ -103,7 +104,7 @@ export class ManageCmsComponent implements OnInit {
 
   getContents(type?: string) {
     let params = new HttpParams();
-    if(type) {
+    if (type) {
       params = params.append('type', type)
     }
     params = params.append('perPage', String(this.itemPerPage));
@@ -141,14 +142,14 @@ export class ManageCmsComponent implements OnInit {
 
   tableAction(row: any, action?: string) {
     const rowId = row?.id;
-    if(action === 'view') {
+    if (action === 'view') {
       console.log('View details for ID:', rowId);
-    } else if(action === 'edit') {
+    } else if (action === 'edit') {
       this.editPost(row);
     } else {
       console.log('Delete details for ID:', rowId);
       this.deletePost(row);
     }
   }
-  
+
 }

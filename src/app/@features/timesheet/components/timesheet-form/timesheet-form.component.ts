@@ -9,13 +9,14 @@ import { AuthService } from '@core/services/auth.service';
 import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 @Component({
-    selector: 'app-timesheet-form',
-    templateUrl: './timesheet-form.component.html',
-    styleUrls: ['./timesheet-form.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-timesheet-form',
+  templateUrl: './timesheet-form.component.html',
+  styleUrls: ['./timesheet-form.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class TimesheetFormComponent implements OnInit {
   maxDateCount = 5;
@@ -57,11 +58,11 @@ export class TimesheetFormComponent implements OnInit {
   timesheetData: any = [];
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
@@ -78,7 +79,7 @@ export class TimesheetFormComponent implements OnInit {
     private alertMessageService: AlertMessageService
   ) {
     this.commonSvc.setTitle('Log Timesheet');
-    
+
   }
 
   // get timeSheetDates() {
@@ -213,7 +214,7 @@ export class TimesheetFormComponent implements OnInit {
     if (this.holidays.indexOf(dateTimeValue) > -1) {
       cssClass = 'date-holiday';
     }
-    if(this.optionalHolidays.indexOf(dateTimeValue) > -1) {
+    if (this.optionalHolidays.indexOf(dateTimeValue) > -1) {
       cssClass = 'date-holiday-opt';
     }
     return cssClass;

@@ -4,13 +4,11 @@ import { CommonService } from '@core/services/common.service';
 import { ApiService } from '@core/services/api.service';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { of, Subscription, timer } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
 import { MyAppConfig } from 'src/app/app.config';
 import { HttpParams } from '@angular/common/http';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
-import { TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
-import { MessageService } from 'primeng/api';
 import { TableAction, TableColumn } from '@ui-kit/index';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 
 @Component({
   selector: 'app-manage-users',
@@ -29,19 +27,19 @@ export class ManageUsersComponent implements OnInit {
   subscription !: Subscription;
   loading: boolean = true;
   showTableDataLoading = false;
-
-  // Pagination Config
-  itemPerPage: number = 10;
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
   searchKeyword: any = '';
+  // Pagination Config
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
     this.getUsersList();
   }
-  // Pagination Config
+  // Pagination Config ends
   expandedRows = {};
 
   // Data table
@@ -118,8 +116,7 @@ export class ManageUsersComponent implements OnInit {
     private commonSvc: CommonService,
     private alertMessageService: AlertMessageService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
-    private messageService: MessageService
+    private activatedRoute: ActivatedRoute
   ) {
     this.commonSvc.setTitle('Manage Employees');
   }

@@ -4,14 +4,15 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { TableColumn } from '@ui-kit/index';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-view-employees',
-    templateUrl: './view-employees.component.html',
-    styleUrls: ['./view-employees.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-view-employees',
+  templateUrl: './view-employees.component.html',
+  styleUrls: ['./view-employees.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ViewEmployeesComponent implements OnInit {
   public empList: any = [];
@@ -19,11 +20,11 @@ export class ViewEmployeesComponent implements OnInit {
   searchKeyword = '';
   showTableDataLoading = false;
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   readonly tableCols: TableColumn[] = [
     { field: 'user_full_name', header: 'Name', sortable: true },
     {
@@ -52,7 +53,7 @@ export class ViewEmployeesComponent implements OnInit {
     private apiSvc: ApiService,
     private commonSvc: CommonService,
     private alertMessageService: AlertMessageService
-  ) { 
+  ) {
     this.commonSvc.setTitle('Employees');
   }
 
@@ -80,7 +81,7 @@ export class ViewEmployeesComponent implements OnInit {
     queryParams = queryParams.append('perPage', String(this.itemPerPage));
     queryParams = queryParams.append('page', String(this.currentPageIndex));
     this.showTableDataLoading = true;
-    if(this.searchKeyword.trim()) {
+    if (this.searchKeyword.trim()) {
       queryParams = queryParams.append('keywords', this.searchKeyword.trim());
     }
     options = { params: queryParams };

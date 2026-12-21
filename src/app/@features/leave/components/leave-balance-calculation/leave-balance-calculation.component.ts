@@ -7,14 +7,15 @@ import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { ExcelService } from '@core/services/excel.service';
 import { TableAction, TableColumn } from '@ui-kit/index';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 import * as XLSX from 'xlsx';
 @Component({
-    selector: 'app-leave-balance-calculation',
-    templateUrl: './leave-balance-calculation.component.html',
-    styleUrls: ['./leave-balance-calculation.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-leave-balance-calculation',
+  templateUrl: './leave-balance-calculation.component.html',
+  styleUrls: ['./leave-balance-calculation.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class LeaveBalanceCalculationComponent implements OnInit {
 
@@ -47,7 +48,7 @@ export class LeaveBalanceCalculationComponent implements OnInit {
       if (typeof row === 'object' && row !== null && 'user_id' in row) {
         const id = row.user_id;
         if ((typeof id === 'string' && id.trim().length > 0) ||
-            (typeof id === 'number' && Number.isFinite(id))) {
+          (typeof id === 'number' && Number.isFinite(id))) {
           this.editUserProfile(id);
           return;
         }
@@ -61,24 +62,25 @@ export class LeaveBalanceCalculationComponent implements OnInit {
   }];
 
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 100;
-  itemPerPageDropdown = [100];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
+    this.first = event.first;
     this.getLeaveBalance();
   }
-  // Pagination Config
+  // Pagination Config ends
   constructor(
     private commonSvc: CommonService,
     private apiSvc: ApiService,
     private router: Router,
     private excelService: ExcelService,
     private alertMessageService: AlertMessageService
-  ) { 
+  ) {
     this.commonSvc.setTitle('View & Upload Leave Balance');
   }
 
@@ -142,26 +144,26 @@ export class LeaveBalanceCalculationComponent implements OnInit {
     fileReader.onload = (event: any) => {
       console.log(event);
       let binaryData = event.target.result;
-      let workbook = XLSX.read(binaryData, {type: 'binary'});
-      workbook.SheetNames.forEach(sheet=> {
+      let workbook = XLSX.read(binaryData, { type: 'binary' });
+      workbook.SheetNames.forEach(sheet => {
         const data = XLSX.utils.sheet_to_json(workbook.Sheets[sheet]);
         this.postData = data;
       });
       // call API
-      if(this.postData.length > 0) {
-        const postData = {'action': 'updateBatch', 'leaveBalance': this.postData};
+      if (this.postData.length > 0) {
+        const postData = { 'action': 'updateBatch', 'leaveBalance': this.postData };
         this.apiSvc.post(MyAppConfig.apiUrl.uploadLeaveData, postData).subscribe({
           next: (response: any) => {
             this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message });
             this.postData = [];
             this.getLeaveBalance();
           },
-          error: () => { 
-            this.showTableDataLoading = false; 
+          error: () => {
+            this.showTableDataLoading = false;
             this.postData = [];
           },
-          complete: () => { 
-            this.showTableDataLoading = false; 
+          complete: () => {
+            this.showTableDataLoading = false;
             this.postData = [];
           }
         })

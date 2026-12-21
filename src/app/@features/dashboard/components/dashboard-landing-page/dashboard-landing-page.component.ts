@@ -6,6 +6,7 @@ import { AuthService } from '@core/services/auth.service';
 import { CommonService } from '@core/services/common.service';
 import { MyAppConfig } from 'src/app/app.config';
 import { TranslateService } from '@ngx-translate/core';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 
 // import { CalendarOptions, DateSelectArg, EventClickArg, EventApi } from '@fullcalendar/core';
 // import interactionPlugin from '@fullcalendar/interaction';
@@ -30,10 +31,11 @@ export class DashboardLandingPageComponent {
   pageContent: any;
 
   // Pagination Config
-  itemPerPage: number = 10;
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     //console.log(event);
     this.itemPerPage = event.rows;
@@ -41,7 +43,7 @@ export class DashboardLandingPageComponent {
     this.first = event.first;
     this.getContents();
   }
-  // Pagination Config
+  // Pagination Config ends
 
 
   // Event Calendar Config

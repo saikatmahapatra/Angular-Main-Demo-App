@@ -3,28 +3,30 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-edit-approvers',
-    templateUrl: './edit-approvers.component.html',
-    styleUrls: ['./edit-approvers.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-edit-approvers',
+  templateUrl: './edit-approvers.component.html',
+  styleUrls: ['./edit-approvers.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class EditApproversComponent implements OnInit {
   data: any;
   currentApprovers: any = {};
   searchKeywords = '';
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
+    this.first = event.first;
     this.getEmp();
   }
   // Pagination Config
@@ -32,7 +34,7 @@ export class EditApproversComponent implements OnInit {
     private apiSvc: ApiService,
     private alertMessageService: AlertMessageService,
     private commonSvc: CommonService,
-  ) { 
+  ) {
     this.commonSvc.setTitle('Change Workflow Approvers');
   }
 

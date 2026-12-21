@@ -3,22 +3,23 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { TableColumn } from '@ui-kit/table/table.component';
+import { PAGINATION_CONFIG } from '@utils/const/common.constant';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-people-i-lead',
-    templateUrl: './people-i-lead.component.html',
-    styleUrls: ['./people-i-lead.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-people-i-lead',
+  templateUrl: './people-i-lead.component.html',
+  styleUrls: ['./people-i-lead.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class PeopleILeadComponent implements OnInit {
   // Pagination Config
-  currentPageIndex: number = 0;
-  first: number = 0;
-  totalRecords: number = 0;
-  itemPerPage: number = 10;
-  itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  itemPerPage: number = PAGINATION_CONFIG.itemsPerPage;
+  currentPageIndex: number = PAGINATION_CONFIG.currentPageIndex;
+  first: number = PAGINATION_CONFIG.first;
+  totalRecords: number = PAGINATION_CONFIG.totalRecords;
+  itemPerPageDropdown: number[] = PAGINATION_CONFIG.pageSizeOptions;
   userList: any = [];
   readonly tableCols: TableColumn[] = [
     { field: 'user_full_name', header: 'Name', sortable: true },
@@ -31,6 +32,7 @@ export class PeopleILeadComponent implements OnInit {
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
+    this.first = event.first;
     this.getUsersList();
   }
   // Pagination Config
@@ -38,7 +40,7 @@ export class PeopleILeadComponent implements OnInit {
   constructor(
     private apiSvc: ApiService,
     private commonSvc: CommonService
-  ) { 
+  ) {
     this.commonSvc.setTitle('My Reportees');
   }
 
