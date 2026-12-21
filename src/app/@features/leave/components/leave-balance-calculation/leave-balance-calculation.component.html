@@ -1,34 +1,34 @@
 <h1 class="page-title">View & Upload Leave Balance</h1>
 
 <div class="row">
-    <div class="col-12">
+    <div class="col-md-12">
         <app-card>
-            <div card-header>Leave Balance</div>
+            <div card-header>
+                <h5 class="m-0">Leave Balance</h5>
+            </div>
             <div card-body>
                 <h6 class="fw-bold">Information:</h6>
-                <div>
-                    <app-icon [name]="'info'"></app-icon> The "Download Template" feature lets you download the number
-                    of
-                    records that are displayed on each page. 100 records can be seen at most per page when using the
-                    pagination option. If there are more than 100 records, you must navigate using pagination and
-                    "Download Template" & "Upload"
-                    as necessary from each page.
-                </div>
-                <div class="my-3">
-                    <app-icon [name]="'info'"></app-icon> The downloaded template XLSX file can have maximum 100 rows.
-                    If there are more than 100 rows system will not be able to update data. In such case you might see
-                    error message.
-                </div>
-                <div class="my-3">
-                    <app-icon [name]="'info'"></app-icon> Do not modify downloaded template file's column headers name.
-                    You are only advised to modify cell values of columns "CL", "SL", "PL", "OL" and "CO".
-                </div>
-                <div class="my-3">
-                    <app-icon [name]="'info'"></app-icon> If you want to edit leave balance of a few employees then you
-                    are advised to click on <i class="pi pi-cog" aria-hidden="true"></i> "gear" icon and edit from "edit
-                    profile" page.
-                </div>
-
+                <ul>
+                    <li>The "Download Template" feature lets you download the number of records that are displayed on
+                        each page. 100 records can be seen at most per page when using the
+                        pagination option. If there are more than 100 records, you must navigate using pagination and
+                        "Download Template" & "Upload"
+                        as necessary from each page.</li>
+                    <li>
+                        The downloaded template XLSX file can have maximum 100 rows.
+                        If there are more than 100 rows system will not be able to update data. In such case you might
+                        see
+                        error message.
+                    </li>
+                    <li>
+                        Do not modify downloaded template file's column headers name. You are only advised to modify
+                        cell values of columns "CL", "SL", "PL", "OL" and "CO".
+                    </li>
+                    <li>
+                        If you want to edit leave balance of a few employees then you are advised to click on <i
+                            class="pi pi-cog" aria-hidden="true"></i> "gear" icon and edit from "edit profile" page.
+                    </li>
+                </ul>
 
                 <button (click)="exportToExcel()" class="btn btn-primary me-3 mb-3"
                     [disabled]="dataRow.length <= 0"><app-icon [name]="'download'"></app-icon> Download
