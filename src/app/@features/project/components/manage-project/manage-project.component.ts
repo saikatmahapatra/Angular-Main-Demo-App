@@ -63,6 +63,10 @@ export class ManageProjectComponent implements OnInit {
     this.router.navigate(['/dashboard/analytics/project/', data.id]);
   }
 
+  navigateTo(path: string) {
+    this.router.navigate([path]);
+  }
+
   // deleteItem(data: any) {
   //   let queryParams = new HttpParams();
   //   if (data?.id) {

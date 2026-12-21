@@ -3,10 +3,8 @@
   <div class="col-12">
     <app-toolbar [styleClass]="'mb-3'">
       <ng-template #start>
-        <a [routerLink]="['/project/add-task']" class="btn btn-success mb-3">
-          <app-icon [name]="'add'"></app-icon>
-          Add New Task
-        </a>
+        <app-button severity="success" (clickAction)="navigateTo('/project/add-task')" class="me-2">Add New
+          Task</app-button>
       </ng-template>
     </app-toolbar>
     <app-card>
@@ -14,74 +12,8 @@
         <h5 class="m-0">List of Tasks</h5>
       </div>
       <div card-body>
-        <p-table #dt [value]="dataRow" dataKey="id" [rowHover]="true" styleClass="p-datatable-sm table-font-sm">
-          <ng-template pTemplate="header">
-            <tr>
-              <th style="width: 60rem;" pSortableColumn="task_name">
-                <div class="flex justify-content-between align-items-center">
-                  Name
-                  <p-sortIcon field="task_name"></p-sortIcon>
-                </div>
-              </th>
-              <!-- <th style="width: 20rem" pSortableColumn="level">
-              <div class="flex justify-content-between align-items-center">
-                Type
-                <p-sortIcon field="level"></p-sortIcon>
-              </div>
-            </th> -->
-              <th style="width: 8rem" pSortableColumn="task_status">
-                <div class="flex justify-content-between align-items-center">
-                  Status
-                  <p-sortIcon field="task_status"></p-sortIcon>
-                </div>
-              </th>
-              <th>Actions</th>
-            </tr>
-          </ng-template>
-
-          <ng-template pTemplate="body" let-rowData let-expanded="expanded">
-            <tr class="p-selectable-row">
-              <td>
-                <span class="p-column-title">Name</span>
-                @if (rowData?.level === '2') {
-                <span>{{rowData?.subtask_parent_name}} >
-                </span>
-                }{{rowData?.task_name}}
-              </td>
-              <!-- <td>
-              <span class="p-column-title">Type</span>
-              <span *ngIf="rowData?.level === '1' ">Task</span>
-              <span *ngIf="rowData?.level === '2' ">Subtask</span>
-            </td> -->
-
-              <td>
-                <span class="p-column-title">Status</span>
-                @if (rowData?.task_status === 'Y' ) {
-                <span class="" title="Active">
-                  <app-icon [name]="'circle'" [styleClass]="'text-success'"></app-icon>
-                </span>
-                }
-                @if (rowData?.task_status === 'N' ) {
-                <span class="" title="Inactive">
-                  <app-icon [name]="'circle'" [styleClass]="'text-warning'"></app-icon>
-                </span>
-                }
-              </td>
-
-              <td>
-                <button (click)="editItem(rowData)" pButton pRipple type="button" icon="pi pi-pencil"
-                  class="me-2 p-button-rounded p-button-text p-button-secondary"></button>
-                <!-- <button (click)="deleteItem(rowData)" pButton pRipple type="button" icon="pi pi-trash"
-            class="p-button-rounded p-button-text p-button-danger"></button> -->
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3">No records found.</td>
-            </tr>
-          </ng-template>
-        </p-table>
+        <app-table [dataRows]="dataRow" [columns]="tableCols" [dataKey]="'id'" [actions]="tableActions">
+        </app-table>
 
         <div card-footer>
           <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"

@@ -3,14 +3,14 @@
   <div class="col-md-12">
     <app-toolbar [styleClass]="'mb-3'">
       <ng-template #start>
-        <a [routerLink]="['/project/add-project']" class="btn btn-success mb-3">
-          <app-icon [name]="'add'"></app-icon>
-          Add New Project
-        </a>
+        <app-button severity="success" (clickAction)="navigateTo('/project/add-project')" class="me-2">Add New
+          Project</app-button>
       </ng-template>
     </app-toolbar>
     <app-card>
-      <div card-header><h5 class="m-0">List of Projects</h5></div>
+      <div card-header>
+        <h5 class="m-0">List of Projects</h5>
+      </div>
       <div card-body>
         <p-table #dt [value]="dataRow" dataKey="id" [rowHover]="true" styleClass="p-datatable-sm table-font-sm ">
           <ng-template pTemplate="header">
@@ -61,7 +61,7 @@
               <td>
                 <button type="button" pButton pRipple [pRowToggler]="rowData"
                   class="p-button-text p-button-rounded p-button-plain"
-                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                  [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
               </td>
               <td>
                 <span class="p-column-title">Name</span>
@@ -73,37 +73,40 @@
               </td>
               <td>
                 <span class="p-column-title">Start Date</span>
-                {{rowData?.project_start_date ? ($safeNavigationMigration(rowData?.project_start_date) | date: 'dd/MM/yyyy') : '-' }}
+                {{rowData?.project_start_date ? ($safeNavigationMigration(rowData?.project_start_date) | date:
+                'dd/MM/yyyy') : '-' }}
               </td>
               <td>
                 <span class="p-column-title">End Date</span>
-                {{rowData?.project_end_date ? ($safeNavigationMigration(rowData?.project_end_date) | date: 'dd/MM/yyyy') : '-' }}
+                {{rowData?.project_end_date ? ($safeNavigationMigration(rowData?.project_end_date) | date: 'dd/MM/yyyy')
+                : '-' }}
               </td>
               <td>
                 <span class="p-column-title">Status</span>
                 @if (rowData?.project_status === 'Y' ) {
-                  <span class="" title="Active">
-                    <app-icon [name]="'circle'" [styleClass]="'text-success'"></app-icon>
-                  </span>
+                <span class="" title="Active">
+                  <app-icon [name]="'circle'" [styleClass]="'text-success'"></app-icon>
+                </span>
                 }
                 @if (rowData?.project_status === 'N' ) {
-                  <span class="" title="Inactive">
-                    <app-icon [name]="'circle'" [styleClass]="'text-warning'"></app-icon>
-                  </span>
+                <span class="" title="Inactive">
+                  <app-icon [name]="'circle'" [styleClass]="'text-warning'"></app-icon>
+                </span>
                 }
               </td>
 
               <td>
                 <span class="p-column-title">Added On</span>
-                {{rowData?.created_on ? ($safeNavigationMigration(rowData?.created_on) | date: 'dd/MM/yyyy h:mm:ss a') : '-' }}
+                {{rowData?.created_on ? ($safeNavigationMigration(rowData?.created_on) | date: 'dd/MM/yyyy h:mm:ss a') :
+                '-' }}
               </td>
 
               <td>
                 <button (click)="editItem(rowData)" pButton pRipple type="button" icon="pi pi-pencil"
-                class="me-2 p-button-rounded p-button-text p-button-secondary"></button>
+                  class="me-2 p-button-rounded p-button-text p-button-secondary"></button>
                 <a [routerLink]="['/dashboard/analytics/project/', rowData.id]" target="_blank" pButton pRipple
                   type="button" icon="pi pi-chart-line"
-                class="p-button-rounded p-button-text p-button-info text-decoration-none"></a>
+                  class="p-button-rounded p-button-text p-button-info text-decoration-none"></a>
               </td>
             </tr>
           </ng-template>
@@ -120,7 +123,8 @@
                     <tr>
                       <td class="fw-bold w-25">Updated On</td>
                       <td>
-                        {{rowData?.updated_on ? ($safeNavigationMigration(rowData?.updated_on) | date: 'dd/MM/yyyy h:mm:ss a') :
+                        {{rowData?.updated_on ? ($safeNavigationMigration(rowData?.updated_on) | date: 'dd/MM/yyyy
+                        h:mm:ss a') :
                         '-' }}
                       </td>
                     </tr>

@@ -152,4 +152,8 @@ export class ManageCmsComponent implements OnInit {
     }
   }
 
+  navigateTo(path: string) {
+    this.router.navigate([path]);
+  }
+
 }
