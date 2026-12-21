@@ -6,17 +6,18 @@ import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
+import { TableColumn, TableAction } from '@ui-kit/table/table.component';
 
 @Component({
-    selector: 'app-master-data',
-    templateUrl: './master-data.component.html',
-    styleUrls: ['./master-data.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-master-data',
+  templateUrl: './master-data.component.html',
+  styleUrls: ['./master-data.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class MasterDataComponent {
   dataRow: any;
-  masterTypeDropdown: any = ['city','state','country','employment_type','leave_type','family_relationship','asset_type','company','department','designation','degree','institute','qualification','specialization','cms_type','event_type','security_question','site_config','workspace_solution','work_location','work_zone','bank','leave_reason','project_type'];
+  masterTypeDropdown: any = ['city', 'state', 'country', 'employment_type', 'leave_type', 'family_relationship', 'asset_type', 'company', 'department', 'designation', 'degree', 'institute', 'qualification', 'specialization', 'cms_type', 'event_type', 'security_question', 'site_config', 'workspace_solution', 'work_location', 'work_zone', 'bank', 'leave_reason', 'project_type'];
   masterTypeOptions: Array<{ id: string; name: string }> = this.masterTypeDropdown.map((item: string) => ({
     id: item,
     name: item
@@ -34,6 +35,67 @@ export class MasterDataComponent {
     this.getMasterData();
   }
   // Pagination Config
+
+  // Data table
+  readonly tableCols: TableColumn[] = [
+    {
+      field: 'master_type',
+      header: 'Type',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'master_value',
+      header: 'Value',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'master_code',
+      header: 'Code',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'master_status',
+      header: 'Status',
+      sortable: true,
+      filterable: true
+    },
+    {
+      field: 'master_created_by',
+      header: 'Created By',
+      sortable: true,
+      filterable: true
+    },
+    {
+      field: 'master_created_on',
+      header: 'Created At',
+      sortable: true,
+      filterable: true
+    },
+    {
+      field: 'master_updated_on',
+      header: 'Updated At',
+      sortable: true,
+      filterable: true
+    }
+  ];
+
+  readonly tableActions: TableAction[] = [
+    {
+      icon: 'pi pi-pencil',
+      severity: 'secondary',
+      tooltip: 'Edit',
+      onClick: (row) => this.tableAction(row, 'edit')
+    },
+    {
+      icon: 'pi pi-trash',
+      severity: 'danger',
+      tooltip: 'Delete',
+      onClick: (row) => this.tableAction(row, 'delete')
+    }
+  ];
 
 
   myForm = this.fb.group({
@@ -116,36 +178,44 @@ export class MasterDataComponent {
     this.getMasterData();
   }
 
-  // editItem(data: any) {
-  //   if (data.id) {
-  //     this.mode = 'update';
-  //     this.formTitle = "Edit Holiday";
-  //     this.buttonText = "Update";
-  //     this.myForm.patchValue({
-  //       id: data?.id,
-  //       action: 'edit',
-  //       date: new Date(data?.holiday_date),
-  //       occasion: data?.holiday_description,
-  //       type: data?.holiday_type
-  //     });
-  //   }
-  // }
+  tableAction(row: any, action: string) {
+    if (action === 'edit') {
+      this.editItem(row);
+    } else if (action === 'delete') {
+      this.deleteItem(row);
+    }
+  }
 
-  // deleteItem(data: any) {
-  //   let queryParams = new HttpParams();
-  //   if (data.id) {
-  //     queryParams = queryParams.append('id', data.id);
-  //   }
-  //   let options = {};
-  //   options = { params: queryParams };
-  //   this.apiSvc.delete(MyAppConfig.apiUrl.deleteHoliday, options).subscribe({
-  //     next: (response: any) => {
-  //       this.setAddMode();
-  //       this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message });
-  //       this.getMasterData();
-  //     }
-  //   });
-  // }
+  editItem(data: any) {
+    if (data.id) {
+      this.mode = 'update';
+      this.formTitle = "Edit Holiday";
+      this.buttonText = "Update";
+      this.myForm.patchValue({
+        id: data?.id,
+        action: 'edit',
+        date: new Date(data?.holiday_date),
+        occasion: data?.holiday_description,
+        type: data?.holiday_type
+      });
+    }
+  }
+
+  deleteItem(data: any) {
+    let queryParams = new HttpParams();
+    if (data.id) {
+      queryParams = queryParams.append('id', data.id);
+    }
+    let options = {};
+    options = { params: queryParams };
+    this.apiSvc.delete(MyAppConfig.apiUrl.deleteHoliday, options).subscribe({
+      next: (response: any) => {
+        this.setAddMode();
+        this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message });
+        this.getMasterData();
+      }
+    });
+  }
 
   onSubmit() {
     this.submitted = true;
