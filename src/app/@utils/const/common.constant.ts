@@ -2,15 +2,11 @@ export const LATENCY = 1000;
 
 export const PAGINATION_CONFIG = {
     itemsPerPage: 10,
+    currentPageIndex: 0,
     currentPage: 1,
-    totalItems: 0
-};
-
-export const PAGINATION_CONFIG_FOR_TABLE = {
-    itemsPerPage: 10,
-    currentPage: 1,
-    totalItems: 0,
-    pageSizeOptions: [5, 10, 25, 50, 100]
+    first: 0,
+    totalRecords: 0,
+    pageSizeOptions: [10, 25, 50, 100]
 };
 
 export const REG_EX = {
