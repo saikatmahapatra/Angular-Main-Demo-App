@@ -40,7 +40,7 @@ export class ManageCmsComponent implements OnInit {
   ];
 
   // Data table
-  readonly tableColumns: TableColumn[] = [
+  readonly tableCols: TableColumn[] = [
     {
       field: 'content_title',
       header: 'Title',

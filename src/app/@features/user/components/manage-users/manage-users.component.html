@@ -22,7 +22,7 @@
     <app-card>
       <!-- <div card-header>List of Employees</div> -->
       <div card-body>
-        <app-table [dataRows]="userList" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
+        <app-table [dataRows]="userList" [columns]="tableCols" [dataKey]="'id'" [expandableRows]="true"
           [sortMode]="'single'" [actions]="tableActions">
           <ng-template #expandedRow let-rowData>
             <!-- {{rowData | json}} -->

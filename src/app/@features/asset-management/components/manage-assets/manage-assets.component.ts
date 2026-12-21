@@ -25,7 +25,7 @@ export class ManageAssetsComponent {
   // Pagination Config
 
   // Data table
-  readonly tableColumns: TableColumn[] = [
+  readonly tableCols: TableColumn[] = [
     {
       field: 'asset_oem_serial_no',
       header: 'OEM Serial No',

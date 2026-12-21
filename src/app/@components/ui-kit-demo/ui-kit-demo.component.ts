@@ -80,7 +80,7 @@ export class UiKitDemoComponent {
   // Form example ends here
 
   // Data table
-  readonly employeeColumns: TableColumn[] = [
+  readonly tableCols: TableColumn[] = [
     {
       field: 'name',
       header: 'Name',
@@ -304,7 +304,7 @@ export class UiKitDemoComponent {
         break;
     }
   }
-  
+
   tableAction(row: any, action: string) {
     console.log(action, row);
   }

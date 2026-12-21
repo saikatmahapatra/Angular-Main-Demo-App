@@ -5,7 +5,7 @@
         <app-card>
             <div card-header>List of Assets</div>
             <div card-body>
-                <app-table [dataRows]="dataRow" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
+                <app-table [dataRows]="dataRow" [columns]="tableCols" [dataKey]="'id'" [expandableRows]="true"
                     [sortMode]="'single'" [actions]="userTableActions">
                     <ng-template #expandedRow let-rowData>
                         <!-- {{rowData | json}} -->

@@ -45,7 +45,7 @@ export class ManageUsersComponent implements OnInit {
   expandedRows = {};
 
   // Data table
-  readonly tableColumns: TableColumn[] = [
+  readonly tableCols: TableColumn[] = [
     {
       field: 'user_full_name',
       header: 'Name',

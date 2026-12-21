@@ -55,7 +55,7 @@ export class ManageHolidaysComponent implements OnInit {
   showTableDataLoading = false;
 
   // Data table
-  readonly tableColumns: TableColumn[] = [
+  readonly tableCols: TableColumn[] = [
     {
       field: 'holiday_date',
       header: 'Date',
