@@ -2,7 +2,7 @@
 
 <div class="row">
   <div class="col-12">
-    <app-card>
+    <app-card [styleClass]="'mb-3'">
       <div card-header>{{formTitle}}</div>
       <div card-body>
         <form [formGroup]="myForm" class="form app-form" (ngSubmit)="onSubmit()">
@@ -10,9 +10,9 @@
           <input type="hidden" formControlName="action">
           <div class="row">
             <div class="col-md-3 mb-3">
-              <app-date-picker [name]="'date'" [inputId]="'date'" [dateFormat]="'dd/mm/yy'"
-                [readonlyInput]="true" [showButtonBar]="false" [showIcon]="true"
-                [placeholder]="'Holiday Date'" formControlName="date"></app-date-picker>
+              <app-date-picker [name]="'date'" [inputId]="'date'" [dateFormat]="'dd/mm/yy'" [readonlyInput]="true"
+                [showButtonBar]="false" [showIcon]="true" [placeholder]="'Holiday Date'"
+                formControlName="date"></app-date-picker>
               <app-validation-error [control]="myForm.controls['date']"></app-validation-error>
             </div>
             <div class="col-md-6 mb-3">
@@ -22,15 +22,13 @@
             </div>
             <div class="col-md-3 mb-3">
               <app-select [name]="'type'" [inputId]="'type'" [placeholder]="'Type'" [options]="holidayTypeList"
-                [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false"
-                formControlName="type"></app-select>
+                [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false" formControlName="type"></app-select>
               <app-validation-error [control]="myForm.controls['type']"></app-validation-error>
             </div>
             <div class="col-auto align-center">
               <button type="submit" class="btn btn-primary" [disabled]="loading">@if (loading) {
-                <span
-                class="spinner-border spinner-border-sm me-1"></span>
-              } {{buttonText}}</button>
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                } {{buttonText}}</button>
             </div>
 
           </div>
@@ -38,92 +36,23 @@
       </div>
     </app-card>
 
-    <app-card styleClass="my-3">
+    <app-toolbar [styleClass]="'mb-3'">
+      <ng-template #start>
+        <app-select [name]="'selectedYear'" [inputId]="'selectedYear'" [options]="yearList" [(ngModel)]="selectedYear"
+          [placeholder]="'Year'" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false"
+          (ngModelChange)="yearChange()"></app-select>
+        @if (mode === 'update') {
+        <button type="button" class="btn btn-success me-4" (click)="setAddMode();">
+          <app-icon [name]="'add'"></app-icon> Add New Holiday</button>
+        }
+      </ng-template>
+    </app-toolbar>
+
+    <app-card [styleClass]="'mb-3'">
       <div card-header>List of Holidays {{selectedYear}}</div>
       <div card-body>
-        <div class="row mb-3">
-          <div class="col-auto">
-            <app-select [name]="'selectedYear'" [inputId]="'selectedYear'" [options]="yearList"
-              [(ngModel)]="selectedYear" [placeholder]="'Year'" [optionLabel]="'name'" [optionValue]="'id'"
-              [showClear]="false" (ngModelChange)="yearChange()"></app-select>
-          </div>
-          @if (mode === 'update') {
-            <div class="col-auto">
-              <button type="button" class="btn btn-success me-4" (click)="setAddMode();">
-                <app-icon [name]="'add'"></app-icon> Add New Holiday</button>
-              </div>
-            }
-          </div>
-          <p-table #dt [value]="dataRow" dataKey="id" [rowHover]="true" styleClass="p-datatable-sm table-font-sm">
-            <ng-template pTemplate="header">
-              <tr>
-                <th pSortableColumn="holiday_date">
-                  <div class="flex justify-content-between align-items-center">
-                    Date
-                    <p-sortIcon field="holiday_date"></p-sortIcon>
-                  </div>
-                </th>
-                <th>
-                  <div class="flex justify-content-between align-items-center">
-                    Day
-                  </div>
-                </th>
-                <th pSortableColumn="holiday_description">
-                  <div class="flex justify-content-between align-items-center">
-                    Occasion
-                    <p-sortIcon field="holiday_description"></p-sortIcon>
-                  </div>
-                </th>
-                <th pSortableColumn="holiday_type">
-                  <div class="flex justify-content-between align-items-center">
-                    Type
-                    <p-sortIcon field="holiday_type"></p-sortIcon>
-                  </div>
-                </th>
-                <th>
-                  <div class="flex justify-content-between align-items-center">
-                    Actions
-                  </div>
-                </th>
-              </tr>
-            </ng-template>
-
-            <ng-template pTemplate="body" let-rowData>
-              <tr class="p-selectable-row">
-                <td>
-                  <span class="p-column-title">Date</span>
-                  {{$safeNavigationMigration(rowData?.holiday_date) | date: 'MMM dd, yyyy'}}
-                </td>
-                <td>
-                  <span class="p-column-title">Date</span>
-                  {{$safeNavigationMigration(rowData?.holiday_date) | date: 'EEEE'}}
-                </td>
-                <td>
-                  <span class="p-column-title">Occasion</span>
-                  {{rowData?.holiday_description}}
-                </td>
-                <td>
-                  <span class="p-column-title">Type</span>
-                  <span [innerHTML]="rowData?.holiday_type === 'C' ? 'mandatory' : 'optional' "></span>
-                </td>
-                <td>
-                  <button (click)="editItem(rowData)" pButton pRipple type="button" icon="pi pi-pencil"
-                  class="me-2 p-button-rounded p-button-text p-button-secondary"></button>
-                  <button (click)="deleteItem(rowData)" pButton pRipple type="button" icon="pi pi-trash"
-                  class="p-button-rounded p-button-text p-button-danger"></button>
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="3">No records found.</td>
-              </tr>
-            </ng-template>
-          </p-table>
-          <!-- <p-paginator [rows]="itemPerPage" [totalRecords]="totalRecords" [rowsPerPageOptions]="itemPerPageDropdown"
-          [showCurrentPageReport]="true"
-          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-        (onPageChange)="paginate($event)"></p-paginator> -->
+        <app-table [dataRows]="dataRow" [columns]="tableColumns" [dataKey]="'id'" [expandableRows]="true"
+          [sortMode]="'single'" [actions]="tableActions"></app-table>
         <p class="small mt-2">* Holidays are subject to change.</p>
       </div>
     </app-card>

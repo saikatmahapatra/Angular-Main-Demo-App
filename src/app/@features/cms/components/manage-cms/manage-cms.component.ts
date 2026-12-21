@@ -88,18 +88,6 @@ export class ManageCmsComponent implements OnInit {
     }
   ];
 
-  tableAction(row: any, action?: string) {
-    const rowId = row?.id;
-    if(action === 'view') {
-      console.log('View details for ID:', rowId);
-    } else if(action === 'edit') {
-      this.editPost(row);
-    } else {
-      console.log('Delete details for ID:', rowId);
-      this.deletePost(row);
-    }
-  }
-
   constructor(
     private commonSvc: CommonService,
     public apiSvc: ApiService,
@@ -151,4 +139,16 @@ export class ManageCmsComponent implements OnInit {
     this.getContents(this.postType);
   }
 
+  tableAction(row: any, action?: string) {
+    const rowId = row?.id;
+    if(action === 'view') {
+      console.log('View details for ID:', rowId);
+    } else if(action === 'edit') {
+      this.editPost(row);
+    } else {
+      console.log('Delete details for ID:', rowId);
+      this.deletePost(row);
+    }
+  }
+  
 }

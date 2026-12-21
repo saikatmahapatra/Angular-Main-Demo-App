@@ -6,6 +6,7 @@ import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { FormValidationService } from '@core/services/form-validation.service';
 import { MyAppConfig } from 'src/app/app.config';
+import { TableColumn, TableAction } from '@ui-kit/table/table.component';
 
 @Component({
     selector: 'app-manage-holidays',
@@ -53,6 +54,44 @@ export class ManageHolidaysComponent implements OnInit {
   buttonText = "Submit";
   showTableDataLoading = false;
 
+  // Data table
+  readonly tableColumns: TableColumn[] = [
+    {
+      field: 'holiday_date',
+      header: 'Date',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'holiday_description',
+      header: 'Description',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'holiday_type',
+      header: 'Type',
+      sortable: true,
+      filterable: true,
+    }
+  ];
+
+  readonly tableActions: TableAction[] = [
+    {
+      icon: 'pi pi-pencil',
+      severity: 'secondary',
+      tooltip: 'Edit',
+      onClick: (row) => this.tableAction(row, 'edit')
+    },
+    {
+      icon: 'pi pi-trash',
+      severity: 'danger',
+      tooltip: 'Delete',
+      onClick: (row) => this.tableAction(row, 'delete')
+    }
+  ];
+
+
   constructor(
     private commonSvc: CommonService,
     public apiSvc: ApiService,
@@ -83,6 +122,16 @@ export class ManageHolidaysComponent implements OnInit {
       this.dataRow = response?.data['data_rows'];
       this.showTableDataLoading = false;
     });
+  }
+
+  tableAction(row: any, action?: string) {
+    const rowId = row?.id;
+    if(action === 'view') {
+    } else if(action === 'edit') {
+      this.editItem(row);
+    } else {
+      this.deleteItem(row);
+    }
   }
 
   yearChange() {
