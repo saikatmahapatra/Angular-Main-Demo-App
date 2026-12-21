@@ -33,7 +33,7 @@ describe('ManageLeaveComponent table', () => {
 
   beforeEach(async () => {
     api = jasmine.createSpyObj('ApiService', ['post']);
-    api.post.and.returnValue(of({ data: { num_rows: 2, data_rows: rows } }));
+    api.post.and.returnValue(of({ data: { num_rows: 2, data_rows: rows.map(row => ({ ...row })) } }));
     router = jasmine.createSpyObj<Router>('Router', ['navigate'], { url: '/leave/manage' });
     await TestBed.configureTestingModule({
       declarations: [ManageLeaveComponent],
@@ -88,7 +88,7 @@ describe('ManageLeaveComponent table', () => {
     );
   });
 
-  it('retains the empty message and server-side pagination', () => {
+  it('shows the shared empty message and retains server-side pagination', () => {
     api.post.and.returnValue(of({ data: { num_rows: 0, data_rows: [] } }));
     fixture.componentInstance.paginate({ rows: 25, page: 1 });
     const options = api.post.calls.mostRecent().args[2];
@@ -96,6 +96,6 @@ describe('ManageLeaveComponent table', () => {
     expect(options.params.get('perPage')).toBe('25');
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('app-table tbody').textContent).toContain('No records found.');
+    expect(fixture.nativeElement.querySelector('app-table tbody').textContent).toContain('No data found');
   });
 });
