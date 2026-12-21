@@ -53,6 +53,11 @@ This approach enables:
 - Reduced UI duplication and easier maintenance
 - A design-system-independent architecture where PrimeNG can be replaced or evolved with lower impact on feature code
 
+The main layout uses a collapsible sidebar on desktop and a modal navigation drawer below
+992px. On mobile, use the close button, backdrop, or Escape to dismiss it; selecting a
+navigation link also closes it. Keyboard focus stays inside the open drawer and returns to
+the navigation toggle when it closes.
+
 Feature modules should consume `@ui-kit` components first, instead of using PrimeNG components directly.
 
 ## Backend Integration (PHP)

@@ -15,7 +15,7 @@ import { LayoutService } from '@shared/services/layout.service';
             <div class="layout-menuitem-root-text">{{ item.label }}</div>
           }
           @if ((!item.routerLink || item.items) && item.visible !== false) {
-            <a [attr.href]="item.url" (click)="itemClick($event)" [ngClass]="item.styleClass" [attr.target]="item.target" tabindex="0" pRipple>
+            <a [attr.href]="item.url" (click)="itemClick($event)" [ngClass]="item.styleClass" [attr.target]="item.target" [attr.aria-disabled]="item.disabled || null" tabindex="0" pRipple>
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
               @if (item.items) {
@@ -38,6 +38,7 @@ import { LayoutService } from '@shared/services/layout.service';
               [state]="item.state"
               [queryParams]="item.queryParams"
               [attr.target]="item.target"
+              [attr.aria-disabled]="item.disabled || null"
               tabindex="0"
               pRipple
               >

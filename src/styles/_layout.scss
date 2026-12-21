@@ -98,6 +98,7 @@ a {
 .layout-main-container {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     min-height: 100vh;
     justify-content: space-between;
     padding: 6rem 2rem 0 2rem;
@@ -106,6 +107,7 @@ a {
 
 .layout-main {
     flex: 1 1 auto;
+    min-width: 0;
     padding-bottom: 2rem;
 }
 
@@ -372,6 +374,10 @@ a {
     padding: 0.5rem 1.5rem;
 }
 
+.layout-sidebar-heading {
+    display: none;
+}
+
 .layout-menu {
     margin: 0;
     padding: 0;
@@ -508,6 +514,8 @@ a {
     justify-content: center;
     padding: 1rem 0 1rem 0;
     gap: 0.5rem;
+    flex-wrap: wrap;
+    text-align: center;
     border-top: 1px solid var(--app-surface-border);
 }
 
@@ -594,11 +602,46 @@ a {
             top: 0;
             max-width: calc(100vw - 2.5rem);
             height: 100vh;
+            height: 100dvh;
+            overscroll-behavior: contain;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
             transition:
                 transform 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99),
                 left 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99);
+        }
+
+        .layout-sidebar-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            min-height: 3.5rem;
+        }
+
+        .layout-sidebar-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: var(--app-content-border-radius);
+            background: transparent;
+            color: var(--app-text-color);
+            cursor: pointer;
+
+            &:hover {
+                background: var(--app-surface-hover);
+            }
+
+            &:focus-visible {
+                @include focused();
+            }
+        }
+
+        .layout-menu ul a {
+            min-height: 44px;
         }
 
         .layout-mask {
@@ -621,6 +664,21 @@ a {
                 display: block;
             }
         }
+    }
+}
+
+@media (max-width: 575px) {
+    .layout-wrapper .layout-main-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layout-wrapper.layout-overlay .layout-sidebar,
+    .layout-wrapper .layout-sidebar,
+    .layout-main-container {
+        transition: none;
     }
 }
 

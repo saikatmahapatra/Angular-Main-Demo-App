@@ -1,9 +1,7 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
-import { CommonService } from '@core/services/common.service';
-import { NavigationService } from '@core/services/navigation.service';
+import { Component, OnDestroy, ChangeDetectionStrategy, HostListener, ViewChild, effect } from '@angular/core';
 import { LayoutService } from '@shared/services/layout.service';
 import { AuthService } from '@core/services/auth.service';
+import { HeaderComponent } from '../../header/header.component';
 
 @Component({
   selector: 'app-main-layout',
@@ -12,8 +10,42 @@ import { AuthService } from '@core/services/auth.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class MainLayoutComponent {
-  constructor(public layoutService: LayoutService, public authService: AuthService) { }
+export class MainLayoutComponent implements OnDestroy {
+  @ViewChild(HeaderComponent) private header?: HeaderComponent;
+
+  constructor(public layoutService: LayoutService, public authService: AuthService) {
+    effect(() => {
+      document.body.classList.toggle('blocked-scroll', this.layoutService.isMobileMenuOpen());
+    });
+  }
+
+  closeMenu(): void {
+    if (!this.layoutService.isSidebarActive()) return;
+    this.layoutService.closeMenu();
+    requestAnimationFrame(() => this.header?.focusMenuButton());
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    const desktop = this.layoutService.isDesktop();
+    if (desktop !== this.layoutService.desktop()) {
+      const wasOpen = this.layoutService.isSidebarActive();
+      this.layoutService.desktop.set(desktop);
+      this.layoutService.closeMenu();
+      if (wasOpen) requestAnimationFrame(() => this.header?.focusMenuButton());
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.layoutService.closeMenu();
+    document.body.classList.remove('blocked-scroll');
+  }
+
   get containerClass() {
     return {
       'layout-overlay': this.layoutService.layoutConfig().menuMode === 'overlay',

@@ -1,6 +1,7 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, output } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { AuthService } from '@core/services/auth.service';
+import { LayoutService } from '@shared/services/layout.service';
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -12,8 +13,19 @@ export class SidebarComponent implements OnInit {
   model: MenuItem[] = [];
   loggedInUserId: string = '';
   userRole: string = '';
-  constructor(private authService: AuthService) {
+  closeRequested = output<void>();
+  constructor(private authService: AuthService, public layoutService: LayoutService) {
 
+  }
+
+  onNavigationClick(event: MouseEvent): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (link && link.getAttribute('aria-disabled') !== 'true' && !link.hasAttribute('target') && this.layoutService.isSidebarActive()) {
+      this.closeRequested.emit();
+    }
   }
 
   ngOnInit() {

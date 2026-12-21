@@ -1,16 +1,16 @@
 <app-alert-message [mode]="'toast'" [toastKey]="'appGlobalLayoutAlert'"></app-alert-message>
 <div class="layout-wrapper" [ngClass]="containerClass">
-  <app-header></app-header>
-  <app-sidebar></app-sidebar>
-  <div class="layout-main-container">
-    <div class="layout-main">
+  <app-header [attr.inert]="layoutService.isMobileMenuOpen() ? '' : null"></app-header>
+  <app-sidebar (closeRequested)="closeMenu()"></app-sidebar>
+  <div class="layout-main-container" [attr.inert]="layoutService.isMobileMenuOpen() ? '' : null">
+    <main class="layout-main">
       @if (authService.isMockAuthenticationEnabled()) {
         <div class="alert alert-warning" role="status">{{ 'auth.mockAuthNotice' | translate }}</div>
       }
       <router-outlet></router-outlet>
       <app-scroll-to-top></app-scroll-to-top>
-    </div>
+    </main>
     <app-footer></app-footer>
   </div>
-  <div class="layout-mask animate-fadein"></div>
+  <div class="layout-mask animate-fadein" (click)="closeMenu()"></div>
 </div>

@@ -26,6 +26,7 @@ import { ThemeConfigComponent } from './components/theme-config/theme-config.com
 import { LogoComponent } from './components/logo/logo.component';
 import { UiKitModule } from '../@ui-kit/ui-kit.module';
 import { DefaultLayoutComponent } from './components/layouts/default-layout/default-layout.component';
+import { A11yModule } from '@angular/cdk/a11y';
 
 
 const data = [
@@ -57,6 +58,7 @@ const data = [
     RouterModule,
     TranslateLangModule,
     CommonModule,
+    A11yModule,
     FormsModule,
     ReactiveFormsModule,
     UiKitModule

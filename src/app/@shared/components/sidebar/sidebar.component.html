@@ -1,4 +1,19 @@
-<div class="layout-sidebar">
+<div id="primary-navigation" class="layout-sidebar"
+  [attr.inert]="layoutService.isMenuVisible() ? null : ''"
+  [attr.aria-hidden]="layoutService.isMenuVisible() ? null : 'true'"
+  [attr.role]="layoutService.isMobileMenuOpen() ? 'dialog' : null"
+  [attr.aria-modal]="layoutService.isMobileMenuOpen() ? 'true' : null"
+  [attr.aria-label]="layoutService.isMobileMenuOpen() ? 'Navigation menu' : null"
+  [cdkTrapFocus]="layoutService.isMobileMenuOpen()"
+  [cdkTrapFocusAutoCapture]="layoutService.isMobileMenuOpen()">
+  <div class="layout-sidebar-heading">
+    <span>Navigation</span>
+    <button type="button" class="layout-sidebar-close" aria-label="Close navigation"
+      cdkFocusInitial (click)="closeRequested.emit()">
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  </div>
+  <nav aria-label="Primary navigation" (click)="onNavigationClick($event)">
   <ul class="layout-menu">
     @for (item of model; track item; let i = $index) {
       @if (!item.separator) {
@@ -9,4 +24,5 @@
       }
     }
   </ul>
+  </nav>
 </div>

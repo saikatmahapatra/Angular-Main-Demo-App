@@ -35,8 +35,13 @@ export class HeaderComponent {
 
   @ViewChild('notificationDropdown') private notificationDropdown!: ElementRef<HTMLElement>;
   @ViewChild('notificationButton') private notificationButton!: ElementRef<HTMLButtonElement>;
+  @ViewChild('menuButton') private menuButton?: ElementRef<HTMLButtonElement>;
 
   constructor(public layoutService: LayoutService) {
+  }
+
+  focusMenuButton(): void {
+    this.menuButton?.nativeElement.focus();
   }
 
   @HostListener('document:click', ['$event'])

@@ -74,6 +74,14 @@ export class LayoutService {
 
   isOverlay = computed(() => this.layoutConfig().menuMode === 'overlay');
 
+  desktop = signal(this.isDesktop());
+
+  isMobileMenuOpen = computed(() => !this.desktop() && !!this.layoutState().staticMenuMobileActive);
+
+  isMenuVisible = computed(() => this.desktop()
+    ? (this.isOverlay() ? !!this.layoutState().overlayMenuActive : !this.layoutState().staticMenuDesktopInactive)
+    : !!this.layoutState().staticMenuMobileActive);
+
   transitionComplete = signal<boolean>(false);
 
   private initialized = false;
@@ -138,15 +146,13 @@ export class LayoutService {
   }
 
   onMenuToggle() {
-    if (this.isOverlay()) {
+    if (this.isDesktop() && this.isOverlay()) {
       this.layoutState.update((prev) => ({ ...prev, overlayMenuActive: !this.layoutState().overlayMenuActive }));
 
       if (this.layoutState().overlayMenuActive) {
         this.overlayOpen.next(null);
       }
-    }
-
-    if (this.isDesktop()) {
+    } else if (this.isDesktop()) {
       this.layoutState.update((prev) => ({ ...prev, staticMenuDesktopInactive: !this.layoutState().staticMenuDesktopInactive }));
     } else {
       this.layoutState.update((prev) => ({ ...prev, staticMenuMobileActive: !this.layoutState().staticMenuMobileActive }));
@@ -155,6 +161,14 @@ export class LayoutService {
         this.overlayOpen.next(null);
       }
     }
+  }
+
+  closeMenu() {
+    this.layoutState.update((prev) => ({
+      ...prev,
+      overlayMenuActive: false,
+      staticMenuMobileActive: false
+    }));
   }
 
   isDesktop() {
