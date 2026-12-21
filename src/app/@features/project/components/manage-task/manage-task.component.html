@@ -1,13 +1,19 @@
 <h1 class="page-title">Manage Tasks</h1>
 <div class="row">
   <div class="col-12">
-    <app-card>
-      <div card-header>List of Tasks</div>
-      <div card-body>
+    <app-toolbar [styleClass]="'mb-3'">
+      <ng-template #start>
         <a [routerLink]="['/project/add-task']" class="btn btn-success mb-3">
           <app-icon [name]="'add'"></app-icon>
           Add New Task
         </a>
+      </ng-template>
+    </app-toolbar>
+    <app-card>
+      <div card-header>
+        <h5 class="m-0">List of Tasks</h5>
+      </div>
+      <div card-body>
         <p-table #dt [value]="dataRow" dataKey="id" [rowHover]="true" styleClass="p-datatable-sm table-font-sm">
           <ng-template pTemplate="header">
             <tr>
@@ -77,10 +83,12 @@
           </ng-template>
         </p-table>
 
-        <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
-          (handlePageChange)="paginate($event)"></app-pagination>
-      </div> <!--/.card-body-->
-    </app-card> <!--/.card-->
+        <div card-footer>
+          <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"
+            (handlePageChange)="paginate($event)"></app-pagination>
+        </div>
+      </div>
+    </app-card>
 
   </div>
 </div>
