@@ -24,7 +24,7 @@ test('renders, sorts and pages employee records', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('http://localhost:4200/emp/view-employees');
 
-  const table = page.locator('app-data-table table');
+  const table = page.locator('app-table table');
   await expect(table.getByRole('columnheader')).toHaveText([
     'Name', 'Email', 'Emp ID', 'Designation', 'Department', 'Work Loc.', 'Phone'
   ]);
@@ -77,5 +77,5 @@ test('shows the existing empty message', async ({ page }) => {
     json: { data: { num_rows: 0, data_rows: [] } }
   }));
   await page.goto('http://localhost:4200/emp/view-employees');
-  await expect(page.locator('app-data-table')).toContainText('No records found.');
+  await expect(page.locator('app-table')).toContainText('No records found.');
 });

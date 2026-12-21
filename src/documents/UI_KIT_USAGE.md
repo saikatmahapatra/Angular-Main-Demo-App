@@ -102,7 +102,7 @@ export class OldStyleModule {}
 // - CardComponent (with directives)
 // - ChartsComponent
 // - CheckboxComponent
-// - DataTableComponent
+// - TableComponent
 // - DatePickerComponent
 // - IconComponent
 // - InputComponent

@@ -162,7 +162,7 @@ import { UiKitModule } from '@ui-kit/ui-kit.module';
 ButtonModule, CardModule, CheckboxModule, InputTextModule, TableModule, PaginatorModule, DialogModule, ToastModule, AccordionModule, DatePickerModule, SelectModule, ChartModule, FileUploadModule, and many more...
 
 ### Custom UI Wrapper Components (15+)
-AlertMessageComponent, ButtonComponent, CardComponent, ChartsComponent, CheckboxComponent, DataTableComponent, DatePickerComponent, IconComponent, InputComponent, ModalComponent, RadioButtonComponent, SelectComponent, TextAreaComponent, PaginationComponent, AccordionComponent, ToolbarComponent
+AlertMessageComponent, ButtonComponent, CardComponent, ChartsComponent, CheckboxComponent, TableComponent, DatePickerComponent, IconComponent, InputComponent, ModalComponent, RadioButtonComponent, SelectComponent, TextAreaComponent, PaginationComponent, AccordionComponent, ToolbarComponent
 
 ---
 

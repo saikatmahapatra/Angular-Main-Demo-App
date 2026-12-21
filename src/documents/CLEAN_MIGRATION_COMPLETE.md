@@ -140,7 +140,7 @@ export class MyComponent { }
 - CardComponent (with header/body/footer directives)
 - ChartsComponent
 - CheckboxComponent
-- DataTableComponent
+- TableComponent
 - DatePickerComponent
 - IconComponent
 - InputComponent
@@ -168,7 +168,7 @@ export class MyComponent { }
 ├── input/
 ├── select/
 ├── modal/
-├── data-table/
+├── table/
 ├── ...and 10+ more components
 ```
 

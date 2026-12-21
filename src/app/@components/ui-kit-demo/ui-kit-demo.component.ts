@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from
 import { FormValidationService } from '@core/services/form-validation.service';
 import { SharedModule } from '@shared/shared.module';
 import { UiKitModule } from '@ui-kit/ui-kit.module';
-import { AppDataTableAction, AppDataTableColumn } from '@ui-kit/data-table/data-table.component';
+import { TableAction, TableColumn } from '@ui-kit/table/table.component';
 import { CommonService } from '@core/services/common.service';
 import { AlertMessageService } from '@core/services/alert-message.service';
 
@@ -80,7 +80,7 @@ export class UiKitDemoComponent {
   // Form example ends here
 
   // Data table
-  readonly employeeColumns: AppDataTableColumn[] = [
+  readonly employeeColumns: TableColumn[] = [
     {
       field: 'name',
       header: 'Name',
@@ -210,13 +210,13 @@ export class UiKitDemoComponent {
     }
   ];
 
-  readonly expandedRowTableColumns: AppDataTableColumn[] = [
+  readonly expandedRowTableColumns: TableColumn[] = [
     { field: 'project', header: 'Project' },
     { field: 'role', header: 'Role' },
     { field: 'allocation', header: 'Allocation' }
   ];
 
-  readonly employeeActions: AppDataTableAction[] = [
+  readonly employeeActions: TableAction[] = [
     {
       icon: 'pi pi-eye',
       severity: 'info',

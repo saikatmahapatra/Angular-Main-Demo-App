@@ -4,9 +4,9 @@
     <app-card>
       <div card-header>List of Employees</div>
       <div card-body>
-        <app-data-table [dataValue]="empList" [columns]="employeeColumns" [dataKey]="'id'"
+        <app-table [dataRows]="empList" [columns]="employeeColumns" [dataKey]="'id'"
           [sortMode]="'single'" [emptyMessage]="'No records found.'">
-        </app-data-table>
+        </app-table>
       </div>
       <div card-footer class="d-flex gap-2 justify-content-center">
         <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"

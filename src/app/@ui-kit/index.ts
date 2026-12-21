@@ -23,7 +23,7 @@ export * from "./alert-message/alert-message.component";
 export * from "./card/card.component";
 export * from "./charts/charts.component";
 export * from "./checkbox/checkbox.component";
-export * from "./data-table/data-table.component";
+export * from "./table/table.component";
 export * from "./date-picker/date-picker.component";
 export * from "./icon/icon.component";
 export * from "./input/input.component";

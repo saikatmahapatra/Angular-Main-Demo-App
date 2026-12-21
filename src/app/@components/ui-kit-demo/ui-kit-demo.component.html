@@ -259,7 +259,7 @@
 
     <div class="my-4">
         <h3>Data Table (Sorting + Row Expansion + Actions)</h3>
-        <app-data-table [dataValue]="employeeData" [columns]="employeeColumns"
+        <app-table [dataRows]="employeeData" [columns]="employeeColumns"
             [caption]="'Employee Summary (Custom Expansion)'" [dataKey]="'id'" [expandableRows]="true"
             [sortMode]="'single'" [actions]="employeeActions">
             <!-- Custom row expansion template -->
@@ -269,7 +269,7 @@
                     {{rowData.projects | json}}
 
                     <h5>Table</h5>
-                    <app-data-table [dataValue]="rowData.projects" [columns]="expandedRowTableColumns"></app-data-table>
+                    <app-table [dataRows]="rowData.projects" [columns]="expandedRowTableColumns"></app-table>
 
                     <h5>Custom Div</h5>
                     <div>
@@ -284,7 +284,7 @@
                 </div>
             </ng-template>
             <!-- Custom row expansion template -->
-        </app-data-table>
+        </app-table>
     </div>
 
     <div class="my-4">

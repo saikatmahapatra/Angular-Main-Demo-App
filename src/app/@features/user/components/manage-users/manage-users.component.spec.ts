@@ -39,7 +39,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the selected profile and preserves the list page', () => {
-    component.userDTActions[0].onClick({ id: '42' });
+    component.userTableActions[0].onClick({ id: '42' });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/view-emp-profile', '42'], { state: { manageUserPageIndex: 2 } }
@@ -47,7 +47,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the selected employee for editing', () => {
-    component.userDTActions[1].onClick({ id: 42 });
+    component.userTableActions[1].onClick({ id: 42 });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/edit', 42], { state: { manageUserPageIndex: 2 } }
@@ -55,7 +55,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the account closure workflow without deleting immediately', () => {
-    component.userDTActions[2].onClick({ id: 42 });
+    component.userTableActions[2].onClick({ id: 42 });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/edit', 42], { state: { manageUserPageIndex: 2, closeUserAccount: true } }
@@ -63,7 +63,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('reports a missing ID instead of navigating', () => {
-    component.userDTActions[2].onClick({ id: ' ' });
+    component.userTableActions[2].onClick({ id: ' ' });
 
     expect(router.navigate).not.toHaveBeenCalled();
     expect(alerts.setAlert).toHaveBeenCalledWith(jasmine.objectContaining({ severity: 'error' }));

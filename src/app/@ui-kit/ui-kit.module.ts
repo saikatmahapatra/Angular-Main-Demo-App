@@ -71,7 +71,7 @@ import { AlertMessageComponent } from "./alert-message/alert-message.component";
 import { CardComponent, CardHeaderDirective, CardBodyDirective, CardFooterDirective } from "./card/card.component";
 import { ChartsComponent } from "./charts/charts.component";
 import { CheckboxComponent } from "./checkbox/checkbox.component";
-import { DataTableComponent } from "./data-table/data-table.component";
+import { TableComponent } from "./table/table.component";
 import { DatePickerComponent } from "./date-picker/date-picker.component";
 import { IconComponent } from "./icon/icon.component";
 import { InputComponent } from "./input/input.component";
@@ -154,7 +154,7 @@ const UI_WRAPPER_COMPONENTS = [
   CardFooterDirective,
   ChartsComponent,
   CheckboxComponent,
-  DataTableComponent,
+  TableComponent,
   DatePickerComponent,
   IconComponent,
   InputComponent,

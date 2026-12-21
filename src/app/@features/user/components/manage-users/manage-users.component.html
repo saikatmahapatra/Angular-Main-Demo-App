@@ -21,8 +21,8 @@
   <app-card>
     <div card-header>List of Employees</div>    
     <div card-body>
-      <app-data-table [dataValue]="userList" [columns]="userDTColumns" [dataKey]="'id'"
-        [expandableRows]="true" [sortMode]="'single'" [actions]="userDTActions">
+      <app-table [dataRows]="userList" [columns]="userTableColumns" [dataKey]="'id'"
+        [expandableRows]="true" [sortMode]="'single'" [actions]="userTableActions">
         <ng-template #expandedRow let-rowData>
           <!-- {{rowData | json}} -->
           <table class="table table-bordered">
@@ -106,7 +106,7 @@
             </tbody>
           </table>
         </ng-template>
-      </app-data-table>
+      </app-table>
     </div>
     <div card-footer class="d-flex gap-2 justify-content-center">
       <app-pagination [itemPerPage]="itemPerPage" [first]="first" [totalRecords]="totalRecords"

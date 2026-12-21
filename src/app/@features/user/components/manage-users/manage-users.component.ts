@@ -10,7 +10,7 @@ import { HttpParams } from '@angular/common/http';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
 import { MessageService } from 'primeng/api';
-import { AppDataTableAction, AppDataTableColumn } from '@ui-kit/index';
+import { TableAction, TableColumn } from '@ui-kit/index';
 
 @Component({
   selector: 'app-manage-users',
@@ -45,7 +45,7 @@ export class ManageUsersComponent implements OnInit {
   expandedRows = {};
 
   // Data table
-  readonly userDTColumns: AppDataTableColumn[] = [
+  readonly userTableColumns: TableColumn[] = [
     {
       field: 'user_full_name',
       header: 'Name',
@@ -85,7 +85,7 @@ export class ManageUsersComponent implements OnInit {
     }
   ];
 
-  readonly userDTActions: AppDataTableAction[] = [
+  readonly userTableActions: TableAction[] = [
     {
       icon: 'pi pi-eye',
       severity: 'info',

@@ -4,7 +4,7 @@ import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 
-export interface AppDataTableColumn {
+export interface TableColumn {
   field: string;
   displayFormatter?: (value: unknown, rowData: Record<string, unknown>) => string;
   showValueTooltip?: boolean;
@@ -19,7 +19,7 @@ export interface AppDataTableColumn {
   filterDisplay?: 'menu' | 'row' | 'column';
 }
 
-export interface AppDataTableAction {
+export interface TableAction {
   label?: string;
   icon?: string;
   severity?: 'primary' | 'secondary' | 'success' | 'info' | 'warn' | 'danger' | 'help' | 'contrast';
@@ -27,12 +27,12 @@ export interface AppDataTableAction {
   onClick: (rowData: any) => void;
 }
 @Component({
-  selector: 'app-data-table',
+  selector: 'app-table',
   standalone: true,
   imports: [CommonModule, TableModule, ButtonModule, TooltipModule],
   template: `
     <p-table
-      [value]="dataValue()"
+      [value]="dataRows()"
       [dataKey]="dataKey()"
       [rowHover]="true"
       [loading]="loading()"
@@ -171,26 +171,27 @@ export interface AppDataTableAction {
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: ``,
 })
-export class DataTableComponent {
-  dataValue = input<any[]>([]);
-  columns = input<AppDataTableColumn[]>([]);
+
+export class TableComponent {
+  dataRows = input<any[]>([]);
+  columns = input<TableColumn[]>([]);
   caption = input<string>('');
   loading = input<boolean>(false);
   expandableRows = input<boolean>(false);
   sortMode = input<'single' | 'multiple'>('single');
   dataKey = input<string>('id');
   emptyMessage = input<string>('No data found');
-  actions = input<AppDataTableAction[]>([]);
+  actions = input<TableAction[]>([]);
   tableStyle = input<{ [klass: string]: string }>({ 'min-width': '50rem' });
   size = input<'small' | 'large' | undefined>('small');
   expandedRowTableDataField = input<string>('');
-  expandedRowTableColumns = input<AppDataTableColumn[]>([]);
+  expandedRowTableColumns = input<TableColumn[]>([]);
   expandedRowEmptyMessage = input<string>('No expanded row data found');
 
   @ContentChild('expandedRow', { read: TemplateRef })
   expandedRowTemplate?: TemplateRef<unknown>;
 
-  resolveCell(rowData: Record<string, unknown>, column: AppDataTableColumn): string {
+  resolveCell(rowData: Record<string, unknown>, column: TableColumn): string {
     const value = rowData?.[column.field];
     if (column.displayFormatter) {
       return column.displayFormatter(value, rowData);
@@ -201,7 +202,7 @@ export class DataTableComponent {
     return String(value);
   }
 
-  resolveFilterDisplay(display?: AppDataTableColumn['filterDisplay']): 'menu' | 'row' {
+  resolveFilterDisplay(display?: TableColumn['filterDisplay']): 'menu' | 'row' {
     if (display === 'row' || display === 'column') {
       return 'row';
     }
@@ -227,7 +228,7 @@ export class DataTableComponent {
     return [{ value: source }];
   }
 
-  resolveExpandedColumns(rowData: Record<string, unknown>): AppDataTableColumn[] {
+  resolveExpandedColumns(rowData: Record<string, unknown>): TableColumn[] {
     const configuredColumns = this.expandedRowTableColumns();
     if (configuredColumns.length > 0) {
       return configuredColumns;
