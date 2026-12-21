@@ -183,7 +183,7 @@ export class TableComponent {
   emptyMessage = input<string>('No data found');
   actions = input<TableAction[]>([]);
   tableStyle = input<{ [klass: string]: string }>({ 'min-width': '50rem' });
-  size = input<'small' | 'large' | undefined>('small');
+  size = input<'small' | 'large' | undefined>(undefined);
   expandedRowTableDataField = input<string>('');
   expandedRowTableColumns = input<TableColumn[]>([]);
   expandedRowEmptyMessage = input<string>('No expanded row data found');
