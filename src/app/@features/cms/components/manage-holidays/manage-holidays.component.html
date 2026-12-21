@@ -47,10 +47,10 @@
           <app-select [name]="'selectedYear'" [inputId]="'selectedYear'" [options]="yearList" [(ngModel)]="selectedYear"
             [placeholder]="'Year'" [optionLabel]="'name'" [optionValue]="'id'" [showClear]="false"
             (ngModelChange)="yearChange()"></app-select>
-          @if (mode === 'update') {
+          <!-- @if (mode === 'update') {
           <button type="button" class="btn btn-success me-4" (click)="setAddMode();">
             <app-icon [name]="'add'"></app-icon> Add New Holiday</button>
-          }
+          } -->
         </div>
         <app-table [dataRows]="dataRow" [columns]="tableCols" [dataKey]="'id'" [expandableRows]="false"
           [sortMode]="'single'" [actions]="tableActions"></app-table>
