@@ -19,8 +19,9 @@
 <div class="mb">
 
   <app-card>
+    <div card-header>List of Employees</div>    
     <div card-body>
-      <app-data-table [dataValue]="userList" [columns]="userDTColumns" [caption]="'Employee Data'" [dataKey]="'id'"
+      <app-data-table [dataValue]="userList" [columns]="userDTColumns" [dataKey]="'id'"
         [expandableRows]="true" [sortMode]="'single'" [actions]="userDTActions">
         <ng-template #expandedRow let-rowData>
           <!-- {{rowData | json}} -->
