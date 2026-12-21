@@ -3,6 +3,7 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
+import { AppDataTableColumn } from '@ui-kit/index';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
@@ -23,9 +24,26 @@ export class ViewEmployeesComponent implements OnInit {
   totalRecords: number = 0;
   itemPerPage: number = 10;
   itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
+  readonly employeeColumns: AppDataTableColumn[] = [
+    { field: 'user_full_name', header: 'Name', sortable: true },
+    {
+      field: 'user_email',
+      header: 'Email',
+      sortable: true,
+      showValueTooltip: true,
+      displayFormatter: value => typeof value === 'string' ? value.slice(0, 20) + '...' : ''
+    },
+    { field: 'user_account_id', header: 'Emp ID', sortable: true },
+    { field: 'designation_name', header: 'Designation', sortable: true },
+    { field: 'department_name', header: 'Department', sortable: true },
+    { field: 'base_work_location_name', header: 'Work Loc.', sortable: true },
+    { field: 'user_phone', header: 'Phone', sortable: true }
+  ];
+
   paginate(event: any) {
     this.itemPerPage = event.rows;
     this.currentPageIndex = event.page;
+    this.first = event.first;
     this.getEmpList();
   }
   // Pagination Config
@@ -52,6 +70,7 @@ export class ViewEmployeesComponent implements OnInit {
     this.currentPageIndex = 0;
     this.totalRecords = 0;
     this.itemPerPage = 10;
+    this.first = 0;
   }
 
   getEmpList() {

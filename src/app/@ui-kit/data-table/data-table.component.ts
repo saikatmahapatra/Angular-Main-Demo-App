@@ -7,6 +7,7 @@ import { TooltipModule } from 'primeng/tooltip';
 export interface AppDataTableColumn {
   field: string;
   displayFormatter?: (value: unknown, rowData: Record<string, unknown>) => string;
+  showValueTooltip?: boolean;
   header: string;
   sortable?: boolean;
   filterable?: boolean;
@@ -122,7 +123,7 @@ export interface AppDataTableAction {
           </td>
           }
           @for (column of columns(); track column.field) {
-          <td>{{ resolveCell(rowData, column) }}</td>
+          <td [pTooltip]="column.showValueTooltip ? rowData[column.field] : undefined">{{ resolveCell(rowData, column) }}</td>
           }
           @if (actions() && actions().length > 0) {
           <td>
