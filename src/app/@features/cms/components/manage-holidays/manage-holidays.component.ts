@@ -73,6 +73,15 @@ export class ManageHolidaysComponent implements OnInit {
       header: 'Type',
       sortable: true,
       filterable: true,
+      displayFormatter: (value: unknown) => {
+        if (value === 'C') {
+          return 'Mandatory';
+        } else if (value === 'O') {
+          return 'Optional';
+        } else {
+          return value as string;
+        }
+      }
     }
   ];
 
