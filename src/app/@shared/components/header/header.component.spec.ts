@@ -11,7 +11,7 @@ describe('HeaderComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ HeaderComponent ],
-      providers: [{ provide: LayoutService, useValue: {} }],
+      providers: [{ provide: LayoutService, useValue: { isMenuVisible: () => true } }],
       schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
@@ -64,5 +64,56 @@ describe('HeaderComponent', () => {
 
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(button);
+  });
+
+  it('toggles the profile menu and closes it on outside interaction', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button[aria-label="Profile"]');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    button.click();
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(fixture.nativeElement.querySelectorAll('#header-profile a').length).toBe(3);
+    document.body.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes the profile menu on Escape and returns focus to its button', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button[aria-label="Profile"]');
+    button.click();
+    fixture.detectChanges();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('keeps the profile and notification menus mutually exclusive', () => {
+    const profile: HTMLButtonElement = fixture.nativeElement.querySelector('button[aria-label="Profile"]');
+    const notifications: HTMLButtonElement = fixture.nativeElement.querySelector('button[aria-label="Notifications"]');
+    notifications.click();
+    fixture.detectChanges();
+    profile.click();
+    fixture.detectChanges();
+    expect(component.notificationsOpen).toBeFalse();
+    expect(component.profileOpen).toBeTrue();
+
+    notifications.click();
+    fixture.detectChanges();
+    expect(component.notificationsOpen).toBeTrue();
+    expect(component.profileOpen).toBeFalse();
+  });
+
+  it('closes the profile menu when an option is selected', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button[aria-label="Profile"]');
+    button.click();
+    fixture.detectChanges();
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('#header-profile a');
+    link.click();
+    fixture.detectChanges();
+    expect(component.profileOpen).toBeFalse();
   });
 });

@@ -200,11 +200,11 @@ a {
         gap: 1rem;
     }
 
-    .layout-header-notifications {
+    .layout-header-dropdown {
         position: relative;
     }
 
-    .layout-header-notification-menu {
+    .layout-header-dropdown-menu {
         position: absolute;
         right: 0;
         top: calc(100% + 0.75rem);
@@ -216,13 +216,13 @@ a {
         box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
     }
 
-    .layout-header-notification-title {
+    .layout-header-dropdown-title {
         padding: 0.75rem 1rem;
         font-weight: 600;
         border-bottom: 1px solid var(--app-surface-border);
     }
 
-    .layout-header-notification-list {
+    .layout-header-dropdown-list {
         list-style: none;
         padding: 0;
         margin: 0;
@@ -298,7 +298,7 @@ a {
             display: inline-flex;
         }
 
-        .layout-header-notification-menu {
+        .layout-header-dropdown-menu {
             position: fixed;
             right: 1rem;
             top: 4rem;

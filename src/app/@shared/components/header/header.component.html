@@ -2,9 +2,9 @@
   <div class="layout-header">
     <div class="layout-header-logo-container">
       @if(showMenu()) {
-      <button #menuButton type="button" class="btn-header-action layout-menu-button me-4"
-        aria-label="Toggle navigation" aria-controls="primary-navigation"
-        [attr.aria-expanded]="layoutService.isMenuVisible()" (click)="layoutService.onMenuToggle()">
+      <button #menuButton type="button" class="btn-header-action layout-menu-button me-4" aria-label="Toggle navigation"
+        aria-controls="primary-navigation" [attr.aria-expanded]="layoutService.isMenuVisible()"
+        (click)="layoutService.onMenuToggle()">
         <i class="pi pi-bars" aria-hidden="true"></i>
       </button>
       }
@@ -26,20 +26,15 @@
         </div> -->
       </div>
 
-      <div #notificationDropdown class="layout-header-notifications">
-        <!-- <button #notificationButton type="button" class="btn-header-action"
-          (click)="notificationsOpen = !notificationsOpen" [attr.aria-expanded]="notificationsOpen"
-          aria-controls="header-notifications" aria-label="Notifications">
+      <div #notificationDropdown class="layout-header-dropdown">
+        <button #notificationButton type="button" class="btn-header-action" (click)="toggleNotifications()"
+          [attr.aria-expanded]="notificationsOpen" aria-controls="header-notifications" aria-label="Notifications">
           <i class="pi pi-bell" aria-hidden="true"></i>
-        </button> -->
-        <app-button #notificationButton [type]="'button'" [icon]="'pi pi-bell'" [class]="'btn-header-action'"
-          [variant]="'outlined'" (clickAction)="notificationsOpen = !notificationsOpen"
-          [attr.aria-expanded]="notificationsOpen" aria-controls="header-notifications"
-          aria-label="Notifications"></app-button>
+        </button>
         @if (notificationsOpen) {
-        <div id="header-notifications" class="layout-header-notification-menu">
-          <div class="layout-header-notification-title">Notifications</div>
-          <ul class="layout-header-notification-list" tabindex="0" aria-label="Notification messages">
+        <div id="header-notifications" class="layout-header-dropdown-menu">
+          <div class="layout-header-dropdown-title">Notifications</div>
+          <ul class="layout-header-dropdown-list" tabindex="0" aria-label="Notification messages">
             @for (notification of notifications; track $index) {
             <li>{{ notification }}</li>
             }
@@ -70,6 +65,25 @@
         </div>
       </div> -->
       <app-language-switch buttonClass="btn-header-action"></app-language-switch>
+      <div #profileDropdown class="layout-header-dropdown">
+        <button #profileButton type="button" class="btn-header-action" (click)="toggleProfile()"
+          [attr.aria-expanded]="profileOpen" aria-controls="header-profile" aria-label="Profile">
+          <i class="pi pi-user" aria-hidden="true"></i>
+        </button>
+        @if (profileOpen) {
+        <div id="header-profile" class="layout-header-dropdown-menu">
+          <div class="layout-header-dropdown-title">Profile</div>
+          <ul class="layout-header-dropdown-list" aria-label="Profile options">
+            <li><a class="dropdown-item rounded" [routerLink]="['/emp/my-profile']" (click)="profileOpen = false">My
+                Profile</a></li>
+            <li><a class="dropdown-item rounded" [routerLink]="['/emp/change-password']"
+                (click)="profileOpen = false">Change Password</a></li>
+            <li><a class="dropdown-item rounded" [routerLink]="['/auth/logout']"
+                (click)="profileOpen = false">Logout</a></li>
+          </ul>
+        </div>
+        }
+      </div>
     </div>
   </div>
 </header>

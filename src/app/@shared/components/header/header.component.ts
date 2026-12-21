@@ -15,6 +15,7 @@ export class HeaderComponent {
   items!: MenuItem[];
   showMenu = input<boolean>(true);
   notificationsOpen = false;
+  profileOpen = false;
   notifications: string[] = [
     'Your leave request has been approved.',
     'Your timesheet is due this week.',
@@ -36,6 +37,8 @@ export class HeaderComponent {
   @ViewChild('notificationDropdown') private notificationDropdown!: ElementRef<HTMLElement>;
   @ViewChild('notificationButton') private notificationButton!: ElementRef<HTMLButtonElement>;
   @ViewChild('menuButton') private menuButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('profileDropdown') private profileDropdown!: ElementRef<HTMLElement>;
+  @ViewChild('profileButton') private profileButton!: ElementRef<HTMLButtonElement>;
 
   constructor(public layoutService: LayoutService) {
   }
@@ -44,23 +47,36 @@ export class HeaderComponent {
     this.menuButton?.nativeElement.focus();
   }
 
+  toggleNotifications(): void {
+    this.notificationsOpen = !this.notificationsOpen;
+    this.profileOpen = false;
+  }
+
+  toggleProfile(): void {
+    this.profileOpen = !this.profileOpen;
+    this.notificationsOpen = false;
+  }
+
   @HostListener('document:click', ['$event'])
-  closeNotificationsOnOutsideClick(event: MouseEvent): void {
-    if (this.notificationsOpen && event.target instanceof Node &&
-        !this.notificationDropdown.nativeElement.contains(event.target)) {
+  @HostListener('document:focusin', ['$event'])
+  closeMenusOnOutsideInteraction(event: Event): void {
+    if (!(event.target instanceof Node)) return;
+    if (this.notificationsOpen && !this.notificationDropdown.nativeElement.contains(event.target)) {
       this.notificationsOpen = false;
+    }
+    if (this.profileOpen && !this.profileDropdown.nativeElement.contains(event.target)) {
+      this.profileOpen = false;
     }
   }
 
   @HostListener('document:keydown.escape')
-  closeNotificationsOnEscape(): void {
-    if (this.notificationsOpen) {
+  closeMenusOnEscape(): void {
+    if (this.profileOpen) {
+      this.profileOpen = false;
+      this.profileButton.nativeElement.focus();
+    } else if (this.notificationsOpen) {
       this.notificationsOpen = false;
       this.notificationButton.nativeElement.focus();
     }
   }
-
-  // toggleDarkMode() {
-  //   this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
-  // }
 }
