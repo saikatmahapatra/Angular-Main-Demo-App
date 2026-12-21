@@ -4,7 +4,7 @@
     <app-card>
       <div card-header>List of Contents</div>
       <div card-body>
-        <div class="d-flex gap-4 flex-wrap justify-content-between">
+        <div class="d-flex gap-3 flex-wrap justify-content-between">
           <a [routerLink]="['/cms/add']" class="btn btn-success me-2">
             <app-icon [name]="'add'"></app-icon>
             Add New Content
@@ -17,16 +17,17 @@
           [sortMode]="'single'" [actions]="tableActions">
           <ng-template #expandedRow let-rowData>
             <!-- {{rowData | json}} -->
-            <table class="table table-bordered">
-              <tbody>
-                <tr>
-                  <td class="fw-bold">Content</td>
-                  <td></td>
-                  <td class="fw-bold">Created On</td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="p-4">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <td>
+                      <div [innerHTML]="rowData?.content_text"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </ng-template>
         </app-table>
       </div>

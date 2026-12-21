@@ -68,12 +68,12 @@ export class ManageCmsComponent implements OnInit {
   ];
 
   readonly tableActions: TableAction[] = [
-    {
-      icon: 'pi pi-eye',
-      severity: 'info',
-      tooltip: 'View',
-      onClick: (row) => this.tableAction(row, 'view')
-    },
+    // {
+    //   icon: 'pi pi-eye',
+    //   severity: 'info',
+    //   tooltip: 'View',
+    //   onClick: (row) => this.tableAction(row, 'view')
+    // },
     {
       icon: 'pi pi-pencil',
       severity: 'success',
@@ -93,9 +93,10 @@ export class ManageCmsComponent implements OnInit {
     if(action === 'view') {
       console.log('View details for ID:', rowId);
     } else if(action === 'edit') {
-      console.log('Edit details for ID:', rowId);
+      this.editPost(row);
     } else {
       console.log('Delete details for ID:', rowId);
+      this.deletePost(row);
     }
   }
 
