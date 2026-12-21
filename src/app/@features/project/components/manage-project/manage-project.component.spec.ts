@@ -82,6 +82,7 @@ describe('ManageProjectComponent', () => {
 
   it('shows the existing empty message', () => {
     fixture.componentInstance.dataRow = [];
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-table tbody').textContent).toContain('No records found.');
   });
