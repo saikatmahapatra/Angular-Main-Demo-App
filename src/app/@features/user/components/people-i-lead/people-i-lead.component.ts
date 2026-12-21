@@ -2,6 +2,7 @@ import { HttpParams } from '@angular/common/http';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
+import { TableColumn } from '@ui-kit/table/table.component';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
@@ -19,6 +20,12 @@ export class PeopleILeadComponent implements OnInit {
   itemPerPage: number = 10;
   itemPerPageDropdown = [10, 20, 30, 50, 100, 150, 200];
   userList: any = [];
+  readonly tableCols: TableColumn[] = [
+    { field: 'user_full_name', header: 'Name', sortable: true },
+    { field: 'user_email', header: 'Email', sortable: true },
+    { field: 'user_phone', header: 'Phone', sortable: true },
+    { field: 'designation_name', header: 'Designation', sortable: true }
+  ];
   loading: boolean = false;
   showTableDataLoading = false;
   paginate(event: any) {
