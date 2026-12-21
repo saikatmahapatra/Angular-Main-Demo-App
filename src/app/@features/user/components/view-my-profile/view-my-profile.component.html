@@ -1,7 +1,7 @@
 <div class="profile-page">
   <h1 class="page-title">My Profile</h1>
   <app-card>
-    <div card-header><app-icon [name]="'info'"></app-icon> Information</div>
+    <div card-header><h5 class="m-0">Information</h5></div>
     <div card-body>
       <section class="profile-summary" aria-label="Employee summary">
         <div class="profile-summary__details">
@@ -31,8 +31,7 @@
 
       <div class="profile-sections">
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'user'"></app-icon>
-            Basic Info</h2>
+          <h2 class="h5">Basic Info</h2>
           <hr class="mt-0">
           <dl class="row">
             <dt class="col-md-4 col-lg-3">Employee Code</dt>
@@ -63,8 +62,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'map'"></app-icon>
-            Address</h2>
+          <h2 class="h5">Address</h2>
           <hr class="mt-0">
           @if (selfAccount && addressInfo.length < 2) { <app-button severity="success" [class]="'p-button-sm'"
             (clickAction)="navigateTo(['/emp/add-address'])">
@@ -99,8 +97,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'qualification'"></app-icon>
-            Highest Qualification</h2>
+          <h2 class="h5">Highest Qualification</h2>
           <hr class="mt-0">
           @if (selfAccount && educationInfo.length < 1) { <a [routerLink]="['/emp/add-education']"
             class="btn btn-sm btn-outline-success">
@@ -136,9 +133,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'job'"></app-icon>
-            Work Experience
-          </h2>
+          <h2 class="h5">Work Experience</h2>
           <hr class="mt-0">
           @if (selfAccount && workExp.length < 2) { <app-button severity="success" [class]="'p-button-sm'"
             (clickAction)="navigateTo(['/emp/add-work-experience'])">
@@ -182,8 +177,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
-            Payroll Info</h2>
+          <h2 class="h5">Payroll Info</h2>
           <hr class="mt-0">
           @if (selfAccount && payrollInfo.length < 1) { <app-button severity="success" [class]="'p-button-sm'"
             (clickAction)="navigateTo(['/emp/add-payroll-info'])">
@@ -222,9 +216,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
-            Emergency Contacts
-          </h2>
+          <h2 class="h5">Emergency Contacts</h2>
           <hr class="mt-0">
           @if (selfAccount && emergencyContact.length < 2) {
             <app-button severity="success" [class]="'p-button-sm'"
@@ -257,8 +249,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'users'"></app-icon>
-            Workflow Approvers</h2>
+          <h2 class="h5">Workflow Approvers</h2>
           <hr class="mt-0">
           @if (selfAccount) {
           <div>
@@ -296,7 +287,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'info'"></app-icon>
+          <h2 class="h5">
             Leave Balance</h2>
           <hr class="mt-0">
           @if (leaveBalance?.id) {
@@ -331,7 +322,7 @@
         </section>
 
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'info'"></app-icon>
+          <h2 class="h5">
             Account Information
           </h2>
           <hr class="mt-0">
@@ -368,13 +359,15 @@
             <dt class="col-md-4 col-lg-3">Date of Release</dt>
             }
             @if (userInfo?.user_status === 'A' ) {
-            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dor) |
-              date:'dd-MM-y'}}</dd>
+            <dd class="col-md-8 col-lg-9">
+              {{ $safeNavigationMigration(userInfo?.user_dor) | date:'dd-MM-y' }}
+              </dd>
             }
 
             <dt class="col-md-4 col-lg-3">Last Login</dt>
-            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy
-              h:mm:ss a'}}</dd>
+            <dd class="col-md-8 col-lg-9">
+              {{ $safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy h:mm:ss a' }}
+              </dd>
           </dl>
         </section>
       </div>

@@ -1,333 +1,327 @@
 <div class="profile-page">
-<h1 class="page-title">Profile</h1>
-<div class="back-to-page mb-3">
-  <a [routerLink]="['/emp/manage']" [state]="{ manageUserPageIndex: routedFromPageIndex }"> <app-icon
-  [name]="'chevronLeft'" [styleClass]=""></app-icon>Back </a>
-</div>
+  <h1 class="page-title">Profile</h1>
+  <div class="back-to-page mb-3">
+    <a [routerLink]="['/emp/manage']" [state]="{ manageUserPageIndex: routedFromPageIndex }"> <app-icon
+        [name]="'chevronLeft'" [styleClass]=""></app-icon>Back </a>
+  </div>
 
-    <app-card>
-      <div card-header><app-icon [name]="'info'"></app-icon> Employee Information</div>
-      <div card-body>
-        <section class="profile-summary" aria-label="Employee summary">
-          <div class="profile-summary__details">
+  <app-card>
+    <div card-header>
+      <h5 class="m-0">Employee Information</h5>
+    </div>
+    <div card-body>
+      <section class="profile-summary" aria-label="Employee summary">
+        <div class="profile-summary__details">
           <h2 class="profile-summary__name">{{userInfo?.user_full_name}}</h2>
           <div class="profile-summary__designation">{{userInfo?.designation_name}}</div>
           @if (userInfo?.user_email) {
-            <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
+          <div><a href="mailto:{{userInfo?.user_email}}">{{userInfo?.user_email}}</a></div>
           }
           <div>{{userInfo?.user_phone}}</div>
           <div class="profile-summary__status">
             @if (userInfo?.user_status === 'Y' ) {
-              <span class="badge rounded-pill bg-success">Active</span>
+            <span class="badge rounded-pill bg-success">Active</span>
             }
             @if (userInfo?.user_status === 'N' ) {
-              <span
-              class="badge rounded-pill bg-warning text-dark">Inactive</span>
+            <span class="badge rounded-pill bg-warning text-dark">Inactive</span>
             }
             @if (userInfo?.user_status === 'A' ) {
-              <span class="badge rounded-pill bg-danger">Archived</span>
+            <span class="badge rounded-pill bg-danger">Archived</span>
             }
           </div>
+        </div>
+        @if (userInfo?.id && userInfo?.user_status !== 'A') {
+        <button type="button" class="btn btn-sm btn-outline-secondary profile-summary__edit"
+          (click)="navigateTo(['/emp/edit/', $safeNavigationMigration(userInfo?.id)])"><app-icon
+            [name]="'edit'"></app-icon> Edit</button>
+        }
+      </section>
+
+      <div class="profile-sections">
+        <section class="my-3">
+          <h2 class="h5">Basic Info</h2>
+          <hr class="mt-0">
+          <dl class="row">
+            <dt class="col-md-4 col-lg-3">Employee Code</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.user_account_id}}</dd>
+            <dt class="col-md-4 col-lg-3">Designation</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.designation_name}}</dd>
+            <dt class="col-md-4 col-lg-3">Employment Type</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.employment_type_name}}</dd>
+            <dt class="col-md-4 col-lg-3">Work Location</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.base_work_location_name}}</dd>
+            <dt class="col-md-4 col-lg-3">Workspace Type</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.workspace_type_name}}</dd>
+            <dt class="col-md-4 col-lg-3">Department</dt>
+            <dd class="col-md-8 col-lg-9" [innerHTML]="userInfo?.department_name || '-'"></dd>
+            <dt class="col-md-4 col-lg-3">Date of Joining</dt>
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}}</dd>
+            <dt class="col-md-4 col-lg-3">Personal Email</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.user_email2 || '-'}}</dd>
+            <dt class="col-md-4 col-lg-3">Work Phone</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.user_phone2 || '-'}}</dd>
+            <dt class="col-md-4 col-lg-3">Date of Birth</dt>
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dob) | date:'dd/MM/yyyy'}}</dd>
+            <dt class="col-md-4 col-lg-3">Gender</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.user_gender}}</dd>
+            <dt class="col-md-4 col-lg-3">Blood Group</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.user_blood_group || '-'}}</dd>
+          </dl>
+        </section>
+
+
+
+        <section class="my-3">
+          <h2 class="h5">Address</h2>
+          <hr class="mt-0">
+          @for (addr of addressInfo; track addr) {
+          <div class="my-3">
+            <h6 class="fw-bold" [innerHTML]="getAddressType(addr.address_type)"></h6>
+            <address>
+              {{addr?.address}}, {{addr?.locality}}, {{addr?.city_name}}, {{addr?.state_name}},
+              {{addr?.zip}} <br>
+              Phone: {{addr?.phone1}} <br>
+              Landmark: {{addr?.landmark}}
+            </address>
           </div>
-          @if (userInfo?.id && userInfo?.user_status !== 'A') {
-            <button type="button" class="btn btn-sm btn-outline-secondary profile-summary__edit"
-              (click)="navigateTo(['/emp/edit/', $safeNavigationMigration(userInfo?.id)])"><app-icon [name]="'edit'"
-           ></app-icon> Edit</button>
+          }
+          @if (addressInfo.length === 0) {
+          <div class="my-3 text-muted">
+            No records found.
+          </div>
           }
         </section>
 
-        <div class="profile-sections">
+
+
         <section class="my-3">
-          <h2 class="h5"><app-icon [name]="'user'"></app-icon>
-          Basic
-        Info</h2>
-        <hr class="mt-0">
-        <dl class="row">
-          <dt class="col-md-4 col-lg-3">Employee Code</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.user_account_id}}</dd>
-          <dt class="col-md-4 col-lg-3">Designation</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.designation_name}}</dd>
-          <dt class="col-md-4 col-lg-3">Employment Type</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.employment_type_name}}</dd>
-          <dt class="col-md-4 col-lg-3">Work Location</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.base_work_location_name}}</dd>
-          <dt class="col-md-4 col-lg-3">Workspace Type</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.workspace_type_name}}</dd>
-          <dt class="col-md-4 col-lg-3">Department</dt>
-          <dd class="col-md-8 col-lg-9" [innerHTML]="userInfo?.department_name || '-'"></dd>
-          <dt class="col-md-4 col-lg-3">Date of Joining</dt>
-          <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}}</dd>
-          <dt class="col-md-4 col-lg-3">Personal Email</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.user_email2 || '-'}}</dd>
-          <dt class="col-md-4 col-lg-3">Work Phone</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.user_phone2 || '-'}}</dd>
-          <dt class="col-md-4 col-lg-3">Date of Birth</dt>
-          <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dob) | date:'dd/MM/yyyy'}}</dd>
-          <dt class="col-md-4 col-lg-3">Gender</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.user_gender}}</dd>
-          <dt class="col-md-4 col-lg-3">Blood Group</dt>
-          <dd class="col-md-8 col-lg-9">{{userInfo?.user_blood_group || '-'}}</dd>
-        </dl>
-      </section>
+          <h2 class="h5">Highest Qualification</h2>
+          <hr class="mt-0">
+          @for (education of educationInfo; track education) {
+          <div class="my-3">
+            <h6 class="fw-bold">{{education?.degree_name}};
+              {{education?.academic_to_year}}
+            </h6>
+            <div [innerHTML]="education.specialization_name"></div>
+            <div [innerHTML]="education.institute_name"></div>
+            <div>{{education.academic_marks_percentage}}%</div>
+          </div>
+          }
+          @if (educationInfo.length === 0) {
+          <div class="my-3 text-muted">
+            No records found.
+          </div>
+          }
+        </section>
+
+
+        <section class="my-3">
+          <h2 class="h5">Experience</h2>
+          <hr class="mt-0">
+          <div class="my-3">
+            <h6 class="fw-bold">{{userInfo?.designation_name}}</h6>
+            <div [innerHTML]="orgName"></div>
+            <div class="text-muted">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}} -
+              {{userInfo?.user_dor ?
+              (userInfo.user_dor| date: 'dd/MM/yyyy') : 'Present'}}
+            </div>
+          </div>
+          @for (exp of workExp; track exp) {
+          <div class="my-3">
+            <h6 class="fw-bold">{{exp?.designation_name}}</h6>
+            <div>
+              <span [innerHTML]="exp.company_name"></span>
+              @if (exp.job_location_name) {
+              <span>, </span>
+              }
+              <span [innerHTML]="exp.job_location_name"></span>
+            </div>
+            <div class="text-muted">{{$safeNavigationMigration(exp?.from_date) | date: 'dd/MM/yyyy'}} -
+              {{$safeNavigationMigration(exp?.to_date) | date:
+              'dd/MM/yyyy'}}
+            </div>
+          </div>
+          }
+          @if (payrollInfo.workExp === 0) {
+          <div class="my-3 text-muted">
+            No records found.
+          </div>
+          }
+        </section>
 
 
 
-      <section class="my-3">
-        <h2 class="h5"><app-icon [name]="'map'"></app-icon>
-      Address</h2>
-      <hr class="mt-0">
-      @for (addr of addressInfo; track addr) {
-        <div class="my-3">
-          <h6 class="fw-bold" [innerHTML]="getAddressType(addr.address_type)"></h6>
-          <address>
-            {{addr?.address}}, {{addr?.locality}}, {{addr?.city_name}}, {{addr?.state_name}},
-            {{addr?.zip}} <br>
-            Phone: {{addr?.phone1}} <br>
-            Landmark: {{addr?.landmark}}
-          </address>
-        </div>
-      }
-      @if (addressInfo.length === 0) {
-        <div class="my-3 text-muted">
-          No records found.
-        </div>
-      }
-    </section>
+        <section class="my-3">
+          <h2 class="h5">Payroll Info</h2>
+          <hr class="mt-0">
+          <div class="my-3">
+            <dl class="row">
+              <dt class="col-md-4 col-lg-3">PAN No</dt>
+              <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_pan_no : '-'}}</dd>
+              <dt class="col-md-4 col-lg-3">UAN No</dt>
+              <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_uan_no : '-'}}</dd>
+            </dl>
+          </div>
+          @for (payroll of payrollInfo; track payroll) {
+          <div class="my-3">
+            <h6 class="fw-bold">{{payroll?.bank_name}}</h6>
+            <div [innerHTML]="payroll.bank_account_no"></div>
+            <div class="text-muted" [innerHTML]="payroll.ifsc_code"></div>
+          </div>
+          }
+          @if (payrollInfo.length === 0) {
+          <div class="my-3 text-muted">
+            No records found.
+          </div>
+          }
+        </section>
 
 
+        <section class="my-3">
+          <h2 class="h5">Emergency Contacts</h2>
+          <hr class="mt-0">
+          @for (contact of emergencyContact; track contact) {
+          <div class="my-3">
+            <h6 class="fw-bold">{{contact?.contact_person_name}}</h6>
+            <div class="text-muted" [innerHTML]="contact.relationship"></div>
+            <div>{{contact?.contact_person_address}}</div>
+            <div>Phone: {{contact?.contact_person_phone1}}</div>
+          </div>
+          }
+          @if (emergencyContact.length === 0) {
+          <div class="my-3 text-muted">
+            No records found.
+          </div>
+          }
+        </section>
 
-    <section class="my-3">
-      <h2 class="h5"><app-icon [name]="'qualification'"
-     ></app-icon>
-      Highest Qualification</h2>
-    <hr class="mt-0">
-    @for (education of educationInfo; track education) {
-      <div class="my-3">
-        <h6 class="fw-bold">{{education?.degree_name}};
-          {{education?.academic_to_year}}
-        </h6>
-        <div [innerHTML]="education.specialization_name"></div>
-        <div [innerHTML]="education.institute_name"></div>
-        <div>{{education.academic_marks_percentage}}%</div>
+        <section class="my-3">
+          <h2 class="h5">Workflow Approvers</h2>
+          <hr class="mt-0">
+          <dl class="row mt-4">
+            <dt class="col-md-4 col-lg-3">L1 Workflow Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.user_supervisor_id ? ($safeNavigationMigration(approvers?.supervisor_name) + ' ('+$safeNavigationMigration(approvers?.supervisor_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">L2 Workflow Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.director_name ? ($safeNavigationMigration(approvers?.director_name) + ' ('+$safeNavigationMigration(approvers?.director_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">HR Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.hr_name ? ($safeNavigationMigration(approvers?.hr_name) + ' ('+$safeNavigationMigration(approvers?.hr_email)+')'):  '-'">
+              </div>
+            </dd>
+            <dt class="col-md-4 col-lg-3">Finance Approver</dt>
+            <dd class="col-md-8 col-lg-9">
+              <div
+                [innerHTML]="approvers?.finance_name ? ($safeNavigationMigration(approvers?.finance_name) + ' ('+$safeNavigationMigration(approvers?.finance_email)+')'):  '-'">
+              </div>
+            </dd>
+          </dl>
+        </section>
+
+
+        <section class="my-3">
+          <h2 class="h5">Leave Balance</h2>
+          <hr class="mt-0">
+          @if (!leaveBalance?.id) {
+          <div class="my-3 text-muted">
+            <app-icon [name]="'info'"></app-icon> Leave balance is not configured. Click on "Edit Profile" to
+            add/update
+            leave balance.
+          </div>
+          }
+          @if (leaveBalance?.id) {
+          <dl class="row">
+            <dt class="col-md-3">Casual Leave (CL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.cl ? $safeNavigationMigration(leaveBalance?.cl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Sick Leave (SL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.sl ? $safeNavigationMigration(leaveBalance?.sl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Privileged Leave (PL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.pl ? $safeNavigationMigration(leaveBalance?.pl) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Optional Leave (OL)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.ol ? $safeNavigationMigration(leaveBalance?.ol) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Comp. Off (CO)</dt>
+            <dd class="col-md-3">
+              <span [innerHTML]="leaveBalance?.co ? $safeNavigationMigration(leaveBalance?.co) : '-'"></span>
+            </dd>
+            <dt class="col-md-3">Leave Balance updated on</dt>
+            <dd class="col-md-3">
+              @if (leaveBalance?.leave_balance_updated_on) {
+              <span>
+                {{$safeNavigationMigration(leaveBalance?.leave_balance_updated_on) | date: 'dd/MM/yyyy h:mm:ss a'}}
+              </span>
+              }
+            </dd>
+          </dl>
+          }
+        </section>
+
+
+        <section class="my-3">
+          <h2 class="h5">Account Information</h2>
+          <hr class="mt-0">
+          <dl class="row">
+            <dt class="col-md-4 col-lg-3">Account Status</dt>
+            <dd class="col-md-8 col-lg-9">
+              @if (userInfo?.user_status === 'Y' ) {
+              <span class="badge rounded-pill bg-success">Active</span>
+              }
+              @if (userInfo?.user_status === 'N' ) {
+              <span class="badge rounded-pill bg-warning text-dark">Inactive</span>
+              }
+              @if (userInfo?.user_status === 'A' ) {
+              <span class="badge rounded-pill bg-danger">Archived</span>
+              }
+            </dd>
+            <dt class="col-md-4 col-lg-3">Status Updated On</dt>
+            <dd class="col-md-8 col-lg-9">
+              {{$safeNavigationMigration(userInfo?.user_status_updated_on) | date:
+              'dd/MM/yyyy h:mm:ss a'}}
+              @if ($safeNavigationMigration(userInfo?.user_status_updated_on) === null) {
+              <span>-</span>
+              }
+            </dd>
+
+            <dt class="col-md-4 col-lg-3">Permitted Role/Access</dt>
+            <dd class="col-md-8 col-lg-9">{{userInfo?.role_name}}</dd>
+
+            <dt class="col-md-4 col-lg-3">User Since</dt>
+            <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_created_on) | date: 'dd/MM/yyyy
+              h:mm:ss a'}}</dd>
+
+            @if (userInfo?.user_status === 'A' ) {
+            <dt class="col-md-4 col-lg-3">Date of Release</dt>
+            }
+            @if (userInfo?.user_status === 'A' ) {
+            <dd class="col-md-8 col-lg-9">
+              {{$safeNavigationMigration(userInfo?.user_dor) |
+              date:'dd/MM/yyyy'}}
+            </dd>
+            }
+
+            <dt class="col-md-4 col-lg-3">Last Login</dt>
+            <dd class="col-md-8 col-lg-9">
+              {{ $safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy
+              h:mm:ss a'}}
+            </dd>
+          </dl>
+        </section>
       </div>
-    }
-    @if (educationInfo.length === 0) {
-      <div class="my-3 text-muted">
-        No records found.
-      </div>
-    }
-  </section>
-
-
-  <section class="my-3">
-    <h2 class="h5"><app-icon [name]="'job'"></app-icon> Work
-    Experience
-  </h2>
-  <hr class="mt-0">
-  <div class="my-3">
-    <h6 class="fw-bold">{{userInfo?.designation_name}}</h6>
-    <div [innerHTML]="orgName"></div>
-    <div class="text-muted">{{$safeNavigationMigration(userInfo?.user_doj) | date:'dd/MM/yyyy'}} - {{userInfo?.user_dor ?
-      (userInfo.user_dor| date: 'dd/MM/yyyy') : 'Present'}}
     </div>
-  </div>
-  @for (exp of workExp; track exp) {
-    <div class="my-3">
-      <h6 class="fw-bold">{{exp?.designation_name}}</h6>
-      <div>
-        <span [innerHTML]="exp.company_name"></span>
-        @if (exp.job_location_name) {
-          <span>, </span>
-        }
-        <span [innerHTML]="exp.job_location_name"></span>
-      </div>
-      <div class="text-muted">{{$safeNavigationMigration(exp?.from_date) | date: 'dd/MM/yyyy'}} - {{$safeNavigationMigration(exp?.to_date) | date:
-        'dd/MM/yyyy'}}
-      </div>
-    </div>
-  }
-  @if (payrollInfo.workExp === 0) {
-    <div class="my-3 text-muted">
-      No records found.
-    </div>
-  }
-</section>
-
-
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'currency'"></app-icon>
-Payroll Info</h2>
-<hr class="mt-0">
-<div class="my-3">
-  <dl class="row">
-    <dt class="col-md-4 col-lg-3">PAN No</dt>
-    <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_pan_no : '-'}}</dd>
-    <dt class="col-md-4 col-lg-3">UAN No</dt>
-    <dd class="col-md-8 col-lg-9">{{userGovtIds ? userGovtIds[0]?.user_uan_no : '-'}}</dd>
-  </dl>
-</div>
-@for (payroll of payrollInfo; track payroll) {
-  <div class="my-3">
-    <h6 class="fw-bold">{{payroll?.bank_name}}</h6>
-    <div [innerHTML]="payroll.bank_account_no"></div>
-    <div class="text-muted" [innerHTML]="payroll.ifsc_code"></div>
-  </div>
-}
-@if (payrollInfo.length === 0) {
-  <div class="my-3 text-muted">
-    No records found.
-  </div>
-}
-</section>
-
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'heart'"></app-icon>
-  Emergency Contacts
-</h2>
-<hr class="mt-0">
-@for (contact of emergencyContact; track contact) {
-  <div class="my-3">
-    <h6 class="fw-bold">{{contact?.contact_person_name}}</h6>
-    <div class="text-muted" [innerHTML]="contact.relationship"></div>
-    <div>{{contact?.contact_person_address}}</div>
-    <div>Phone: {{contact?.contact_person_phone1}}</div>
-  </div>
-}
-@if (emergencyContact.length === 0) {
-  <div class="my-3 text-muted">
-    No records found.
-  </div>
-}
-</section>
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'users'"></app-icon>
-Workflow Approvers</h2>
-<hr class="mt-0">
-<dl class="row mt-4">
-  <dt class="col-md-4 col-lg-3">L1 Workflow Approver</dt>
-  <dd class="col-md-8 col-lg-9">
-    <div
-      [innerHTML]="approvers?.user_supervisor_id ? ($safeNavigationMigration(approvers?.supervisor_name) + ' ('+$safeNavigationMigration(approvers?.supervisor_email)+')'):  '-'">
-    </div>
-  </dd>
-  <dt class="col-md-4 col-lg-3">L2 Workflow Approver</dt>
-  <dd class="col-md-8 col-lg-9">
-    <div
-      [innerHTML]="approvers?.director_name ? ($safeNavigationMigration(approvers?.director_name) + ' ('+$safeNavigationMigration(approvers?.director_email)+')'):  '-'">
-    </div>
-  </dd>
-  <dt class="col-md-4 col-lg-3">HR Approver</dt>
-  <dd class="col-md-8 col-lg-9">
-    <div [innerHTML]="approvers?.hr_name ? ($safeNavigationMigration(approvers?.hr_name) + ' ('+$safeNavigationMigration(approvers?.hr_email)+')'):  '-'">
-    </div>
-  </dd>
-  <dt class="col-md-4 col-lg-3">Finance Approver</dt>
-  <dd class="col-md-8 col-lg-9">
-    <div
-      [innerHTML]="approvers?.finance_name ? ($safeNavigationMigration(approvers?.finance_name) + ' ('+$safeNavigationMigration(approvers?.finance_email)+')'):  '-'">
-    </div>
-  </dd>
-</dl>
-</section>
-
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
-  Leave
-Balance</h2>
-<hr class="mt-0">
-@if (!leaveBalance?.id) {
-  <div class="my-3 text-muted">
-    <app-icon [name]="'info'"></app-icon> Leave balance is not configured. Click on "Edit Profile" to
-    add/update
-    leave balance.
-  </div>
-}
-@if (leaveBalance?.id) {
-  <dl class="row">
-    <dt class="col-md-3">Casual Leave (CL)</dt>
-    <dd class="col-md-3">
-      <span [innerHTML]="leaveBalance?.cl ? $safeNavigationMigration(leaveBalance?.cl) : '-'"></span>
-    </dd>
-    <dt class="col-md-3">Sick Leave (SL)</dt>
-    <dd class="col-md-3">
-      <span [innerHTML]="leaveBalance?.sl ? $safeNavigationMigration(leaveBalance?.sl) : '-'"></span>
-    </dd>
-    <dt class="col-md-3">Privileged Leave (PL)</dt>
-    <dd class="col-md-3">
-      <span [innerHTML]="leaveBalance?.pl ? $safeNavigationMigration(leaveBalance?.pl) : '-'"></span>
-    </dd>
-    <dt class="col-md-3">Optional Leave (OL)</dt>
-    <dd class="col-md-3">
-      <span [innerHTML]="leaveBalance?.ol ? $safeNavigationMigration(leaveBalance?.ol) : '-'"></span>
-    </dd>
-    <dt class="col-md-3">Comp. Off (CO)</dt>
-    <dd class="col-md-3">
-      <span [innerHTML]="leaveBalance?.co ? $safeNavigationMigration(leaveBalance?.co) : '-'"></span>
-    </dd>
-    <dt class="col-md-3">Leave Balance updated on</dt>
-    <dd class="col-md-3">
-      @if (leaveBalance?.leave_balance_updated_on) {
-        <span>
-          {{$safeNavigationMigration(leaveBalance?.leave_balance_updated_on) | date: 'dd/MM/yyyy h:mm:ss a'}}
-        </span>
-      }
-    </dd>
-  </dl>
-}
-</section>
-
-
-<section class="my-3">
-  <h2 class="h5"><app-icon [name]="'info'"></app-icon>
-  Account Information
-</h2>
-<hr class="mt-0">
-<dl class="row">
-  <dt class="col-md-4 col-lg-3">Account Status</dt>
-  <dd class="col-md-8 col-lg-9">
-    @if (userInfo?.user_status === 'Y' ) {
-      <span class="badge rounded-pill bg-success">Active</span>
-    }
-    @if (userInfo?.user_status === 'N' ) {
-      <span
-      class="badge rounded-pill bg-warning text-dark">Inactive</span>
-    }
-    @if (userInfo?.user_status === 'A' ) {
-      <span class="badge rounded-pill bg-danger">Archived</span>
-    }
-  </dd>
-  <dt class="col-md-4 col-lg-3">Status Updated On</dt>
-  <dd class="col-md-8 col-lg-9">
-    {{$safeNavigationMigration(userInfo?.user_status_updated_on) | date:
-    'dd/MM/yyyy h:mm:ss a'}}
-    @if ($safeNavigationMigration(userInfo?.user_status_updated_on) === null) {
-      <span>-</span>
-    }
-  </dd>
-
-  <dt class="col-md-4 col-lg-3">Permitted Role/Access</dt>
-  <dd class="col-md-8 col-lg-9">{{userInfo?.role_name}}</dd>
-
-  <dt class="col-md-4 col-lg-3">User Since</dt>
-  <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_created_on) | date: 'dd/MM/yyyy h:mm:ss a'}}</dd>
-
-  @if (userInfo?.user_status === 'A' ) {
-    <dt class="col-md-4 col-lg-3">Date of Release</dt>
-  }
-  @if (userInfo?.user_status === 'A' ) {
-    <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_dor) |
-    date:'dd/MM/yyyy'}}</dd>
-  }
-
-  <dt class="col-md-4 col-lg-3">Last Login</dt>
-  <dd class="col-md-8 col-lg-9">{{$safeNavigationMigration(userInfo?.user_login_date_time) | date: 'dd/MM/yyyy h:mm:ss a'}}</dd>
-</dl>
-</section>
-</div>
-</div>
-</app-card>
+  </app-card>
 </div>
