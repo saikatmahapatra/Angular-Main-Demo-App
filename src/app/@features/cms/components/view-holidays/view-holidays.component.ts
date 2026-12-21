@@ -3,14 +3,15 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
+import { TableColumn } from '@ui-kit/table/table.component';
 import { MyAppConfig } from 'src/app/app.config';
 
 @Component({
-    selector: 'app-view-holidays',
-    templateUrl: './view-holidays.component.html',
-    styleUrls: ['./view-holidays.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-view-holidays',
+  templateUrl: './view-holidays.component.html',
+  styleUrls: ['./view-holidays.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class ViewHolidaysComponent implements OnInit {
   startYear: number = 2019;
@@ -31,16 +32,48 @@ export class ViewHolidaysComponent implements OnInit {
   }
   // Pagination Config
   showTableDataLoading = false;
+
+  // Data table
+  readonly tableCols: TableColumn[] = [
+    {
+      field: 'holiday_date',
+      header: 'Date',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'holiday_description',
+      header: 'Description',
+      sortable: true,
+      filterable: true,
+    },
+    {
+      field: 'holiday_type',
+      header: 'Type',
+      sortable: true,
+      filterable: true,
+      displayFormatter: (value: unknown) => {
+        if (value === 'C') {
+          return 'Mandatory';
+        } else if (value === 'O') {
+          return 'Optional';
+        } else {
+          return value as string;
+        }
+      }
+    }
+  ];
+
   constructor(
     private commonSvc: CommonService,
     public apiSvc: ApiService,
     private alertMessageService: AlertMessageService
   ) {
     this.commonSvc.setTitle('Holidays');
-   }
+  }
 
   ngOnInit(): void {
-    for(let y = this.startYear; y <= this.endYear; y++) {
+    for (let y = this.startYear; y <= this.endYear; y++) {
       this.yearList.push({ id: y, name: y });
     }
     this.getHolidays();
@@ -48,7 +81,7 @@ export class ViewHolidaysComponent implements OnInit {
 
   getHolidays() {
     let params = new HttpParams();
-    if(this.selectedYear) {
+    if (this.selectedYear) {
       params = params.append('year', this.selectedYear)
     }
     params = params.append('perPage', String(this.itemPerPage));
