@@ -80,10 +80,10 @@ describe('ManageProjectComponent', () => {
     expect(options.params.get('perPage')).toBe('10');
   });
 
-  it('shows the existing empty message', () => {
+  it('shows the shared table empty message', () => {
     fixture.componentInstance.dataRow = [];
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('app-table tbody').textContent).toContain('No records found.');
+    expect(fixture.nativeElement.querySelector('app-table tbody').textContent).toContain('No data found');
   });
 });
