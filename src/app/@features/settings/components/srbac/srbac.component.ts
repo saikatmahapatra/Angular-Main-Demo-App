@@ -5,6 +5,7 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
 import { MyAppConfig } from 'src/app/app.config';
+import { TableColumn } from '@ui-kit/table/table.component';
 
 @Component({
     selector: 'app-srbac',
@@ -17,6 +18,11 @@ export class SrbacComponent implements OnInit {
 
   dataRoles: any;
   dataPermissions: any;
+
+  readonly tableCols: TableColumn[] = [
+    { field: 'role_name', header: 'Role Name' },
+    { field: 'role_status', header: 'Status' }
+  ];
 
   submitted = false;
   loading = false;
