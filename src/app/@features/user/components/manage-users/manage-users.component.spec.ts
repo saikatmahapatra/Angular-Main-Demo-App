@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { UntypedFormBuilder } from '@angular/forms';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
-import { MessageService } from 'primeng/api';
 import { AlertMessageService } from '@core/services/alert-message.service';
 import { ApiService } from '@core/services/api.service';
 import { CommonService } from '@core/services/common.service';
@@ -28,7 +27,7 @@ describe('ManageUsersComponent actions', () => {
         { provide: AlertMessageService, useValue: alerts },
         { provide: Router, useValue: router },
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({})) } },
-        { provide: MessageService, useValue: jasmine.createSpyObj('MessageService', ['add']) }
+        //{ provide: MessageService, useValue: jasmine.createSpyObj('MessageService', ['add']) }
       ]
     }).overrideComponent(ManageUsersComponent, { set: { template: '', providers: [] } }).compileComponents();
 
@@ -39,7 +38,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the selected profile and preserves the list page', () => {
-    component.userTableActions[0].onClick({ id: '42' });
+    component.tableActions[0].onClick({ id: '42' });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/view-emp-profile', '42'], { state: { manageUserPageIndex: 2 } }
@@ -47,7 +46,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the selected employee for editing', () => {
-    component.userTableActions[1].onClick({ id: 42 });
+    component.tableActions[1].onClick({ id: 42 });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/edit', 42], { state: { manageUserPageIndex: 2 } }
@@ -55,7 +54,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('opens the account closure workflow without deleting immediately', () => {
-    component.userTableActions[2].onClick({ id: 42 });
+    component.tableActions[2].onClick({ id: 42 });
 
     expect(router.navigate).toHaveBeenCalledOnceWith(
       ['/emp/edit', 42], { state: { manageUserPageIndex: 2, closeUserAccount: true } }
@@ -63,7 +62,7 @@ describe('ManageUsersComponent actions', () => {
   });
 
   it('reports a missing ID instead of navigating', () => {
-    component.userTableActions[2].onClick({ id: ' ' });
+    component.tableActions[2].onClick({ id: ' ' });
 
     expect(router.navigate).not.toHaveBeenCalled();
     expect(alerts.setAlert).toHaveBeenCalledWith(jasmine.objectContaining({ severity: 'error' }));
