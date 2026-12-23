@@ -3,7 +3,7 @@
   <div class="col-md-12">
     <app-card>
       <div card-header>
-        <h5 class="m-0">Search</h5>
+        <h5 class="card-title m-0">Search</h5>
       </div>
       <div card-body>
         <h6 class="fw-bold"><app-icon [name]="'info'"></app-icon> Information:</h6>
@@ -52,7 +52,7 @@
 
     <app-card [styleClass]="'my-3'">
       <div card-header>
-        <h5 class="m-0">Timesheet Report Data</h5>
+        <h5 class="card-title m-0">Timesheet Report Data</h5>
       </div>
       <div card-body>
         <app-button (clickAction)="exportToExcel()" [disabled]="timesheetData.length <= 0">

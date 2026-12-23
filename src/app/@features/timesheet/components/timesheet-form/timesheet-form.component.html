@@ -3,7 +3,7 @@
 <div class="row mt-3">
   <div class="col-md-12">
     <app-card>
-      <div card-header><h5 class="m-0">Timesheet Form</h5></div>
+      <div card-header><h5 class="card-title m-0">Timesheet Form</h5></div>
       <div card-body>
         <form [formGroup]="myForm" class="form app-form" (ngSubmit)="onSubmit()">
           <input type="hidden" formControlName="id">
@@ -82,7 +82,7 @@
   </app-card>
 
   <app-card [styleClass]="'my-3'">
-    <div card-header><h5 class="m-0">Work Log - {{monthName}}, {{year}}</h5></div>
+    <div card-header><h5 class="card-title m-0">Work Log - {{monthName}}, {{year}}</h5></div>
     <div card-body>
       <app-view-timesheet [timeSheetLogData]="timesheetData"
       (recordDeleted)="isDeleteComplete($event)"></app-view-timesheet>
