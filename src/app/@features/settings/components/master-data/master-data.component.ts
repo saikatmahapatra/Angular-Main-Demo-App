@@ -221,8 +221,8 @@ export class MasterDataComponent {
 
   onSubmit() {
     this.submitted = true;
-    this.loading = true;
     if (this.myForm.valid && this.myForm.get('action')?.value === 'add') {
+      this.loading = true;
       this.apiSvc.post(MyAppConfig.apiUrl.addMasterData, this.myForm.value).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message }, true);
@@ -234,6 +234,7 @@ export class MasterDataComponent {
       });
     }
     else if (this.myForm.valid && this.myForm.get('action')?.value === 'edit' && this.myForm.get('id')?.value) {
+      this.loading = true;
       this.apiSvc.put(MyAppConfig.apiUrl.updateMasterData, this.myForm.value).subscribe({
         next: (response: any) => {
           this.alertMessageService.setAlert({ severity: 'success', summary: 'Success', detail: response.message }, true);
@@ -250,7 +251,6 @@ export class MasterDataComponent {
     }
 
   }
-
   setAddMode() {
     this.formTitle = "Add Master Data";
     this.buttonText = "Submit";
