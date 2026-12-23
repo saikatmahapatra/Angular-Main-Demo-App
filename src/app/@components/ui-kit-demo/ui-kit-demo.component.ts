@@ -18,6 +18,8 @@ import { AlertMessageService } from '@core/services/alert-message.service';
 })
 export class UiKitDemoComponent {
   showModal = false;
+  showDeleteConfirmation = false;
+  deleteConfirmed = false;
 
   constructor(
     private fb: UntypedFormBuilder,

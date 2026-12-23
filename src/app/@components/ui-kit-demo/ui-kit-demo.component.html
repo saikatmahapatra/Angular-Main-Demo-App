@@ -182,9 +182,24 @@
             </div>
             <div modal-footer class="d-flex flex-wrap gap-2 justify-content-end">
                 <app-button [severity]="'secondary'" (clickAction)="closeModal()">Close</app-button>
-                <app-button (clickAction)="closeModal()">Confirm</app-button>
+                <app-button (clickAction)="closeModal()">Save</app-button>
             </div>
         </app-modal>
+    </div>
+
+    <div class="my-4">
+        <h3>Confirmation Modal</h3>
+        <app-button severity="danger" (clickAction)="showDeleteConfirmation = true">Delete Sample Item</app-button>
+        <app-confirm-modal [(visible)]="showDeleteConfirmation"
+            header="Delete sample item?"
+            message="This is a demo. No actual data will be deleted."
+            confirmLabel="Delete"
+            confirmSeverity="danger"
+            (confirmed)="deleteConfirmed = true">
+        </app-confirm-modal>
+        @if (deleteConfirmed) {
+            <p class="mt-2" role="status">Delete confirmed (demo only).</p>
+        }
     </div>
 
     <div class="my-4">
