@@ -1,22 +1,17 @@
 <h1 class="page-title">{{title}}</h1>
 <div class="row">
   <div class="col-12">
-    <app-card>
+    @if (!isHistoryPage) {
+    <app-card [styleClass]="'mb-3'">
       <div card-header>
-        <h5>Online Leave Applications</h5>
+        <h5 class="m-0">Search Leave Applications</h5>
       </div>
       <div card-body>
         @if (helpInfoMessage) {
-        <div class="mb-3">
+        <p class="mb-3">
           <app-icon [name]="'info'"></app-icon> {{helpInfoMessage}}
-        </div>
+        </p>
         }
-
-        @if (isHistoryPage) {
-        <app-button severity="success" (clickAction)="navigateTo('/leave/apply')" class="me-2">
-          <app-icon [name]="'send'" [styleClass]=""></app-icon>Add Leave</app-button>
-        }
-        @if (!isHistoryPage) {
         <form [formGroup]="searchForm" class="form app-form my-3" (ngSubmit)="onSubmit()">
           <input type="hidden" value="search" formControlName="action">
           <input type="hidden" value="manage" formControlName="pageName">
@@ -41,6 +36,17 @@
             </div>
           </div>
         </form>
+      </div>
+    </app-card>
+    }
+    <app-card>
+      <div card-header>
+        <h5 class="m-0">Leave Applications</h5>
+      </div>
+      <div card-body>
+        @if (isHistoryPage) {
+        <app-button [severity]="'success'" [class]="'mb-3'" (clickAction)="navigateTo('/leave/apply')">
+          <app-icon [name]="'send'"></app-icon>Apply Leave</app-button>
         }
 
         <app-table [dataRows]="dataRow" [columns]="tableCols" [dataKey]="'id'" [actions]="tableActions">
