@@ -23,6 +23,7 @@ import { TableComponent } from './table/table.component';
     <app-date-picker [inline]="true">
       <ng-template #date let-date><span class="custom-date">{{ date.day }}</span></ng-template>
     </app-date-picker>
+    <app-date-picker [inline]="true" styleClass="default-date-picker" />
     <app-modal [visible]="true" header="Dialog header" [appendTo]="'self'">
       Dialog body
       <div modal-footer>Dialog footer</div>
@@ -77,6 +78,9 @@ describe('PrimeNG 22 wrapper integration', () => {
 
   it('renders projected custom dates and table templates and actions', () => {
     expect(fixture.nativeElement.querySelector('p-datepicker .custom-date')).not.toBeNull();
+    const defaultPicker: HTMLElement = fixture.nativeElement.querySelector('p-datepicker.default-date-picker');
+    expect(defaultPicker.querySelector('.custom-date')).toBeNull();
+    expect(defaultPicker.textContent).toMatch(/\d/);
 
     const table = fixture.nativeElement.querySelector('p-table');
     expect(table.textContent).toContain('People');

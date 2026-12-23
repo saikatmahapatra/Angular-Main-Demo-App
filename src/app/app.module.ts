@@ -89,7 +89,10 @@ export function initializeApp(configService: ConfigService) {
     provideAppInitializer(() => initializeLanguage(inject(TranslateService))),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
-    providePrimeNG({ theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } } }),
+    providePrimeNG({
+      theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } },
+      license: 'YOUR_LICENSE_KEY_HERE'
+    }),
     MessageService
   ],
 })
