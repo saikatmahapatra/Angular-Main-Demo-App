@@ -28,6 +28,7 @@ export * from "./date-picker/date-picker.component";
 export * from "./icon/icon.component";
 export * from "./input/input.component";
 export * from "./modal/modal.component";
+export * from "./confirm-modal/confirm-modal.component";
 export * from "./radio-button/radio-button.component";
 export * from "./select/select.component";
 export * from "./text-area/text-area.component";

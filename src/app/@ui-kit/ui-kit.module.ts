@@ -76,6 +76,7 @@ import { DatePickerComponent } from "./date-picker/date-picker.component";
 import { IconComponent } from "./icon/icon.component";
 import { InputComponent } from "./input/input.component";
 import { ModalComponent, ModalFooterDirective, ModalHeaderDirective } from "./modal/modal.component";
+import { ConfirmModalComponent } from "./confirm-modal/confirm-modal.component";
 import { RadioButtonComponent } from "./radio-button/radio-button.component";
 import { SelectComponent } from "./select/select.component";
 import { TextAreaComponent } from "./text-area/text-area.component";
@@ -161,6 +162,7 @@ const UI_WRAPPER_COMPONENTS = [
   ModalComponent,
   ModalFooterDirective,
   ModalHeaderDirective,
+  ConfirmModalComponent,
   RadioButtonComponent,
   SelectComponent,
   TextAreaComponent,
