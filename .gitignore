@@ -49,3 +49,4 @@ package-lock.json
 /test-results/
 /playwright-report/
 /playwright/.cache/
+/src/app/primeui-license.local.ts
