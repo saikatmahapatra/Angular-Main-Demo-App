@@ -9,7 +9,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
-  HTTP_INTERCEPTORS,
   HttpClient,
   provideHttpClient,
   withInterceptorsFromDi,
@@ -19,7 +18,6 @@ import { AppComponent } from './app.component';
 import { CoreModule } from './@core/core.module';
 import { SharedModule } from './@shared/shared.module';
 import { AppRoutingModule } from './app-routing.module';
-import { AuthInterceptor } from './@core/interceptors/auth.interceptor';
 import { ConfigService } from './@core/services/config.service';
 import { ErrorPageNotFoundComponent } from './@components/error-page-not-found/error-page-not-found.component';
 import { ErrorUnauthorizedComponent } from './@components/error-unauthorized/error-unauthorized.component';
@@ -88,7 +86,6 @@ export function initializeApp(configService: ConfigService) {
       return initializerFn();
     }),
     provideAppInitializer(() => initializeLanguage(inject(TranslateService))),
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     providePrimeNG({
       theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } },
