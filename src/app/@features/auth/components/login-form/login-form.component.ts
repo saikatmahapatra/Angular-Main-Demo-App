@@ -126,7 +126,6 @@ export class LoginFormComponent implements OnInit {
         },
         error: () => {
           this.loading = false;
-          this.alertMessageService.setAlert({ severity: 'error', summary: 'Error', detail: 'An error occurred while logging in.' });
         },
         complete: () => { this.loading = false; }
       });
