@@ -31,6 +31,7 @@ import { DEFAULT_LANGUAGE } from '@utils/const/common.constant';
 import { providePrimeNG } from 'primeng/config';
 import { MessageService } from 'primeng/api';
 import MyPreset from './mypreset';
+import { primeUiLicense } from './primeui-license.local';
 
 export function init_app(configSvc: ConfigService) {
   return () => configSvc.initializeApp();
@@ -91,7 +92,7 @@ export function initializeApp(configService: ConfigService) {
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     providePrimeNG({
       theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } },
-      license: 'YOUR_LICENSE_KEY_HERE'
+      license: primeUiLicense
     }),
     MessageService
   ],
