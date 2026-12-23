@@ -1,1 +1,0 @@
-export const primeUiLicense = 'PASTE_YOUR_KEY_HERE';
