@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, of } from 'rxjs';
-import { catchError, retry } from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
 import { AlertMessageService } from '@core/services/alert-message.service';
@@ -16,20 +16,14 @@ export class HttpErrorInterceptor implements HttpInterceptor {
   ) { }
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    let handled = false;
     return next.handle(request).pipe(
       catchError((returnedError) => {
         if (returnedError.error instanceof ErrorEvent) {
           this.alertMessageService.setAlert({ severity: 'error', summary: 'Error', detail: `Error: ${returnedError.error.message}` });
         } else if (returnedError instanceof HttpErrorResponse) {
-          this.alertMessageService.setAlert({ severity: 'error', summary: 'Error', detail: `Error Status ${returnedError.status}: ${returnedError.message}` });
-          handled = this.handleServerSideError(returnedError);
+          this.handleServerSideError(returnedError);
         }
-        if (!handled) {
-          return throwError(returnedError);
-        } else {
-          return of(returnedError);
-        }
+        return throwError(() => returnedError);
       })
     );
   }
