@@ -71,27 +71,27 @@ const MyPreset = definePreset(Aura, {
       style: 'dashed',
       color: '{primary.color}',
       offset: '1px',
-    },
-    components: {
-      card: {
-        colorScheme: {
-          light: {
-            root: {
-              background: '{surface.0}',
-              color: '{surface.700}',
-            },
-            subtitle: {
-              color: '{surface.500}',
-            },
+    }
+  },
+  components: {
+    card: {
+      colorScheme: {
+        light: {
+          root: {
+            background: '{surface.0}',
+            color: '{surface.700}',
           },
-          dark: {
-            root: {
-              background: '{surface.900}',
-              color: '{surface.0}',
-            },
-            subtitle: {
-              color: '{surface.400}',
-            },
+          subtitle: {
+            color: '{surface.500}',
+          },
+        },
+        dark: {
+          root: {
+            background: '{surface.900}',
+            color: '{surface.0}',
+          },
+          subtitle: {
+            color: '{surface.400}',
           },
         },
       },

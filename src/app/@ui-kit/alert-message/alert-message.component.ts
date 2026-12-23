@@ -28,13 +28,16 @@ export interface AppAlertMessage {
     @if (mode() === 'inline' && resolvedText()) {
     <p-message
       [severity]="severity()"
-      [text]="resolvedText()"
       [closable]="closable()"
       [variant]="variant()"
       [size]="size()"
       [icon]="icon()"
-      [escape]="escape()"
-      [styleClass]="styleClass()">
+      [class]="styleClass()">
+      @if (escape()) {
+        {{ resolvedText() }}
+      } @else {
+        <span [innerHTML]="resolvedText()"></span>
+      }
     </p-message>
     }
 

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, forwardRef, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, contentChild, forwardRef, input, output, ChangeDetectionStrategy, TemplateRef } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DatePickerModule } from 'primeng/datepicker';
 
@@ -41,8 +41,14 @@ export type AppDatePickerSelectionMode = 'single' | 'multiple' | 'range';
         (onMonthChange)="onMonthChange.emit($event)"
         (onYearChange)="onYearChange.emit($event)"
         (onBlur)="onBlur()"
-        [styleClass]="styleClass()">
-        <ng-content></ng-content>
+        [class]="styleClass()">
+        <ng-template #date let-date>
+          @if (dateTemplate()) {
+            <ng-container [ngTemplateOutlet]="dateTemplate()" [ngTemplateOutletContext]="{ $implicit: date }"></ng-container>
+          } @else {
+            {{ date.day }}
+          }
+        </ng-template>
       </p-datepicker>
     </div>
   `,
@@ -56,6 +62,8 @@ export type AppDatePickerSelectionMode = 'single' | 'multiple' | 'range';
   ]
 })
 export class DatePickerComponent implements ControlValueAccessor {
+  protected readonly dateTemplate = contentChild<TemplateRef<{ $implicit: unknown }>>('date');
+
   label = input<string>('');
   name = input<string>('');
   placeholder = input<string>('Select date');

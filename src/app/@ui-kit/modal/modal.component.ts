@@ -39,11 +39,11 @@ export class ModalFooterDirective { }
       [blockScroll]="blockScroll()"
       [visible]="visible()"
       (visibleChange)="visible.set($event)">
-      <ng-template pTemplate="header">
+      <ng-template #header>
         @if (headerContent()) {
         <ng-content select="[modal-header]"></ng-content>
         } @else {
-        <div class="h5">{{ header() }}</div>
+        <div class="h5">{{ this.header() }}</div>
         }
       </ng-template>
 
@@ -51,7 +51,7 @@ export class ModalFooterDirective { }
         <ng-content></ng-content>
       </div>
 
-      <ng-template pTemplate="footer">
+      <ng-template #footer>
         @if (footerContent()) {
         <ng-content select="[modal-footer]"></ng-content>
         }

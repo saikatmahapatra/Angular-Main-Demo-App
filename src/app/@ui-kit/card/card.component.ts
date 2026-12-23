@@ -28,21 +28,21 @@ export class CardFooterDirective { }
   template: `
     @if(lib() === 'prime') {
       <p-card [style]="style()" [class]="styleClass()" [subheader]="subheader()">
-        <ng-template pTemplate="header">
+        <ng-template #header>
           @if (headerContent()) {
             <ng-container *ngTemplateOutlet="headerSlot"></ng-container>
-          } @else if (header() !== '') {
-            <div class="p-card-title m-0 px-3 pt-3">{{ header() }}</div>
+          } @else if (this.header() !== '') {
+            <div class="p-card-title m-0 px-3 pt-3">{{ this.header() }}</div>
           }
         </ng-template>
 
         @if (title() !== '') {
-          <ng-template pTemplate="title">{{ title() }}</ng-template>
+          <ng-template #title>{{ this.title() }}</ng-template>
         }
 
         <ng-container *ngTemplateOutlet="bodySlot"></ng-container>
         
-        <ng-template pTemplate="footer">
+        <ng-template #footer>
           @if (footerContent()) {
             <ng-container *ngTemplateOutlet="footerSlot"></ng-container>
           }

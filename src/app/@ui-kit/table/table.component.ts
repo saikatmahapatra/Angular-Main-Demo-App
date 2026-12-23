@@ -43,12 +43,12 @@ export interface TableAction {
 
       
       @if (caption() !== '') {
-        <ng-template pTemplate="caption">
-          <div class="fw-semibold py-2">{{ caption() }}</div>
+        <ng-template #caption>
+          <div class="fw-semibold py-2">{{ this.caption() }}</div>
         </ng-template>
       }
 
-      <ng-template pTemplate="header">
+      <ng-template #header>
         <tr>
           @if (expandableRows()) {
           <th style="width: 3rem"></th>
@@ -58,9 +58,9 @@ export interface TableAction {
           <th [pSortableColumn]="column.field">
             <div class="d-flex align-items-center gap-2">
               <span>{{ column.header }}</span>
-              <p-sortIcon [field]="column.field"></p-sortIcon>
+              <p-sort-icon [field]="column.field"></p-sort-icon>
               @if (column.filterable === true) {
-              <p-columnFilter
+              <p-column-filter
                 [field]="column.field"
                 [display]="resolveFilterDisplay(column.filterDisplay)"
                 [type]="column.filterType ?? 'text'"
@@ -72,7 +72,7 @@ export interface TableAction {
                 [showAddButton]="true"
                 [showClearButton]="true"
                 [showApplyButton]="true">
-              </p-columnFilter>
+              </p-column-filter>
             }
             </div>
           </th>
@@ -81,7 +81,7 @@ export interface TableAction {
             <div class="d-flex align-items-center gap-1">
               <span>{{ column.header }}</span>
               @if (column.filterable === true) {
-              <p-columnFilter
+              <p-column-filter
                 [field]="column.field"
                 [display]="resolveFilterDisplay(column.filterDisplay)"
                 [type]="column.filterType ?? 'text'"
@@ -93,7 +93,7 @@ export interface TableAction {
                 [showAddButton]="true"
                 [showClearButton]="true"
                 [showApplyButton]="true">
-              </p-columnFilter>
+              </p-column-filter>
             }
             </div>
             
@@ -106,7 +106,7 @@ export interface TableAction {
         </tr>
       </ng-template>
 
-      <ng-template pTemplate="body" let-rowData let-expanded="expanded">
+      <ng-template #body let-rowData let-expanded="expanded">
         <tr>
           @if (expandableRows()) {
           <td>
@@ -118,7 +118,8 @@ export interface TableAction {
               [text]="true"
               [rounded]="true"
               [plain]="true"
-              [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+              [attr.aria-label]="expanded ? 'Collapse row' : 'Expand row'">
+              <span [class]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" aria-hidden="true"></span>
             </button>
           </td>
           }
@@ -136,10 +137,15 @@ export interface TableAction {
                 [text]="true"
                 [rounded]="true"
                 [severity]="action.severity ?? 'primary'"
-                [icon]="action.icon ?? ''"
-                [label]="action.label ?? ''"
+                [attr.aria-label]="action.label || action.tooltip || 'Action'"
                 [pTooltip]="action.tooltip ?? ''"
                 (click)="action.onClick(rowData)">
+                @if (action.icon) {
+                  <span [class]="action.icon" aria-hidden="true"></span>
+                }
+                @if (action.label) {
+                  <span>{{ action.label }}</span>
+                }
               </button>
               }
             </div>
@@ -148,7 +154,7 @@ export interface TableAction {
         </tr>
       </ng-template>
 
-      <ng-template pTemplate="expandedrow" let-rowData>
+      <ng-template #expandedrow let-rowData>
         <tr>
           <td [attr.colspan]="columns().length + (expandableRows() ? 1 : 0) + (actions() && actions().length > 0 ? 1 : 0)">
             @if (expandedRowTemplate) {
@@ -161,7 +167,7 @@ export interface TableAction {
         </tr>
       </ng-template>
 
-      <ng-template pTemplate="emptymessage">
+      <ng-template #emptymessage>
         <tr>
           <td [attr.colspan]="columns().length + (expandableRows() ? 1 : 0) + (actions() && actions().length > 0 ? 1 : 0)">{{ emptyMessage() }}</td>
         </tr>

@@ -16,7 +16,7 @@
                   [showWeek]="false" [minDate]="minDate" [maxDate]="maxDate" [maxDateCount]="maxDateCount"
                   (onMonthChange)="monthYearChange($event)" (onYearChange)="monthYearChange($event)"
                   formControlName="timeSheetDates">
-                  <ng-template pTemplate="date" let-date>
+                  <ng-template #date let-date>
                     <span [ngClass]="getCSSClass(date)">{{date.day}}</span>
                   </ng-template>
                 </app-date-picker>

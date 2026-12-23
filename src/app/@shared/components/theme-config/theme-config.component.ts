@@ -388,7 +388,11 @@ export class ThemeConfigComponent implements OnInit {
     this.layoutService.layoutConfig.update((state) => ({ ...state, preset: event }));
     const preset = presets[event as KeyOfType<typeof presets>];
     const surfacePalette = this.surfaces.find((s) => s.name === this.selectedSurfaceColor())?.palette;
-    $t().preset(preset).preset(this.getPresetExt()).surfacePalette(surfacePalette).use({ useDefaultOptions: true });
+    const theme = $t().preset(preset).preset(this.getPresetExt());
+    if (surfacePalette) {
+      theme.surfacePalette(surfacePalette);
+    }
+    theme.use({ useDefaultOptions: true });
   }
 
   onMenuModeChange(event: string) {

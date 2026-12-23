@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/app/@ui-kit/primeng-v22.spec.ts",
+    "src/app/@ui-kit/confirm-modal/confirm-modal.component.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}
