@@ -43,7 +43,7 @@ export class SidebarComponent implements OnInit {
       {
         label: 'Admin Menu',
         items: [
-          { label: "Manage Employees", icon: "pi pi-users", routerLink: ["/emp/manage"] },
+          { label: "Manage Employees", icon: "", routerLink: ["/emp/manage"] },
           { label: "Manage Contents", icon: "note", routerLink: ["/cms/manage-cms"] },
           { label: "Manage Holidays", icon: "calendar", routerLink: ["/cms/holiday-management"] },
           { label: "Manage Leave Applications", icon: "leave", routerLink: ["/leave/manage"] },
