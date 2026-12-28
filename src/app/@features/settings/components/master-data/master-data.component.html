@@ -69,17 +69,16 @@
 
     <app-card styleClass="my-3">
       <div card-header>
-        <h5 class="card-title m-0">App Master Data (Global)</h5>
+        <h5 class="card-title m-0">List of Master Data</h5>
       </div>
       <div card-body>
-        <div class="d-flex mb-3">
+        <div class="d-flex mb-3 gap-3">
           <app-select [name]="'selectedMasterType'" [inputId]="'selectedMasterType'" [options]="masterTypeOptions"
             [(ngModel)]="selectedMasterType" [placeholder]="'all'" [optionLabel]="'name'" [optionValue]="'id'"
             (ngModelChange)="metaKeyChange()"></app-select>
-          <!-- @if (mode === 'update') {
-          <button type="button" class="btn btn-success me-4" (click)="setAddMode();">
-            <app-icon [name]="'add'"></app-icon> Add New Master Data</button>
-          } -->
+          @if (mode === 'update') {
+          <app-button (clickAction)="setAddMode()" [severity]="'success'" >Add New</app-button>
+          }
         </div>
         <app-table [dataRows]="dataRow" [columns]="tableCols" [dataKey]="'id'" [expandableRows]="false"
           [sortMode]="'single'" [actions]="tableActions">

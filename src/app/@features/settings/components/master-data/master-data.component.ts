@@ -115,7 +115,7 @@ export class MasterDataComponent {
   submitted = false;
   loading = false;
   mode = 'add';
-  formTitle = "Add Master Data";
+  formTitle = "Add New Master Data";
   buttonText = "Submit";
   showTableDataLoading = false;
 
@@ -252,7 +252,7 @@ export class MasterDataComponent {
 
   }
   setAddMode() {
-    this.formTitle = "Add Master Data";
+    this.formTitle = "Add New Master Data";
     this.buttonText = "Submit";
     this.mode = 'add';
     this.resetForm();

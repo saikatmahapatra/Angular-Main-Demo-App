@@ -51,7 +51,7 @@ export class ManageHolidaysComponent implements OnInit {
   submitted = false;
   loading = false;
   mode = 'add';
-  formTitle = "Add Holiday";
+  formTitle = "Add New Holiday";
   buttonText = "Submit";
   showTableDataLoading = false;
 
@@ -212,7 +212,7 @@ export class ManageHolidaysComponent implements OnInit {
   }
 
   setAddMode() {
-    this.formTitle = "Add Holiday";
+    this.formTitle = "Add New Holiday";
     this.buttonText = "Submit";
     this.mode = 'add';
     this.resetForm();

@@ -4,13 +4,11 @@
     @if (!isHistoryPage) {
     <app-card [styleClass]="'mb-3'">
       <div card-header>
-        <h5 class="card-title m-0">Search Leave Applications</h5>
+        <h5 class="card-title m-0">Search</h5>
       </div>
       <div card-body>
         @if (helpInfoMessage) {
-        <p class="mb-3">
-          <app-icon [name]="'info'"></app-icon> {{helpInfoMessage}}
-        </p>
+        <p class="mb-3">{{helpInfoMessage}}</p>
         }
         <form [formGroup]="searchForm" class="form app-form my-3" (ngSubmit)="onSubmit()">
           <input type="hidden" value="search" formControlName="action">
